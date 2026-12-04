@@ -50,7 +50,7 @@ extern "C" {
 Vectorscope::Vectorscope(Model *parent, const Plugin::Descriptor::SubPluginFeatures::Key *key) :
 	Effect(&vectorscope_plugin_descriptor, parent, key),
 	m_controls(this),
-	// Buffer is sized to cover 4* the current maximum LMMS audio buffer size,
+	// Buffer is sized to cover 4* the current maximum LM-daw audio buffer size,
 	// so that it has some reserve space in case GUI thresd is busy.
 	m_inputBuffer(4 * m_maxBufferSize)
 {

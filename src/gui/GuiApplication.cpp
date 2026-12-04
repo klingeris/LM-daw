@@ -42,6 +42,7 @@
 
 #include <QApplication>
 #include <QDebug>
+#include <QGuiApplication>
 #include <QDir>
 #include <QtGlobal>
 #include <QHBoxLayout>
@@ -88,14 +89,18 @@ bool GuiApplication::isWayland()
 
 GuiApplication::GuiApplication()
 {
+	// Use the fork's name for window titles and platform integration while
+	// keeping the executable name (and therefore configuration paths) stable.
+	QGuiApplication::setApplicationDisplayName( "LM-daw" );
+
 	// Immediately register our SIGINT handler
 	createSocketNotifier();
 
-	// prompt the user to create the LMMS working directory (e.g. ~/Documents/lmms) if it doesn't exist
+	// prompt the user to create the LM-daw working directory (e.g. ~/Documents/lmms) if it doesn't exist
 	if ( !ConfigManager::inst()->hasWorkingDir() &&
 		QMessageBox::question( nullptr,
 				tr( "Working directory" ),
-				tr( "The LMMS working directory %1 does not "
+				tr( "The LM-daw working directory %1 does not "
 				"exist. Create it now? You can change the directory "
 				"later via Edit -> Settings." ).arg( ConfigManager::inst()->workingDir() ),
 					QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes ) == QMessageBox::Yes)
@@ -148,7 +153,7 @@ GuiApplication::GuiApplication()
 	connect(Engine::inst(), SIGNAL(initProgress(const QString&)), 
 		this, SLOT(displayInitProgress(const QString&)));
 
-	// Init central engine which handles all components of LMMS
+	// Init central engine which handles all components of LM-daw
 	Engine::init(false);
 
 	s_instance = this;

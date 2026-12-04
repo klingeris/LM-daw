@@ -1,5 +1,5 @@
 /*
- * Sfxr.h - declaration of classes of the LMMS sfxr plugin
+ * Sfxr.h - declaration of classes of the LM-daw sfxr plugin
  * Originally written by Tomas Pettersson. For the original license,
  * please read readme.txt in this directory
  *

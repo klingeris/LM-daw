@@ -1,5 +1,5 @@
 /*
- * LocklessRingBuffer.h - LMMS wrapper for a lockless ringbuffer library
+ * LocklessRingBuffer.h - LM-daw wrapper for a lockless ringbuffer library
  *
  * Copyright (c) 2019 Martin Pavelek <he29/dot/HS/at/gmail/dot/com>
  *

@@ -1,5 +1,5 @@
 /*
- * Mixer.h - effect-mixer for LMMS
+ * Mixer.h - effect-mixer for LM-daw
  *
  * Copyright (c) 2008-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *

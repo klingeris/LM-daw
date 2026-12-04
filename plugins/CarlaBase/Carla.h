@@ -1,5 +1,5 @@
 /*
- * carla.h - Carla for LMMS
+ * carla.h - Carla for LM-daw
  *
  * Copyright (C) 2014-2018 Filipe Coelho <falktx@falktx.com>
  *
@@ -191,7 +191,7 @@ public:
     void handleUiClosed();
     intptr_t handleDispatcher(const NativeHostDispatcherOpcode opcode, const int32_t index, const intptr_t value, void* const ptr, const float opt);
 
-    // LMMS functions
+    // LM-daw functions
     QString nodeName() const override;
     void saveSettings(QDomDocument& doc, QDomElement& parent) override;
     void loadSettings(const QDomElement& elem) override;

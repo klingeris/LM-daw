@@ -3,13 +3,13 @@
     <name>AboutDialog</name>
     <message>
         <location filename="../../src/gui/modals/about_dialog.ui" line="20"/>
-        <source>About LMMS</source>
-        <translation>Über LMMS</translation>
+        <source>About LM-daw</source>
+        <translation>Über LM-daw</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/about_dialog.ui" line="43"/>
-        <source>LMMS</source>
-        <translation>LMMS</translation>
+        <source>LM-daw</source>
+        <translation>LM-daw</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/about_dialog.ui" line="50"/>
@@ -23,8 +23,8 @@
     </message>
     <message>
         <location filename="../../src/gui/modals/about_dialog.ui" line="100"/>
-        <source>LMMS - easy music production for everyone.</source>
-        <translation>LMMS – leichte Musikproduktion für alle.</translation>
+        <source>LM-daw - easy music production for everyone.</source>
+        <translation>LM-daw – leichte Musikproduktion für alle.</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/about_dialog.ui" line="126"/>
@@ -33,8 +33,8 @@
     </message>
     <message>
         <location filename="../../src/gui/modals/about_dialog.ui" line="152"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://lmms.io&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#33cc33;&quot;&gt;https://lmms.io&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://lmms.io&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#33cc33;&quot;&gt;https://lmms.io&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/klingeris/LM-daw&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#33cc33;&quot;&gt;https://github.com/klingeris/LM-daw&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/klingeris/LM-daw&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#33cc33;&quot;&gt;https://github.com/klingeris/LM-daw&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/about_dialog.ui" line="176"/>
@@ -59,10 +59,10 @@
     <message>
         <location filename="../../src/gui/modals/about_dialog.ui" line="220"/>
         <source>Current language not translated (or native English).
-If you&apos;re interested in translating LMMS in another language or want to improve existing translations, you&apos;re welcome to help us! Simply contact the maintainer!</source>
+If you&apos;re interested in translating LM-daw in another language or want to improve existing translations, you&apos;re welcome to help us! Simply contact the maintainer!</source>
         <translation>Deutsche Übersetzung von Tobias Doerffel und Daniel Winzen.
 
-Wenn Sie daran interessiert sind, LMMS in eine andere Sprache zu übersetzen oder eine bereits existierende Übersetzung verbessern möchten, können Sie uns gerne helfen! Kontaktieren Sie einfach den Betreiber!</translation>
+Wenn Sie daran interessiert sind, LM-daw in eine andere Sprache zu übersetzen oder eine bereits existierende Übersetzung verbessern möchten, können Sie uns gerne helfen! Kontaktieren Sie einfach den Betreiber!</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/about_dialog.ui" line="229"/>
@@ -763,8 +763,8 @@ Wenn Sie daran interessiert sind, LMMS in eine andere Sprache zu übersetzen ode
     </message>
     <message>
         <location filename="../../plugins/HydrogenImport/HydrogenImport.cpp" line="30"/>
-        <source>Filter for importing Hydrogen files into LMMS</source>
-        <translation>Filter zum Importieren von Hydrogen-Dateien in LMMS</translation>
+        <source>Filter for importing Hydrogen files into LM-daw</source>
+        <translation>Filter zum Importieren von Hydrogen-Dateien in LM-daw</translation>
     </message>
     <message>
         <location filename="../../plugins/Kicker/Kicker.cpp" line="53"/>
@@ -778,8 +778,8 @@ Wenn Sie daran interessiert sind, LMMS in eine andere Sprache zu übersetzen ode
     </message>
     <message>
         <location filename="../../plugins/LadspaEffect/LadspaEffect.cpp" line="56"/>
-        <source>plugin for using arbitrary LADSPA-effects inside LMMS.</source>
-        <translation>Plugin, um beliebige LADSPA-Effekte in LMMS nutzen zu können.</translation>
+        <source>plugin for using arbitrary LADSPA-effects inside LM-daw.</source>
+        <translation>Plugin, um beliebige LADSPA-Effekte in LM-daw nutzen zu können.</translation>
     </message>
     <message>
         <location filename="../../plugins/Lb302/Lb302.cpp" line="69"/>
@@ -788,23 +788,23 @@ Wenn Sie daran interessiert sind, LMMS in eine andere Sprache zu übersetzen ode
     </message>
     <message>
         <location filename="../../plugins/Lv2Effect/Lv2Effect.cpp" line="46"/>
-        <source>plugin for using arbitrary LV2-effects inside LMMS.</source>
-        <translation>Plugin, um beliebige LV2-Effekte in LMMS zu benutzen.</translation>
+        <source>plugin for using arbitrary LV2-effects inside LM-daw.</source>
+        <translation>Plugin, um beliebige LV2-Effekte in LM-daw zu benutzen.</translation>
     </message>
     <message>
         <location filename="../../plugins/Lv2Instrument/Lv2Instrument.cpp" line="54"/>
-        <source>plugin for using arbitrary LV2 instruments inside LMMS.</source>
-        <translation>Plugin, um beliebige LV2-Instrumente in LMMS zu benutzen.</translation>
+        <source>plugin for using arbitrary LV2 instruments inside LM-daw.</source>
+        <translation>Plugin, um beliebige LV2-Instrumente in LM-daw zu benutzen.</translation>
     </message>
     <message>
         <location filename="../../plugins/MidiExport/MidiExport.cpp" line="49"/>
-        <source>Filter for exporting MIDI-files from LMMS</source>
-        <translation>Filter für den Export von MIDI-Dateien aus LMMS</translation>
+        <source>Filter for exporting MIDI-files from LM-daw</source>
+        <translation>Filter für den Export von MIDI-Dateien aus LM-daw</translation>
     </message>
     <message>
         <location filename="../../plugins/MidiImport/MidiImport.cpp" line="68"/>
-        <source>Filter for importing MIDI-files into LMMS</source>
-        <translation>Filter, um MIDI-Dateien in LMMS zu importieren</translation>
+        <source>Filter for importing MIDI-files into LM-daw</source>
+        <translation>Filter, um MIDI-Dateien in LM-daw zu importieren</translation>
     </message>
     <message>
         <location filename="../../plugins/Monstro/Monstro.cpp" line="48"/>
@@ -853,8 +853,8 @@ Wenn Sie daran interessiert sind, LMMS in eine andere Sprache zu übersetzen ode
     </message>
     <message>
         <location filename="../../plugins/Sfxr/Sfxr.cpp" line="55"/>
-        <source>LMMS port of sfxr</source>
-        <translation>LMMS-Portierung von sfxr</translation>
+        <source>LM-daw port of sfxr</source>
+        <translation>LM-daw-Portierung von sfxr</translation>
     </message>
     <message>
         <location filename="../../plugins/Sid/SidInstrument.cpp" line="79"/>
@@ -895,8 +895,8 @@ Dieser Chip wurde in Commodore-64-Computern genutzt.</translation>
     </message>
     <message>
         <location filename="../../plugins/Vestige/Vestige.cpp" line="69"/>
-        <source>VST-host for using VST(i)-plugins within LMMS</source>
-        <translation>VST-Host zum Benutzen von VST(i)-Plugins innerhalb von LMMS</translation>
+        <source>VST-host for using VST(i)-plugins within LM-daw</source>
+        <translation>VST-Host zum Benutzen von VST(i)-Plugins innerhalb von LM-daw</translation>
     </message>
     <message>
         <location filename="../../plugins/Vibed/Vibed.cpp" line="55"/>
@@ -905,8 +905,8 @@ Dieser Chip wurde in Commodore-64-Computern genutzt.</translation>
     </message>
     <message>
         <location filename="../../plugins/VstEffect/VstEffect.cpp" line="48"/>
-        <source>plugin for using arbitrary VST effects inside LMMS.</source>
-        <translation>Plugin, um beliebige VST-Effekte in LMMS zu benutzen.</translation>
+        <source>plugin for using arbitrary VST effects inside LM-daw.</source>
+        <translation>Plugin, um beliebige VST-Effekte in LM-daw zu benutzen.</translation>
     </message>
     <message>
         <location filename="../../plugins/Watsyn/Watsyn.cpp" line="50"/>
@@ -978,8 +978,8 @@ Dieser Chip wurde in Commodore-64-Computern genutzt.</translation>
     </message>
     <message>
         <location filename="../../src/core/PluginFactory.cpp" line="188"/>
-        <source>LMMS plugin %1 does not have a plugin descriptor named %2!</source>
-        <translation>LMMS-Plugin %1 hat keinen Plugindeskriptor namens %2!</translation>
+        <source>LM-daw plugin %1 does not have a plugin descriptor named %2!</source>
+        <translation>LM-daw-Plugin %1 hat keinen Plugindeskriptor namens %2!</translation>
     </message>
 </context>
 <context>
@@ -1285,8 +1285,8 @@ Dieser Chip wurde in Commodore-64-Computern genutzt.</translation>
     </message>
     <message>
         <location filename="../../src/core/audio/AudioJack.cpp" line="142"/>
-        <source>LMMS was kicked by JACK for some reason. Therefore the JACK backend of LMMS has been restarted. You will have to make manual connections again.</source>
-        <translation>LMMS wurde aus irgendeinem Grund von JACK gekickt. Aus diesem Grund wurde das JACK-Backend von LMMS neu gestartet. Sie müssen manuelle Verbindungen erneut vornehmen.</translation>
+        <source>LM-daw was kicked by JACK for some reason. Therefore the JACK backend of LM-daw has been restarted. You will have to make manual connections again.</source>
+        <translation>LM-daw wurde aus irgendeinem Grund von JACK gekickt. Aus diesem Grund wurde das JACK-Backend von LM-daw neu gestartet. Sie müssen manuelle Verbindungen erneut vornehmen.</translation>
     </message>
     <message>
         <location filename="../../src/core/audio/AudioJack.cpp" line="149"/>
@@ -1295,8 +1295,8 @@ Dieser Chip wurde in Commodore-64-Computern genutzt.</translation>
     </message>
     <message>
         <location filename="../../src/core/audio/AudioJack.cpp" line="150"/>
-        <source>The JACK server seems to have been shutdown and starting a new instance failed. Therefore LMMS is unable to proceed. You should save your project and restart JACK and LMMS.</source>
-        <translation>Der JACK-Server scheint heruntergefahren worden zu sein und es war nicht möglich, eine neue Instanz zu starten. LMMS ist daher nicht in der Lage, fortzufahren. Sie sollten Ihr Projekt speichern und JACK und LMMS neustarten.</translation>
+        <source>The JACK server seems to have been shutdown and starting a new instance failed. Therefore LM-daw is unable to proceed. You should save your project and restart JACK and LM-daw.</source>
+        <translation>Der JACK-Server scheint heruntergefahren worden zu sein und es war nicht möglich, eine neue Instanz zu starten. LM-daw ist daher nicht in der Lage, fortzufahren. Sie sollten Ihr Projekt speichern und JACK und LM-daw neustarten.</translation>
     </message>
     <message>
         <location filename="../../src/core/audio/AudioJack.cpp" line="480"/>
@@ -3561,8 +3561,8 @@ Dieser Chip wurde in Commodore-64-Computern genutzt.</translation>
     </message>
     <message>
         <location filename="../../plugins/MidiImport/MidiImport.cpp" line="111"/>
-        <source>You did not compile LMMS with support for SoundFont2 player, which is used to add default sound to imported MIDI files. Therefore no sound will be played back after importing this MIDI file.</source>
-        <translation>Sie haben LMMS nicht mit Unterstützung für den SoundFont2-Player kompiliert. Dies wird benutzt, um Standardklänge bei importierten MIDI-Dateien einzurichten. Aus diesem Grund werden Sie nach dem Import der MIDI-Datei nichts hören.</translation>
+        <source>You did not compile LM-daw with support for SoundFont2 player, which is used to add default sound to imported MIDI files. Therefore no sound will be played back after importing this MIDI file.</source>
+        <translation>Sie haben LM-daw nicht mit Unterstützung für den SoundFont2-Player kompiliert. Dies wird benutzt, um Standardklänge bei importierten MIDI-Dateien einzurichten. Aus diesem Grund werden Sie nach dem Import der MIDI-Datei nichts hören.</translation>
     </message>
     <message>
         <location filename="../../plugins/MidiImport/MidiImport.cpp" line="296"/>
@@ -4763,8 +4763,8 @@ Dieser Chip wurde in Commodore-64-Computern genutzt.</translation>
     </message>
     <message>
         <location filename="../../src/core/PeakController.cpp" line="214"/>
-        <source>Due to a bug in older version of LMMS, the peak controllers may not be connect properly. Please ensure that peak controllers are connected properly and re-save this file. Sorry for any inconvenience caused.</source>
-        <translation>Aufgrund eines Fehlers in einer älteren Version von LMMS sind die Peak-Controller möglicherweise nicht richtig verbunden. Bitte stellen Sie sicher, dass die Peak-Controller richtig verbunden sind und speichern Sie die Datei erneut. Entschuldigung für jegliche verursachte Unannehmlichkeiten.</translation>
+        <source>Due to a bug in older version of LM-daw, the peak controllers may not be connect properly. Please ensure that peak controllers are connected properly and re-save this file. Sorry for any inconvenience caused.</source>
+        <translation>Aufgrund eines Fehlers in einer älteren Version von LM-daw sind die Peak-Controller möglicherweise nicht richtig verbunden. Bitte stellen Sie sicher, dass die Peak-Controller richtig verbunden sind und speichern Sie die Datei erneut. Entschuldigung für jegliche verursachte Unannehmlichkeiten.</translation>
     </message>
 </context>
 <context>
@@ -5479,8 +5479,8 @@ Grund: »%2«</translation>
     </message>
     <message>
         <location filename="../../src/core/Song.cpp" line="1198"/>
-        <source>LMMS Error report</source>
-        <translation>LMMS-Fehlerbericht</translation>
+        <source>LM-daw Error report</source>
+        <translation>LM-daw-Fehlerbericht</translation>
     </message>
     <message>
         <location filename="../../src/core/Song.cpp" line="1491"/>
@@ -5564,9 +5564,9 @@ Grund: »%2«</translation>
     <message>
         <location filename="../../src/core/ImportFilter.cpp" line="81"/>
         <source>Couldn't find a filter for importing file %1.
-You should convert this file into a format supported by LMMS using another software.</source>
+You should convert this file into a format supported by LM-daw using another software.</source>
         <translation>Es konnte kein Filter gefunden werden, um die Datei %1 zu importieren.
-Sie sollten diese Datei mit Hilfe anderer Software in ein von LMMS unterstütztes Format umwandeln.</translation>
+Sie sollten diese Datei mit Hilfe anderer Software in ein von LM-daw unterstütztes Format umwandeln.</translation>
     </message>
     <message>
         <location filename="../../src/core/ImportFilter.cpp" line="100"/>
@@ -7223,8 +7223,8 @@ Press &lt;Shift&gt; for destructive splitting.</source>
     </message>
     <message>
         <location filename="../../src/gui/modals/ControllerConnectionDialog.cpp" line="332"/>
-        <source>LMMS</source>
-        <translation>LMMS</translation>
+        <source>LM-daw</source>
+        <translation>LM-daw</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/ControllerConnectionDialog.cpp" line="332"/>
@@ -8862,8 +8862,8 @@ Bitte stellen Sie sicher, dass Sie Schreibrechte sowohl auf die Datei als auch d
     </message>
     <message>
         <location filename="../../src/gui/GuiApplication.cpp" line="98"/>
-        <source>The LMMS working directory %1 does not exist. Create it now? You can change the directory later via Edit -&gt; Settings.</source>
-        <translation>Das LMMS-Arbeitsverzeichnis %1 existiert nicht. Soll es jetzt erstellt werden? Sie können das Verzeichnis mit Bearbeiten -&gt; Einstellungen ändern.</translation>
+        <source>The LM-daw working directory %1 does not exist. Create it now? You can change the directory later via Edit -&gt; Settings.</source>
+        <translation>Das LM-daw-Arbeitsverzeichnis %1 existiert nicht. Soll es jetzt erstellt werden? Sie können das Verzeichnis mit Bearbeiten -&gt; Einstellungen ändern.</translation>
     </message>
     <message>
         <location filename="../../src/gui/GuiApplication.cpp" line="156"/>
@@ -10517,7 +10517,7 @@ Doppelklick, um eine Datei auszuwählen.</translation>
     </message>
     <message>
         <location filename="../../src/gui/LmmsStyle.cpp" line="153"/>
-        <source>LMMS theme file %1 has been reloaded.</source>
+        <source>LM-daw theme file %1 has been reloaded.</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -10552,8 +10552,8 @@ Bitte stellen Sie sicher, dass Sie Schreibrechte sowohl auf die Datei als auch d
     </message>
     <message>
         <location filename="../../src/core/main.cpp" line="795"/>
-        <source>There is a recovery file present. It looks like the last session did not end properly or another instance of LMMS is already running. Do you want to recover the project of this session?</source>
-        <translation>Es gibt eine Wiederherstellungsdatei. Es sieht so aus, als sei die letzte Sitzung nicht ordnungsgemäß beendet worden, oder eine andere Instanz von LMMS läuft bereits. Möchten Sie das Projekt dieser Sitzung wiederherstellen?</translation>
+        <source>There is a recovery file present. It looks like the last session did not end properly or another instance of LM-daw is already running. Do you want to recover the project of this session?</source>
+        <translation>Es gibt eine Wiederherstellungsdatei. Es sieht so aus, als sei die letzte Sitzung nicht ordnungsgemäß beendet worden, oder eine andere Instanz von LM-daw läuft bereits. Möchten Sie das Projekt dieser Sitzung wiederherstellen?</translation>
     </message>
     <message>
         <location filename="../../src/core/main.cpp" line="800"/>
@@ -10563,8 +10563,8 @@ Bitte stellen Sie sicher, dass Sie Schreibrechte sowohl auf die Datei als auch d
     </message>
     <message>
         <location filename="../../src/core/main.cpp" line="801"/>
-        <source>Recover the file. Please don&apos;t run multiple instances of LMMS when you do this.</source>
-        <translation>Diese Datei wiederherstellen. Bitte lassen Sie nicht mehrere Instanzen von LMMS gleichzeitig laufen, wenn Sie das tun.</translation>
+        <source>Recover the file. Please don&apos;t run multiple instances of LM-daw when you do this.</source>
+        <translation>Diese Datei wiederherstellen. Bitte lassen Sie nicht mehrere Instanzen von LM-daw gleichzeitig laufen, wenn Sie das tun.</translation>
     </message>
     <message>
         <location filename="../../src/core/main.cpp" line="803"/>
@@ -10824,7 +10824,7 @@ Bitte stellen Sie sicher, dass Sie Schreibrechte sowohl auf die Datei als auch d
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="484"/>
-        <source>Failed to setup audio device for playback. Try adjusting your audio device settings (e.g. the sample rate), then restart LMMS.</source>
+        <source>Failed to setup audio device for playback. Try adjusting your audio device settings (e.g. the sample rate), then restart LM-daw.</source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -10839,8 +10839,8 @@ Bitte stellen Sie sicher, dass Sie Schreibrechte sowohl auf die Datei als auch d
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="592"/>
-        <source>LMMS %1</source>
-        <translation>LMMS %1</translation>
+        <source>LM-daw %1</source>
+        <translation>LM-daw %1</translation>
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="611"/>
@@ -10869,8 +10869,8 @@ Bitte stellen Sie sicher, dass Sie Schreibrechte sowohl auf die Datei als auch d
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="749"/>
-        <source>LMMS (*.mmp *.mmpz)</source>
-        <translation>LMMS (*.mmp *.mmpz)</translation>
+        <source>LM-daw (*.mmp *.mmpz)</source>
+        <translation>LM-daw (*.mmp *.mmpz)</translation>
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="792"/>
@@ -10879,13 +10879,13 @@ Bitte stellen Sie sicher, dass Sie Schreibrechte sowohl auf die Datei als auch d
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="793"/>
-        <source>LMMS Project</source>
-        <translation>LMMS-Projekt</translation>
+        <source>LM-daw Project</source>
+        <translation>LM-daw-Projekt</translation>
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="794"/>
-        <source>LMMS Project Template</source>
-        <translation>LMMS-Projektvorlage</translation>
+        <source>LM-daw Project Template</source>
+        <translation>LM-daw-Projektvorlage</translation>
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="824"/>
@@ -10909,10 +10909,10 @@ Bitte stellen Sie sicher, dass Sie Schreibrechte sowohl auf die Datei als auch d
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="907"/>
-        <source>Currently there's no help available in LMMS.
-Please visit http://lmms.sf.net/wiki for documentation on LMMS.</source>
-        <translation>Derzeit ist in LMMS keine Hilfe verfügbar.
-Bitte besuchen Sie http://lmms.sf.net/wiki für Dokumentationen über LMMS.</translation>
+        <source>Currently there's no help available in LM-daw.
+Please visit https://github.com/klingeris/LM-daw/wiki for documentation on LM-daw.</source>
+        <translation>Derzeit ist in LM-daw keine Hilfe verfügbar.
+Bitte besuchen Sie https://github.com/klingeris/LM-daw/wiki für Dokumentationen über LM-daw.</translation>
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="1067"/>
@@ -13940,8 +13940,8 @@ Shift-click to open the note in Automation Editor</source>
     </message>
     <message>
         <location filename="../../src/gui/modals/SetupDialog.cpp" line="825"/>
-        <source>LMMS working directory</source>
-        <translation>LMMS-Arbeitsverzeichnis</translation>
+        <source>LM-daw working directory</source>
+        <translation>LM-daw-Arbeitsverzeichnis</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/SetupDialog.cpp" line="829"/>
@@ -14027,8 +14027,8 @@ Latenz: %2 ms</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/SetupDialog.cpp" line="1323"/>
-        <source>Choose the LMMS working directory</source>
-        <translation>Wählen Sie das LMMS-Arbeitsverzeichnis</translation>
+        <source>Choose the LM-daw working directory</source>
+        <translation>Wählen Sie das LM-daw-Arbeitsverzeichnis</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/SetupDialog.cpp" line="1340"/>
@@ -14618,8 +14618,8 @@ Latenz: %2 ms</translation>
     </message>
     <message>
         <location filename="../../src/core/DataFile.cpp" line="2170"/>
-        <source>This %1 was created with LMMS %2</source>
-        <translation>%1 wurde mit LMMS %2 erstellt</translation>
+        <source>This %1 was created with LM-daw %2</source>
+        <translation>%1 wurde mit LM-daw %2 erstellt</translation>
     </message>
     <message>
         <location filename="../../src/gui/editors/SongEditor.cpp" line="80"/>
@@ -15613,8 +15613,8 @@ Latenz: %2 ms</translation>
     </message>
     <message>
         <location filename="../../plugins/Vestige/Vestige.cpp" line="513"/>
-        <source>Control VST plugin from LMMS host</source>
-        <translation>VST-Plugin von LMMS-Host steuern</translation>
+        <source>Control VST plugin from LM-daw host</source>
+        <translation>VST-Plugin von LM-daw-Host steuern</translation>
     </message>
     <message>
         <location filename="../../plugins/Vestige/Vestige.cpp" line="526"/>
@@ -15830,8 +15830,8 @@ Latenz: %2 ms</translation>
     </message>
     <message>
         <location filename="../../plugins/VstEffect/VstEffectControlDialog.cpp" line="103"/>
-        <source>Control VST plugin from LMMS host</source>
-        <translation>VST-Plugin von LMMS-Host steuern</translation>
+        <source>Control VST plugin from LM-daw host</source>
+        <translation>VST-Plugin von LM-daw-Host steuern</translation>
     </message>
     <message>
         <location filename="../../plugins/VstEffect/VstEffectControlDialog.cpp" line="119"/>

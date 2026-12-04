@@ -1,5 +1,5 @@
 /*
- * GroupBox.h - LMMS-groupbox
+ * GroupBox.h - LM-daw-groupbox
  *
  * Copyright (c) 2005-2008 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *

@@ -1,5 +1,5 @@
 /*
- * AudioEngine.cpp - device-independent audio engine for LMMS
+ * AudioEngine.cpp - device-independent audio engine for LM-daw
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *

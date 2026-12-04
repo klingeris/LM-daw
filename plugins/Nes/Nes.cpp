@@ -1,4 +1,4 @@
-/* Nes.cpp - A NES instrument plugin for LMMS
+/* Nes.cpp - A NES instrument plugin for LM-daw
  *                        
  * Copyright (c) 2014 Vesa Kivimäki
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>

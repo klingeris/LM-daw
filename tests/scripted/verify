@@ -43,8 +43,8 @@ class ScriptTest():
 					'    <name>TestClass</name>\n'
 					'     <message>\n'
 					'        <location filename="../../src/core/classes.cpp" line="20"/>\n'
-					'        <source>About LMMS</source>\n'
-					'        <translation>Über LMMS</translation>\n'
+					'        <source>About LM-daw</source>\n'
+					'        <translation>Über LM-daw</translation>\n'
 					'    </message>\n'
 					'</context>\n'
 					'</TS>\n')
@@ -111,8 +111,8 @@ with tempfile.TemporaryDirectory() as tmpdir:
 					'    <name>NonExistentClass</name>\n'
 					'     <message>\n'
 					'        <location filename="../../src/core/classes.cpp" line="20"/>\n'
-					'        <source>About LMMS</source>\n'
-					'        <translation>À propos de LMMS</translation>\n'
+					'        <source>About LM-daw</source>\n'
+					'        <translation>À propos de LM-daw</translation>\n'
 					'    </message>\n'
 					'</context>\n'
 					'</TS>\n')

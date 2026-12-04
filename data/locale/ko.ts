@@ -3,13 +3,13 @@
     <name>AboutDialog</name>
     <message>
         <location filename="../../src/gui/modals/about_dialog.ui" line="20"/>
-        <source>About LMMS</source>
-        <translation>LMMS에 대하여</translation>
+        <source>About LM-daw</source>
+        <translation>LM-daw에 대하여</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/about_dialog.ui" line="43"/>
-        <source>LMMS</source>
-        <translation>LMMS</translation>
+        <source>LM-daw</source>
+        <translation>LM-daw</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/about_dialog.ui" line="50"/>
@@ -23,8 +23,8 @@
     </message>
     <message>
         <location filename="../../src/gui/modals/about_dialog.ui" line="100"/>
-        <source>LMMS - easy music production for everyone.</source>
-        <translation>LMMS - 누구나 쉽게 음악을 제작할 수 있는 프로그램입니다.</translation>
+        <source>LM-daw - easy music production for everyone.</source>
+        <translation>LM-daw - 누구나 쉽게 음악을 제작할 수 있는 프로그램입니다.</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/about_dialog.ui" line="126"/>
@@ -33,8 +33,8 @@
     </message>
     <message>
         <location filename="../../src/gui/modals/about_dialog.ui" line="152"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://lmms.io&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#33cc33;&quot;&gt;https://lmms.io&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://lmms.io&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#33cc33;&quot;&gt;https://lmms.io&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/klingeris/LM-daw&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#33cc33;&quot;&gt;https://github.com/klingeris/LM-daw&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/klingeris/LM-daw&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#33cc33;&quot;&gt;https://github.com/klingeris/LM-daw&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/about_dialog.ui" line="176"/>
@@ -59,9 +59,9 @@
     <message>
         <location filename="../../src/gui/modals/about_dialog.ui" line="220"/>
         <source>Current language not translated (or native English).
-If you&apos;re interested in translating LMMS in another language or want to improve existing translations, you&apos;re welcome to help us! Simply contact the maintainer!</source>
+If you&apos;re interested in translating LM-daw in another language or want to improve existing translations, you&apos;re welcome to help us! Simply contact the maintainer!</source>
         <translation>현재 언어는 번역되지 않았거나 기본 영어입니다.
-LMMS를 다른 언어로 번역하거나 기존 번역을 개선하고 싶다면, 언제든지 도움을 주실 수 있습니다! 유지 관리자에게 연락해 주세요!</translation>
+LM-daw를 다른 언어로 번역하거나 기존 번역을 개선하고 싶다면, 언제든지 도움을 주실 수 있습니다! 유지 관리자에게 연락해 주세요!</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/about_dialog.ui" line="229"/>
@@ -762,7 +762,7 @@ LMMS를 다른 언어로 번역하거나 기존 번역을 개선하고 싶다면
     </message>
     <message>
         <location filename="../../plugins/HydrogenImport/HydrogenImport.cpp" line="30"/>
-        <source>Filter for importing Hydrogen files into LMMS</source>
+        <source>Filter for importing Hydrogen files into LM-daw</source>
         <translation>Hydrogen 파일 가져오기 필터</translation>
     </message>
     <message>
@@ -777,8 +777,8 @@ LMMS를 다른 언어로 번역하거나 기존 번역을 개선하고 싶다면
     </message>
     <message>
         <location filename="../../plugins/LadspaEffect/LadspaEffect.cpp" line="56"/>
-        <source>plugin for using arbitrary LADSPA-effects inside LMMS.</source>
-        <translation>LMMS에서 임의의 LADSPA 이펙트를 사용할 수 있는 플러그인입니다.</translation>
+        <source>plugin for using arbitrary LADSPA-effects inside LM-daw.</source>
+        <translation>LM-daw에서 임의의 LADSPA 이펙트를 사용할 수 있는 플러그인입니다.</translation>
     </message>
     <message>
         <location filename="../../plugins/Lb302/Lb302.cpp" line="69"/>
@@ -787,22 +787,22 @@ LMMS를 다른 언어로 번역하거나 기존 번역을 개선하고 싶다면
     </message>
     <message>
         <location filename="../../plugins/Lv2Effect/Lv2Effect.cpp" line="46"/>
-        <source>plugin for using arbitrary LV2-effects inside LMMS.</source>
-        <translation>LMMS에서 임의의 LV2 이펙트를 사용할 수 있는 플러그인입니다.</translation>
+        <source>plugin for using arbitrary LV2-effects inside LM-daw.</source>
+        <translation>LM-daw에서 임의의 LV2 이펙트를 사용할 수 있는 플러그인입니다.</translation>
     </message>
     <message>
         <location filename="../../plugins/Lv2Instrument/Lv2Instrument.cpp" line="54"/>
-        <source>plugin for using arbitrary LV2 instruments inside LMMS.</source>
-        <translation>LMMS에서 임의의 LV2 악기를 사용할 수 있는 플러그인입니다.</translation>
+        <source>plugin for using arbitrary LV2 instruments inside LM-daw.</source>
+        <translation>LM-daw에서 임의의 LV2 악기를 사용할 수 있는 플러그인입니다.</translation>
     </message>
     <message>
         <location filename="../../plugins/MidiExport/MidiExport.cpp" line="49"/>
-        <source>Filter for exporting MIDI-files from LMMS</source>
+        <source>Filter for exporting MIDI-files from LM-daw</source>
         <translation>MIDI 파일 내보내기 필터</translation>
     </message>
     <message>
         <location filename="../../plugins/MidiImport/MidiImport.cpp" line="68"/>
-        <source>Filter for importing MIDI-files into LMMS</source>
+        <source>Filter for importing MIDI-files into LM-daw</source>
         <translation>MIDI 파일 가져오기 필터</translation>
     </message>
     <message>
@@ -852,8 +852,8 @@ LMMS를 다른 언어로 번역하거나 기존 번역을 개선하고 싶다면
     </message>
     <message>
         <location filename="../../plugins/Sfxr/Sfxr.cpp" line="55"/>
-        <source>LMMS port of sfxr</source>
-        <translation>sfxr의 LMMS 이식판</translation>
+        <source>LM-daw port of sfxr</source>
+        <translation>sfxr의 LM-daw 이식판</translation>
     </message>
     <message>
         <location filename="../../plugins/Sid/SidInstrument.cpp" line="79"/>
@@ -894,8 +894,8 @@ This chip was used in the Commodore 64 computer.</source>
     </message>
     <message>
         <location filename="../../plugins/Vestige/Vestige.cpp" line="69"/>
-        <source>VST-host for using VST(i)-plugins within LMMS</source>
-        <translation>LMMS에서 VST(i) 플러그인을 사용할 수 있는 VST 호스트</translation>
+        <source>VST-host for using VST(i)-plugins within LM-daw</source>
+        <translation>LM-daw에서 VST(i) 플러그인을 사용할 수 있는 VST 호스트</translation>
     </message>
     <message>
         <location filename="../../plugins/Vibed/Vibed.cpp" line="55"/>
@@ -904,8 +904,8 @@ This chip was used in the Commodore 64 computer.</source>
     </message>
     <message>
         <location filename="../../plugins/VstEffect/VstEffect.cpp" line="48"/>
-        <source>plugin for using arbitrary VST effects inside LMMS.</source>
-        <translation>LMMS에서 임의의 VST 이펙트를 사용할 수 있는 플러그인입니다.</translation>
+        <source>plugin for using arbitrary VST effects inside LM-daw.</source>
+        <translation>LM-daw에서 임의의 VST 이펙트를 사용할 수 있는 플러그인입니다.</translation>
     </message>
     <message>
         <location filename="../../plugins/Watsyn/Watsyn.cpp" line="50"/>
@@ -977,8 +977,8 @@ This chip was used in the Commodore 64 computer.</source>
     </message>
     <message>
         <location filename="../../src/core/PluginFactory.cpp" line="188"/>
-        <source>LMMS plugin %1 does not have a plugin descriptor named %2!</source>
-        <translation>LMMS 플러그인 %1에 %2라는 이름의 플러그인 설명자가 없습니다!</translation>
+        <source>LM-daw plugin %1 does not have a plugin descriptor named %2!</source>
+        <translation>LM-daw 플러그인 %1에 %2라는 이름의 플러그인 설명자가 없습니다!</translation>
     </message>
 </context>
 <context>
@@ -1284,8 +1284,8 @@ This chip was used in the Commodore 64 computer.</source>
     </message>
     <message>
         <location filename="../../src/core/audio/AudioJack.cpp" line="142"/>
-        <source>LMMS was kicked by JACK for some reason. Therefore the JACK backend of LMMS has been restarted. You will have to make manual connections again.</source>
-        <translation>LMMS는 알 수 없는 이유로 JACK에 의해 중지되었습니다. 그 결과 LMMS의 JACK 백엔드가 다시 시작되었습니다. 수동 연결을 다시 설정하십시오.</translation>
+        <source>LM-daw was kicked by JACK for some reason. Therefore the JACK backend of LM-daw has been restarted. You will have to make manual connections again.</source>
+        <translation>LM-daw는 알 수 없는 이유로 JACK에 의해 중지되었습니다. 그 결과 LM-daw의 JACK 백엔드가 다시 시작되었습니다. 수동 연결을 다시 설정하십시오.</translation>
     </message>
     <message>
         <location filename="../../src/core/audio/AudioJack.cpp" line="149"/>
@@ -1294,8 +1294,8 @@ This chip was used in the Commodore 64 computer.</source>
     </message>
     <message>
         <location filename="../../src/core/audio/AudioJack.cpp" line="150"/>
-        <source>The JACK server seems to have been shutdown and starting a new instance failed. Therefore LMMS is unable to proceed. You should save your project and restart JACK and LMMS.</source>
-        <translation>JACK 서버가 종료된 것으로 보이며 새 인스턴스 시작에도 실패했습니다. 따라서 LMMS를 계속 진행할 수 없습니다. 프로젝트를 저장한 뒤 JACK과 LMMS를 다시 시작하십시오.</translation>
+        <source>The JACK server seems to have been shutdown and starting a new instance failed. Therefore LM-daw is unable to proceed. You should save your project and restart JACK and LM-daw.</source>
+        <translation>JACK 서버가 종료된 것으로 보이며 새 인스턴스 시작에도 실패했습니다. 따라서 LM-daw를 계속 진행할 수 없습니다. 프로젝트를 저장한 뒤 JACK과 LM-daw를 다시 시작하십시오.</translation>
     </message>
     <message>
         <location filename="../../src/core/audio/AudioJack.cpp" line="480"/>
@@ -3560,8 +3560,8 @@ This chip was used in the Commodore 64 computer.</source>
     </message>
     <message>
         <location filename="../../plugins/MidiImport/MidiImport.cpp" line="111"/>
-        <source>You did not compile LMMS with support for SoundFont2 player, which is used to add default sound to imported MIDI files. Therefore no sound will be played back after importing this MIDI file.</source>
-        <translation>가져온 MIDI 파일에 기본 사운드를 추가하는 SoundFont2 플레이어 지원 없이 LMMS를 컴파일했습니다. 따라서 이 MIDI 파일을 가져온 뒤에는 소리가 재생되지 않습니다.</translation>
+        <source>You did not compile LM-daw with support for SoundFont2 player, which is used to add default sound to imported MIDI files. Therefore no sound will be played back after importing this MIDI file.</source>
+        <translation>가져온 MIDI 파일에 기본 사운드를 추가하는 SoundFont2 플레이어 지원 없이 LM-daw를 컴파일했습니다. 따라서 이 MIDI 파일을 가져온 뒤에는 소리가 재생되지 않습니다.</translation>
     </message>
     <message>
         <location filename="../../plugins/MidiImport/MidiImport.cpp" line="296"/>
@@ -4762,8 +4762,8 @@ This chip was used in the Commodore 64 computer.</source>
     </message>
     <message>
         <location filename="../../src/core/PeakController.cpp" line="214"/>
-        <source>Due to a bug in older version of LMMS, the peak controllers may not be connect properly. Please ensure that peak controllers are connected properly and re-save this file. Sorry for any inconvenience caused.</source>
-        <translation>이전 버전 LMMS의 버그로 인해 피크 컨트롤러가 제대로 연결되지 않았을 수 있습니다. 피크 컨트롤러가 제대로 연결되었는지 확인 후 이 파일을 다시 저장해 주시기 바랍니다. 불편을 드려 죄송합니다.</translation>
+        <source>Due to a bug in older version of LM-daw, the peak controllers may not be connect properly. Please ensure that peak controllers are connected properly and re-save this file. Sorry for any inconvenience caused.</source>
+        <translation>이전 버전 LM-daw의 버그로 인해 피크 컨트롤러가 제대로 연결되지 않았을 수 있습니다. 피크 컨트롤러가 제대로 연결되었는지 확인 후 이 파일을 다시 저장해 주시기 바랍니다. 불편을 드려 죄송합니다.</translation>
     </message>
 </context>
 <context>
@@ -5478,8 +5478,8 @@ Reason: &quot;%2&quot;</source>
     </message>
     <message>
         <location filename="../../src/core/Song.cpp" line="1198"/>
-        <source>LMMS Error report</source>
-        <translation>LMMS 오류 보고</translation>
+        <source>LM-daw Error report</source>
+        <translation>LM-daw 오류 보고</translation>
     </message>
     <message>
         <location filename="../../src/core/Song.cpp" line="1491"/>
@@ -5563,9 +5563,9 @@ Reason: &quot;%2&quot;</source>
     <message>
         <location filename="../../src/core/ImportFilter.cpp" line="81"/>
         <source>Couldn't find a filter for importing file %1.
-You should convert this file into a format supported by LMMS using another software.</source>
+You should convert this file into a format supported by LM-daw using another software.</source>
         <translation>%1 파일을 가져오기 위한 필터링를 찾을 수 없습니다.
-다른 소프트웨어를 사용하여 이 파일을 LMMS에서 지원하는 형식으로 변환해야 합니다.</translation>
+다른 소프트웨어를 사용하여 이 파일을 LM-daw에서 지원하는 형식으로 변환해야 합니다.</translation>
     </message>
     <message>
         <location filename="../../src/core/ImportFilter.cpp" line="100"/>
@@ -7223,8 +7223,8 @@ Press &lt;Shift&gt; for destructive splitting.</source>
     </message>
     <message>
         <location filename="../../src/gui/modals/ControllerConnectionDialog.cpp" line="332"/>
-        <source>LMMS</source>
-        <translation>LMMS</translation>
+        <source>LM-daw</source>
+        <translation>LM-daw</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/ControllerConnectionDialog.cpp" line="332"/>
@@ -8862,8 +8862,8 @@ Please make sure you have write permission to the file and the directory contain
     </message>
     <message>
         <location filename="../../src/gui/GuiApplication.cpp" line="98"/>
-        <source>The LMMS working directory %1 does not exist. Create it now? You can change the directory later via Edit -&gt; Settings.</source>
-        <translation>LMMS 작업 디렉터리 %1이(가) 없습니다. 지금 만드시겠습니까? 나중에 편집 -&gt; 설정을 통해 디렉터리를 변경할 수 있습니다.</translation>
+        <source>The LM-daw working directory %1 does not exist. Create it now? You can change the directory later via Edit -&gt; Settings.</source>
+        <translation>LM-daw 작업 디렉터리 %1이(가) 없습니다. 지금 만드시겠습니까? 나중에 편집 -&gt; 설정을 통해 디렉터리를 변경할 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../../src/gui/GuiApplication.cpp" line="156"/>
@@ -10517,8 +10517,8 @@ Double click to pick a file.</source>
     </message>
     <message>
         <location filename="../../src/gui/LmmsStyle.cpp" line="153"/>
-        <source>LMMS theme file %1 has been reloaded.</source>
-        <translation>LMMS 테마 파일 %1을 다시 불러왔습니다.</translation>
+        <source>LM-daw theme file %1 has been reloaded.</source>
+        <translation>LM-daw 테마 파일 %1을 다시 불러왔습니다.</translation>
     </message>
 </context>
 <context>
@@ -10552,8 +10552,8 @@ Please make sure you have write permission to the file and the directory contain
     </message>
     <message>
         <location filename="../../src/core/main.cpp" line="795"/>
-        <source>There is a recovery file present. It looks like the last session did not end properly or another instance of LMMS is already running. Do you want to recover the project of this session?</source>
-        <translation>복구 파일이 존재합니다. 이전에 LMMS가 비정상 종료되었거나 여러 개의 LMMS 인스턴스가 동시에 실행 중인 것 같습니다. 복구 파일로부터 프로젝트를 복구하시겠습니까?</translation>
+        <source>There is a recovery file present. It looks like the last session did not end properly or another instance of LM-daw is already running. Do you want to recover the project of this session?</source>
+        <translation>복구 파일이 존재합니다. 이전에 LM-daw가 비정상 종료되었거나 여러 개의 LM-daw 인스턴스가 동시에 실행 중인 것 같습니다. 복구 파일로부터 프로젝트를 복구하시겠습니까?</translation>
     </message>
     <message>
         <location filename="../../src/core/main.cpp" line="800"/>
@@ -10563,8 +10563,8 @@ Please make sure you have write permission to the file and the directory contain
     </message>
     <message>
         <location filename="../../src/core/main.cpp" line="801"/>
-        <source>Recover the file. Please don&apos;t run multiple instances of LMMS when you do this.</source>
-        <translation>파일을 복구합니다. 이 작업을 수행할 때 LMMS의 여러 인스턴스를 실행하지 마세요.</translation>
+        <source>Recover the file. Please don&apos;t run multiple instances of LM-daw when you do this.</source>
+        <translation>파일을 복구합니다. 이 작업을 수행할 때 LM-daw의 여러 인스턴스를 실행하지 마세요.</translation>
     </message>
     <message>
         <location filename="../../src/core/main.cpp" line="803"/>
@@ -10824,7 +10824,7 @@ Please make sure you have write permission to the file and the directory contain
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="484"/>
-        <source>Failed to setup audio device for playback. Try adjusting your audio device settings (e.g. the sample rate), then restart LMMS.</source>
+        <source>Failed to setup audio device for playback. Try adjusting your audio device settings (e.g. the sample rate), then restart LM-daw.</source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -10839,8 +10839,8 @@ Please make sure you have write permission to the file and the directory contain
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="592"/>
-        <source>LMMS %1</source>
-        <translation>LMMS %1</translation>
+        <source>LM-daw %1</source>
+        <translation>LM-daw %1</translation>
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="611"/>
@@ -10869,8 +10869,8 @@ Please make sure you have write permission to the file and the directory contain
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="749"/>
-        <source>LMMS (*.mmp *.mmpz)</source>
-        <translation>LMMS (*.mmp *.mmpz)</translation>
+        <source>LM-daw (*.mmp *.mmpz)</source>
+        <translation>LM-daw (*.mmp *.mmpz)</translation>
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="792"/>
@@ -10879,13 +10879,13 @@ Please make sure you have write permission to the file and the directory contain
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="793"/>
-        <source>LMMS Project</source>
-        <translation>LMMS 프로젝트</translation>
+        <source>LM-daw Project</source>
+        <translation>LM-daw 프로젝트</translation>
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="794"/>
-        <source>LMMS Project Template</source>
-        <translation>LMMS 프로젝트 템플릿</translation>
+        <source>LM-daw Project Template</source>
+        <translation>LM-daw 프로젝트 템플릿</translation>
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="824"/>
@@ -10909,10 +10909,10 @@ Please make sure you have write permission to the file and the directory contain
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="907"/>
-        <source>Currently there's no help available in LMMS.
-Please visit http://lmms.sf.net/wiki for documentation on LMMS.</source>
-        <translation>현재 LMMS에서 사용할 수 있는 도움말이 없습니다.
-LMMS에 대한 문서는 http://lmms.sf.net/wiki를 방문하세요.</translation>
+        <source>Currently there's no help available in LM-daw.
+Please visit https://github.com/klingeris/LM-daw/wiki for documentation on LM-daw.</source>
+        <translation>현재 LM-daw에서 사용할 수 있는 도움말이 없습니다.
+LM-daw에 대한 문서는 https://github.com/klingeris/LM-daw/wiki를 방문하세요.</translation>
     </message>
     <message>
         <location filename="../../src/gui/MainWindow.cpp" line="1067"/>
@@ -13944,8 +13944,8 @@ Shift-click to open the note in Automation Editor</source>
     </message>
     <message>
         <location filename="../../src/gui/modals/SetupDialog.cpp" line="825"/>
-        <source>LMMS working directory</source>
-        <translation>LMMS 작업 디렉터리</translation>
+        <source>LM-daw working directory</source>
+        <translation>LM-daw 작업 디렉터리</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/SetupDialog.cpp" line="829"/>
@@ -14031,8 +14031,8 @@ Latency: %2 ms</source>
     </message>
     <message>
         <location filename="../../src/gui/modals/SetupDialog.cpp" line="1323"/>
-        <source>Choose the LMMS working directory</source>
-        <translation>LMMS 작업 디렉터리 고르기</translation>
+        <source>Choose the LM-daw working directory</source>
+        <translation>LM-daw 작업 디렉터리 고르기</translation>
     </message>
     <message>
         <location filename="../../src/gui/modals/SetupDialog.cpp" line="1340"/>
@@ -14622,8 +14622,8 @@ Latency: %2 ms</source>
     </message>
     <message>
         <location filename="../../src/core/DataFile.cpp" line="2170"/>
-        <source>This %1 was created with LMMS %2</source>
-        <translation>이 %1은(는) LMMS %2(으)로 만들어졌습니다</translation>
+        <source>This %1 was created with LM-daw %2</source>
+        <translation>이 %1은(는) LM-daw %2(으)로 만들어졌습니다</translation>
     </message>
     <message>
         <location filename="../../src/gui/editors/SongEditor.cpp" line="80"/>
@@ -15617,8 +15617,8 @@ Latency: %2 ms</source>
     </message>
     <message>
         <location filename="../../plugins/Vestige/Vestige.cpp" line="513"/>
-        <source>Control VST plugin from LMMS host</source>
-        <translation>LMMS 호스트에서 VST 플러그인 제어</translation>
+        <source>Control VST plugin from LM-daw host</source>
+        <translation>LM-daw 호스트에서 VST 플러그인 제어</translation>
     </message>
     <message>
         <location filename="../../plugins/Vestige/Vestige.cpp" line="526"/>
@@ -15834,8 +15834,8 @@ Latency: %2 ms</source>
     </message>
     <message>
         <location filename="../../plugins/VstEffect/VstEffectControlDialog.cpp" line="103"/>
-        <source>Control VST plugin from LMMS host</source>
-        <translation>LMMS 호스트에서 VST 플러그인 제어</translation>
+        <source>Control VST plugin from LM-daw host</source>
+        <translation>LM-daw 호스트에서 VST 플러그인 제어</translation>
     </message>
     <message>
         <location filename="../../plugins/VstEffect/VstEffectControlDialog.cpp" line="119"/>

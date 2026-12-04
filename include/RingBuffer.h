@@ -1,5 +1,5 @@
 /*
- * RingBuffer.h - an effective and flexible implementation of a ringbuffer for LMMS
+ * RingBuffer.h - an effective and flexible implementation of a ringbuffer for LM-daw
  *
  * Copyright (c) 2014 Vesa Kivimäki
  * Copyright (c) 2005-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
@@ -37,7 +37,7 @@ namespace lmms
 
 class SampleFrame;
 
-/** \brief A basic LMMS ring buffer for single-thread use. For thread and realtime safe alternative see LocklessRingBuffer.
+/** \brief A basic LM-daw ring buffer for single-thread use. For thread and realtime safe alternative see LocklessRingBuffer.
 */
 class LMMS_EXPORT RingBuffer : public QObject
 {

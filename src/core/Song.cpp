@@ -1081,7 +1081,7 @@ void Song::loadProject( const QString & fileName )
 
 	getTimeline(PlayMode::Song).setLoopEnabled(false);
 
-	//Backward compatibility for LMMS <= 0.4.15
+	//Backward compatibility for LM-daw <= 0.4.15
 	PeakController::initGetControllerBySetting();
 
 	// Load mixer first to be able to set the correct range for mixer channels
@@ -1199,7 +1199,7 @@ void Song::loadProject( const QString & fileName )
 	{
 		if ( getGUI() != nullptr )
 		{
-			QMessageBox::warning( nullptr, tr("LMMS Error report"), errorSummary(),
+			QMessageBox::warning( nullptr, tr("LM-daw Error report"), errorSummary(),
 							QMessageBox::Ok );
 		}
 		else

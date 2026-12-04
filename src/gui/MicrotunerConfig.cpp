@@ -493,7 +493,7 @@ bool MicrotunerConfig::loadKeymapFromFile()
 		QString line = stream.readLine();
 		if (line != "" && line[0] == '!')
 		{
-			if (line.length() > 1 && line[1] == '!' && i == -7)		// LMMS extension: double "!" occurring before any
+			if (line.length() > 1 && line[1] == '!' && i == -7)		// LM-daw extension: double "!" occurring before any
 			{														// value is loaded marks a description field.
 				m_keymapNameEdit->setText(line.mid(2));
 			}
@@ -533,7 +533,7 @@ bool MicrotunerConfig::saveScaleToFile()
 
 	QTextStream stream(&file);
 	stream << "! " << QFileInfo(fileName).fileName() << "\n";
-	stream << "! Exported from LMMS " LMMS_VERSION "\n";
+	stream << "! Exported from LM-daw " LMMS_VERSION "\n";
 	stream << "!\n";
 	stream << "! Scale description:\n";
 	stream << m_scaleNameEdit->text() << "\n";
@@ -565,7 +565,7 @@ bool MicrotunerConfig::saveKeymapToFile()
 
 	QTextStream stream(&file);
 	stream << "! " << QFileInfo(fileName).fileName() << "\n";
-	stream << "! Exported from LMMS " LMMS_VERSION "\n";
+	stream << "! Exported from LM-daw " LMMS_VERSION "\n";
 	stream << "!\n";
 	stream << "! Keymap description:\n";
 	stream << "!!" << m_keymapNameEdit->text() << "\n";

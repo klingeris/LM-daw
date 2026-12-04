@@ -277,8 +277,8 @@ bool TrackContentWidget::canPasteSelection( TimePos clipPos, const QDropEvent* d
 {
 	const QMimeData * mimeData = de->mimeData();
 
-	// If the source of the DropEvent is the current instance of LMMS we don't allow pasting in the same bar
-	// if it's another instance of LMMS we allow it
+	// If the source of the DropEvent is the current instance of LM-daw we don't allow pasting in the same bar
+	// if it's another instance of LM-daw we allow it
 	return de->source()
 		? canPasteSelection( clipPos, mimeData )
 		: canPasteSelection( clipPos, mimeData, true );

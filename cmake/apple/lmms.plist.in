@@ -13,7 +13,7 @@
     <string>APPL</string>
 
     <key>CFBundleGetInfoString</key>
-    <string>@CPACK_PROJECT_NAME_UCASE@ @CPACK_PROJECT_VERSION@</string>
+    <string>@CPACK_PROJECT_DISPLAY_NAME@ @CPACK_PROJECT_VERSION@</string>
 
 <!--
     #############################################################
@@ -41,7 +41,7 @@
     <string>@VERSIONCPACK_PROJECT_VERSION@</string>
 
     <key>CFBundleName</key>
-    <string>@CPACK_PROJECT_NAME_UCASE@</string>
+    <string>@CPACK_PROJECT_DISPLAY_NAME@</string>
 
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
@@ -60,7 +60,7 @@
         <key>CFBundleTypeIconFile</key>
         <string>project</string>
         <key>CFBundleTypeName</key>
-        <string>@CPACK_PROJECT_NAME_UCASE@ Project</string>
+        <string>@CPACK_PROJECT_DISPLAY_NAME@ Project</string>
         <key>CFBundleTypeOSTypes</key>
            <array>
              <string>mmpz</string>
@@ -81,7 +81,7 @@
         <key>CFBundleTypeIconFile</key>
         <string>project</string>
         <key>CFBundleTypeName</key>
-        <string>@CPACK_PROJECT_NAME_UCASE@ Project (uncompressed)</string>
+        <string>@CPACK_PROJECT_DISPLAY_NAME@ Project (uncompressed)</string>
         <key>CFBundleTypeOSTypes</key>
            <array>
              <string>mmp</string>
@@ -104,7 +104,7 @@
                 <key>UTTypeReferenceURL</key>
                 <string>@CPACK_PROJECT_URL@</string>
                 <key>UTTypeDescription</key>
-                <string>@CPACK_PROJECT_VERSIONPROJECT_NAME_UCASE@ Project</string>
+                <string>@CPACK_PROJECT_DISPLAY_NAME@ Project</string>
                 <key>UTTypeIconFile</key>
                 <string>project</string>
                 <key>UTTypeConformsTo</key>
@@ -126,7 +126,7 @@
                 <key>UTTypeReferenceURL</key>
                 <string>@CPACK_PROJECT_URL@</string>
                 <key>UTTypeDescription</key>
-                <string>@CPACK_PROJECT_NAME_UCASE@ Project (uncompressed)</string>
+                <string>@CPACK_PROJECT_DISPLAY_NAME@ Project (uncompressed)</string>
                 <key>UTTypeIconFile</key>
                 <string>project</string>
                 <key>UTTypeConformsTo</key>

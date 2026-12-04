@@ -275,7 +275,7 @@ bool RemotePluginClient::processMessage( const message & _m )
 			break;
 
 		case IdBufferSizeInformation:
-			// Should LMMS gain the ability to change buffer size
+			// Should LM-daw gain the ability to change buffer size
 			// without a restart, it must wait for this message to
 			// complete processing or else risk VST crashes
 			m_bufferSize = _m.getInt();

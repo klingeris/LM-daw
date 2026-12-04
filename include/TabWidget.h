@@ -1,5 +1,5 @@
 /*
- * TabWidget.h - LMMS-tabwidget
+ * TabWidget.h - LM-daw-tabwidget
  *
  * Copyright (c) 2005-2008 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *

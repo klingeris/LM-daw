@@ -38,7 +38,7 @@ namespace lmms
 {
 
 
-//! Top level class; handles LMMS interface and feeds data to the data processor.
+//! Top level class; handles LM-daw interface and feeds data to the data processor.
 class Analyzer : public Effect
 {
 public:
@@ -55,12 +55,12 @@ private:
 	SaProcessor m_processor;
 	SaControls m_controls;
 
-	// Maximum LMMS buffer size (hard coded, the actual constant is hard to get)
+	// Maximum LM-daw buffer size (hard coded, the actual constant is hard to get)
 	const unsigned int m_maxBufferSize = 4096;
 
 	// QThread::create() workaround
 	// Replace DataprocLauncher by QThread and replace initializer in constructor
-	// with the following commented line when LMMS CI starts using Qt > 5.9
+	// with the following commented line when LM-daw CI starts using Qt > 5.9
 	//m_processorThread = QThread::create([=]{m_processor.analyze(m_inputBuffer);});
 	DataprocLauncher m_processorThread;
 

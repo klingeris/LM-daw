@@ -27,7 +27,7 @@
  * Original version: 6f22ee0 from https://github.com/drobilla/jalv.git
  * Minor changes have been done, but no functional changes.
  * Considering this as an "external library", the identifiers do not need to
- * match the LMMS coding conventions.
+ * match the LM-daw coding conventions.
  */
 
 #ifndef LMMS_LV2_EVBUF_H

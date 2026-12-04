@@ -116,11 +116,11 @@ public:
 		utils for the run thread
 	*/
 
-	//! @brief Copy values from the LMMS core (connected models, MIDI events, ...) into
+	//! @brief Copy values from the LM-daw core (connected models, MIDI events, ...) into
 	//! the respective ports
 	void copyModelsFromCore();
 
-	//! @brief Bring values from all ports to the LMMS core
+	//! @brief Bring values from all ports to the LM-daw core
 	void copyModelsToCore();
 
 	//! @brief Copy buffer passed by the core into our ports
@@ -205,7 +205,7 @@ private:
 	void initMOptions(); //!< initialize m_options
 	void initPluginSpecificFeatures();
 
-	//! load a file in the plugin, but don't do anything in LMMS
+	//! load a file in the plugin, but don't do anything in LM-daw
 	void loadFileInternal(const QString &file);
 	//! allocate m_ports, fill all with metadata, and assign meaning of ports
 	void createPorts();

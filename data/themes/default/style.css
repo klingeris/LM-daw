@@ -1,5 +1,5 @@
 /********************
- * LMMS style sheet *
+ * LM-daw style sheet *
  ********************/
 
 /* most foreground text items */
@@ -24,7 +24,7 @@ QTreeWidget::branch:hover {
 
 QTreeWidget::item:selected,
 QTreeWidget::branch:selected {
-	background-color: #17793b;
+	background-color: #c81e1e;
 	padding-left: 0px;
 }
 
@@ -87,7 +87,7 @@ QLineEdit:read-only {
 /* text box when it wants text */
 
 QLineEdit:focus {
-	border: 1px solid #0bd556;
+	border: 1px solid #ef4444;
 }
 
 /* Set color and selection background color for various inputs.
@@ -95,7 +95,7 @@ QLineEdit:focus {
 
 QTextEdit, QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus {
 	color: #d1d8e4;
-	selection-background-color: #17793b;
+	selection-background-color: #c81e1e;
 }
 
 QToolTip {
@@ -177,8 +177,8 @@ lmms--gui--PositionLine {
 lmms--gui--PianoRoll {
 	background-color: #141616;
 	qproperty-backgroundShade: rgba(255, 255, 255, 10);
-	qproperty-noteModeColor: #0bd556;
-	qproperty-noteColor: #0bd556;
+	qproperty-noteModeColor: #ef4444;
+	qproperty-noteColor: #ef4444;
 	qproperty-stepNoteColor: #9b1313;
 	qproperty-currentStepNoteColor: rgb(245, 3, 139);
 	qproperty-noteTextColor: #ffffff;
@@ -189,20 +189,20 @@ lmms--gui--PianoRoll {
 	qproperty-ghostNoteTextColor: #ffffff;
 	qproperty-ghostNoteOpacity: 60;
 	qproperty-ghostNoteBorders: false;
-	qproperty-barColor: #078f3a;
+	qproperty-barColor: #f87171;
 	qproperty-markedSemitoneColor: rgba(255, 255, 255, 30);
 	qproperty-knifeCutLine: rgba(255, 0, 0, 255);
 	/* Piano keys */
 	qproperty-whiteKeyWidth: 64;
 	qproperty-whiteKeyActiveTextColor: #000;
 	qproperty-whiteKeyActiveTextShadow: #fff;
-	qproperty-whiteKeyActiveBackground: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #3ac467, stop:1 #3dd671);
+	qproperty-whiteKeyActiveBackground: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #f87171, stop:1 #f87171);
 	qproperty-whiteKeyInactiveTextColor: #000;
 	qproperty-whiteKeyInactiveTextShadow: #fff;
 	qproperty-whiteKeyInactiveBackground: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #d6d6d6, stop:1 #e3e3e3);
 	qproperty-whiteKeyDisabledBackground: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #a0a0a0, stop:1 #b0b0b0);
 	qproperty-blackKeyWidth: 48;
-	qproperty-blackKeyActiveBackground: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #3ac467, stop:1 #3dd671);
+	qproperty-blackKeyActiveBackground: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #f87171, stop:1 #f87171);
 	qproperty-blackKeyInactiveBackground: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #262626, stop:1 #313131);
 	qproperty-blackKeyDisabledBackground: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #606060, stop:1 #505050);
 
@@ -213,7 +213,7 @@ lmms--gui--PianoRoll {
 
 	/* Text on the white piano keys */
 	qproperty-textColor: #000;
-	qproperty-textColorLight: #0bd556;
+	qproperty-textColorLight: #ef4444;
 	qproperty-textShadow: #fff;
 }
 

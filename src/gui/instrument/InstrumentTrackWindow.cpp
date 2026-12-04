@@ -776,7 +776,7 @@ void InstrumentTrackWindow::updateSubWindow()
 
 		subWindow->setWindowFlag(Qt::WindowMaximizeButtonHint, instrumentViewResizable);
 
-		// TODO This is only needed if the sub window is implemented with LMMS' own SubWindow class.
+		// TODO This is only needed if the sub window is implemented with LM-daw's own SubWindow class.
 		// If an QMdiSubWindow is used everything works automatically. It seems that SubWindow is
 		// missing some implementation details that QMdiSubWindow has.
 		auto subWin = dynamic_cast<SubWindow*>(subWindow);

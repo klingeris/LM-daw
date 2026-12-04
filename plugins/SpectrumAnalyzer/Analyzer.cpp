@@ -61,7 +61,7 @@ Analyzer::Analyzer(Model *parent, const Plugin::Descriptor::SubPluginFeatures::K
 	m_processor(&m_controls),
 	m_controls(this),
 	m_processorThread(m_processor, m_inputBuffer),
-	// Buffer is sized to cover 4* the current maximum LMMS audio buffer size,
+	// Buffer is sized to cover 4* the current maximum LM-daw audio buffer size,
 	// so that it has some reserve space in case data processor is busy.
 	m_inputBuffer(4 * m_maxBufferSize)
 {

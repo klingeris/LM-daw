@@ -80,48 +80,48 @@ Prefix:		%{_prefix}
 
 
 %description
-LMMS aims to be a free alternative to popular (but commercial and closed-
+LM-daw aims to be a free alternative to popular (but commercial and closed-
 source) programs like FruityLoops, Cubase and Logic giving you the ability of
 producing music with your computer by creating/synthesizing sounds, arranging
 samples, playing live with keyboard and much more...
 
-LMMS combines the features of a tracker-/sequencer-program (pattern-/channel-/
+LM-daw combines the features of a tracker-/sequencer-program (pattern-/channel-/
 sample-/song-/effect-management) and those of powerful synthesizers and
 samplers in a modern, user-friendly and easy to use graphical user-interface.
 
-LMMS is still in heavy development, so with this version please don't expect a
+LM-daw is still in heavy development, so with this version please don't expect a
 complete, ready and bugfree program!!
 
 
 %description -l de
-LMMS ist eine freie Alternative zu bekannten (aber kommerziellen und
+LM-daw ist eine freie Alternative zu bekannten (aber kommerziellen und
 Closed-Source-) Programmen wie FruityLoops, Cubase und Logic, die Ihnen die
 Moeglichkeit geben, mit Ihrem Computer Musik zu produzieren, indem Sie
 Klaenge kreieren/synthetisieren, Samples anordnen, mit dem Keyboard live
 spielen usw....
 
-LMMS kombiniert die Funktionen eines Tracker-/Sequenzer-Programms (Pattern-/
+LM-daw kombiniert die Funktionen eines Tracker-/Sequenzer-Programms (Pattern-/
 Kanal-/Sample-/Song-/Effekt-Management) und die von leistungsfaehigen
 Synthesizern und Samplern in einer modernen, benutzerfreundlichen und einfach zu
 benutzenden grafischen Oberflaeche.
 
-Derzeit befindet sich LMMS komplett in Entwicklung. Also erwarten Sie bitte mit
+Derzeit befindet sich LM-daw komplett in Entwicklung. Also erwarten Sie bitte mit
 dieser Version nicht ein vollstaendiges, fertiges und fehlerfreies Programm!!
 
 
 %package data
-Summary:	samples, presets, demo-projects and localization-files for LMMS
-Summary(de):	Samples, Presets, Demo-Projekte und Lokalisierungsdateien fuer LMMS
+Summary:	samples, presets, demo-projects and localization-files for LM-daw
+Summary(de):	Samples, Presets, Demo-Projekte und Lokalisierungsdateien fuer LM-daw
 Group:		Applications/Multimedia
 Provides:	lmms-data = %{version}-%{release}
 
 %description data
-This package contains platform-independent data and resources for LMMS, e.g.
+This package contains platform-independent data and resources for LM-daw, e.g.
 samples, presets and demo-projects.
 
 
 %description data -l de
-Dieses Paket beinhaltet plattform-unabhaengige Daten und Resourcen fuer LMMS,
+Dieses Paket beinhaltet plattform-unabhaengige Daten und Resourcen fuer LM-daw,
 wie z.B. Samples, Presets und Demo-Projekte.
 
 
@@ -156,7 +156,7 @@ wie z.B. Samples, Presets und Demo-Projekte.
 # Create a desktop menu entry
 %{__cat} > %{name}.desktop << EOF
 [Desktop Entry]
-Name=LMMS
+Name=LM-daw
 Comment=Powerful sequencer-, synthesizer- and sample-studio for Linux
 Exec=lmms
 Icon=%{_datadir}/%{name}/themes/default/icon.png

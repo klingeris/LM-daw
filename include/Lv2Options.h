@@ -61,7 +61,7 @@ namespace lmms
 class Lv2Options
 {
 public:
-	//! Return if an option is supported by LMMS
+	//! Return if an option is supported by LM-daw
 	static bool isOptionSupported(LV2_URID key);
 	//! Mark option as supported
 	static void supportOption(LV2_URID key);

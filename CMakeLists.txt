@@ -59,10 +59,11 @@ STRING(TOUPPER          "${CMAKE_PROJECT_NAME}" PROJECT_NAME_UCASE)
 
 SET(PROJECT_YEAR 2026)
 
+SET(PROJECT_DISPLAY_NAME "LM-daw")
 SET(PROJECT_AUTHOR      "LMMS Developers and LM-daw Developers")
 SET(PROJECT_URL         "https://github.com/klingeris/LM-daw/")
 SET(PROJECT_EMAIL       "lmms-devel@lists.sourceforge.net")
-SET(PROJECT_DESCRIPTION "${PROJECT_NAME_UCASE} - Free music production software")
+SET(PROJECT_DESCRIPTION "LM-daw - Free music production software, based on LMMS")
 SET(PROJECT_COPYRIGHT   "2008-${PROJECT_YEAR} ${PROJECT_AUTHOR}")
 SET(VERSION_MAJOR       "1")
 SET(VERSION_MINOR       "3")
@@ -113,7 +114,7 @@ option(WANT_MSAN 	"Enable MemorySanitizer" OFF)
 option(WANT_UBSAN 	"Enable UndefinedBehaviorSanitizer" OFF)
 option(WANT_RTSAN 	"Enable RealtimeSanitizer" OFF)
 option(WANT_DEBUG_GPROF	"Enable gprof profiler" OFF)
-OPTION(BUNDLE_QT_TRANSLATIONS	"Install Qt translation files for LMMS" OFF)
+OPTION(BUNDLE_QT_TRANSLATIONS	"Install Qt translation files for LM-daw" OFF)
 option(WANT_DEBUG_CPACK "Show detailed logs for packaging commands" OFF)
 option(WANT_CPACK_TARBALL "Request CPack to create a tarball instead of an installer" OFF)
 option(WANT_QT6 "Build with experimental Qt6 support" OFF)
@@ -139,7 +140,7 @@ if(NOT TARGET_UARCH)
 	set(TARGET_UARCH ${_default_target_uarch} CACHE STRING "Choose the target microarchitecture" FORCE)
 	# Accepted options:
 	# - "none":     No microarchitecture is set. Uses the compiler default.
-	# - "official": Targets the baseline microarchitecture of official LMMS releases.
+	# - "official": Targets the baseline microarchitecture of official LM-daw releases.
 	# - "custom":   Targets the microarchitecture specified by TARGET_UARCH_FLAGS.
 	# - "native":   Targets the highest microarchitecture level supported by the build machine.
 	set_property(CACHE TARGET_UARCH PROPERTY STRINGS "none" "official" "custom" "native")
@@ -226,7 +227,7 @@ ELSE()
 ENDIF()
 
 IF(LMMS_BUILD_OPENBSD)
-	# LMMS finds SDL and compiles fine with it enabled, but it doesn't
+	# LM-daw finds SDL and compiles fine with it enabled, but it doesn't
 	# appear as an option when choosing an audio backend in settings for
 	# some reason. This might be fixable, but the OpenBSD ports
 	# maintainers have also explicitly disabled SDL since 2010-10-28.
@@ -759,7 +760,7 @@ else()
 	message(STATUS "A CONTRIBUTORS file was provided, so we'll use that instead of generating it")
 endif()
 
-# we somehow have to make LMMS-binary depend on MOC-files
+# we somehow have to make LM-daw-binary depend on MOC-files
 ADD_FILE_DEPENDENCIES("${CMAKE_BINARY_DIR}/lmmsconfig.h")
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang" AND NOT WIN32)

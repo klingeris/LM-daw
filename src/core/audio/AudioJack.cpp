@@ -139,8 +139,8 @@ void AudioJack::restartAfterZombified()
 		m_active = false;
 		startProcessing();
 		QMessageBox::information(gui::getGUI()->mainWindow(), tr("JACK client restarted"),
-			tr(	"LMMS was kicked by JACK for some reason. "
-				"Therefore the JACK backend of LMMS has been "
+			tr(	"LM-daw was kicked by JACK for some reason. "
+				"Therefore the JACK backend of LM-daw has been "
 				"restarted. You will have to make manual "
 				"connections again."));
 	}
@@ -149,9 +149,9 @@ void AudioJack::restartAfterZombified()
 		QMessageBox::information(gui::getGUI()->mainWindow(), tr("JACK server down"),
 			tr(	"The JACK server seems to have been shutdown "
 				"and starting a new instance failed. "
-				"Therefore LMMS is unable to proceed. "
+				"Therefore LM-daw is unable to proceed. "
 				"You should save your project and restart "
-				"JACK and LMMS."));
+				"JACK and LM-daw."));
 	}
 }
 
@@ -293,7 +293,7 @@ void AudioJack::startProcessingImpl()
 
 	m_active = true;
 
-	// try to sync JACK's and LMMS's buffer-size
+	// try to sync JACK's and LM-daw's buffer-size
 	//	jack_set_buffer_size( m_client, audioEngine()->framesPerPeriod() );
 
 	const auto cm = ConfigManager::inst();
@@ -457,11 +457,11 @@ void AudioJack::shutdownCallback(void* udata) noexcept LMMS_NONBLOCKING
 AudioJack::setupWidget::setupWidget(QWidget* parent)
 	: AudioDeviceSetupWidget(AudioJack::name(), parent)
 {
-	// TODO: Once backend can be changed without restarting LMMS, add a button to start/stop
+	// TODO: Once backend can be changed without restarting LM-daw, add a button to start/stop
 	//       the JACK server and an indicator for the JACK server status.
 
 	jack_status_t status;
-	m_client = jack_client_open("LMMS-Setup Dialog", JackNoStartServer, &status);
+	m_client = jack_client_open("LM-daw-Setup Dialog", JackNoStartServer, &status);
 	if (!m_client)
 	{
 		// Failure is expected when not using the JACK backend
@@ -601,7 +601,7 @@ QMenu* AudioJack::setupWidget::buildMenu(QToolButton* toolButton, const std::vec
 
 			if (clientName == filteredLMMSClientName)
 			{
-				// Prevent loops by not adding port of the LMMS client to the menu
+				// Prevent loops by not adding port of the LM-daw client to the menu
 				continue;
 			}
 

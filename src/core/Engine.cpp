@@ -1,5 +1,5 @@
 /*
- * Engine.cpp - implementation of LMMS' engine-system
+ * Engine.cpp - implementation of LM-daw's engine-system
  *
  * Copyright (c) 2006-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *

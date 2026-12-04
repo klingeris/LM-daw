@@ -1,5 +1,5 @@
 /*
- * GroupBox.cpp - groupbox for LMMS
+ * GroupBox.cpp - groupbox for LM-daw
  *
  * Copyright (c) 2005-2009 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *

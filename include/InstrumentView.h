@@ -61,7 +61,7 @@ public:
 
 
 
-//! Instrument view with fixed LMMS-default size
+//! Instrument view with fixed LM-daw-default size
 class LMMS_EXPORT InstrumentViewFixedSize : public InstrumentView
 {
 	QSize sizeHint() const override { return QSize(250, 250); }

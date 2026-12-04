@@ -810,7 +810,7 @@ std::vector<std::pair<float, std::string>> SaSpectrumView::makeLinearAmpTics(int
 }
 
 
-// Periodic update is called by LMMS.
+// Periodic update is called by LM-daw.
 void SaSpectrumView::periodicUpdate()
 {
 	// check if the widget is visible; if it is not, processing can be paused

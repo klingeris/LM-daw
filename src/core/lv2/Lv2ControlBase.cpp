@@ -74,7 +74,7 @@ Lv2ControlBase::~Lv2ControlBase() = default;
 
 void Lv2ControlBase::init(Model* meAsModel)
 {
-	int channelsLeft = DEFAULT_CHANNELS; // LMMS plugins are stereo
+	int channelsLeft = DEFAULT_CHANNELS; // LM-daw plugins are stereo
 	while (channelsLeft > 0)
 	{
 		std::unique_ptr<Lv2Proc> newOne = std::make_unique<Lv2Proc>(m_plugin, meAsModel);

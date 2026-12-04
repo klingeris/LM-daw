@@ -223,7 +223,7 @@ private:
 
 	//! @brief The maximum number of note events Lb302 can process per audio buffer.
 	//!
-	//! This value was arbitrarily chosen based off of stress tests with LMMS's
+	//! This value was arbitrarily chosen based off of stress tests with LM-daw's
 	//! buffer size set to its maximum value (4096 samples) to maximize the
 	//! ratio of enqueue operations to dequeue operations per buffer. It may be
 	//! adjusted as needed, but it must always be a power of 2.
@@ -257,7 +257,7 @@ private:
 
 	//! @brief Backing array for the multiple-producer single-consumer realtime-safe ring buffer queue for note events.
 	//!
-	//! This is used to implement monophony, since multiple LMMS threads can
+	//! This is used to implement monophony, since multiple LM-daw threads can
 	//! independently send note events to an instance of Lb302.
 	//!
 	//! @see s_maxPendingNotes

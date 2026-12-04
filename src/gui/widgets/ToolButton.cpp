@@ -1,5 +1,5 @@
 /*
- * ToolButton.cpp - implementation of LMMS-tool-button for common (cool) look
+ * ToolButton.cpp - implementation of LM-daw-tool-button for common (cool) look
  *
  * Copyright (c) 2005-2006 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * 

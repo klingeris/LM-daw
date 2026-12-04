@@ -55,7 +55,7 @@ Plugin::Descriptor PLUGIN_EXPORT ladspaeffect_plugin_descriptor =
 	"LADSPA",
 	QT_TRANSLATE_NOOP( "PluginBrowser",
 				"plugin for using arbitrary LADSPA-effects "
-				"inside LMMS." ),
+				"inside LM-daw." ),
 	"Danny McRae <khjklujn/at/users.sourceforge.net>",
 	0x0100,
 	Plugin::Type::Effect,
@@ -134,7 +134,7 @@ Effect::ProcessStatus LadspaEffect::processImpl(SampleFrame* buf, const f_cnt_t 
 		return ProcessStatus::Sleep;
 	}
 
-	// Copy the LMMS audio buffer to the LADSPA input buffer and initialize
+	// Copy the LM-daw audio buffer to the LADSPA input buffer and initialize
 	// the control ports.
 	ch_cnt_t channel = 0;
 	for( ch_cnt_t proc = 0; proc < processorCount(); ++proc )
@@ -199,7 +199,7 @@ Effect::ProcessStatus LadspaEffect::processImpl(SampleFrame* buf, const f_cnt_t 
 		(m_descriptor->run)(m_handles[proc], frames);
 	}
 
-	// Copy the LADSPA output buffers to the LMMS buffer.
+	// Copy the LADSPA output buffers to the LM-daw buffer.
 	channel = 0;
 	const float d = dryLevel();
 	const float w = wetLevel();

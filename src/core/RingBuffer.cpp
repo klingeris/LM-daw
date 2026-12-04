@@ -1,5 +1,5 @@
 /*
- * RingBuffer.cpp - an effective and flexible implementation of a ringbuffer for LMMS
+ * RingBuffer.cpp - an effective and flexible implementation of a ringbuffer for LM-daw
  *
  * Copyright (c) 2014 Vesa Kivimäki
  * Copyright (c) 2005-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>

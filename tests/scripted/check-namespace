@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 
 # This script checks the code for namespace related issues
-# Note: This script is not perfect. It can not parse all LMMS files,
+# Note: This script is not perfect. It can not parse all LM-daw files,
 #       and does not contain a complete C++ parser. If you encounter
 #       difficulties with this tests, it could be a fault of your
 #       changes, but it could also be a fault of this script.
@@ -52,7 +52,7 @@ def error(where, match, my_str):
 
 
 if not Path('.gitmodules').is_file():
-    print('You need to call this script from the LMMS top directory')
+    print('You need to call this script from the LM-daw top directory')
     exit(1)
 
 result = subprocess.run(['git', 'ls-files', '*.[ch]', '*.[ch]pp', ':!tests/*'],

@@ -436,7 +436,7 @@ void ConfigManager::loadConfigFile(const QString & configFile)
 
 			QDomNode node = root.firstChild();
 
-			// Cache LMMS version
+			// Cache LM-daw version
 			if (!root.attribute("version").isNull()) {
 				m_version = root.attribute("version");
 			}
@@ -754,7 +754,7 @@ void ConfigManager::initDevelopmentWorkingDir()
 	}
 }
 
-// If configversion is not present, we will convert the LMMS version to the appropriate
+// If configversion is not present, we will convert the LM-daw version to the appropriate
 // configuration file version for backwards compatibility.
 unsigned int ConfigManager::legacyConfigVersion()
 {

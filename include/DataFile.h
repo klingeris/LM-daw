@@ -1,5 +1,5 @@
 /*
- * DataFile.h - class for reading and writing LMMS data files
+ * DataFile.h - class for reading and writing LM-daw data files
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2012-2013 Paul Giblock <p/at/pgiblock.net>
@@ -150,7 +150,7 @@ private:
 	void upgrade_bbTcoRename();
 	void upgrade_sampleAndHold();
 
-	//! Update MIDI CC indexes, so that they are counted from 0. Older releases of LMMS count the CCs from 1.
+	//! Update MIDI CC indexes, so that they are counted from 0. Older releases of LM-daw count the CCs from 1.
 	void upgrade_midiCCIndexing();
 
 	void upgrade_loopsRename();

@@ -32,8 +32,8 @@
 namespace lmms
 {
 
-//! Types of issues that can cause LMMS to not load a plugin
-//! LMMS Plugins should use this to indicate errors
+//! Types of issues that can cause LM-daw to not load a plugin
+//! LM-daw Plugins should use this to indicate errors
 enum class PluginIssueType
 {
 	// port flow & type
@@ -55,7 +55,7 @@ enum class PluginIssueType
 	LogScaleMaxMissing,
 	LogScaleMinMaxDifferentSigns,
 	// features
-	FeatureNotSupported, //!< plugin requires functionality LMMS can't offer
+	FeatureNotSupported, //!< plugin requires functionality LM-daw can't offer
 	// misc
 	BadPortType, //!< port type not supported
 	Blocked,

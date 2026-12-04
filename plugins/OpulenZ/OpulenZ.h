@@ -50,7 +50,7 @@ class AutomatableButtonGroup;
 #define OPL2_NO_VOICE 255
 #define OPL2_VOICES 9
 
-// The "normal" range for LMMS pitchbends
+// The "normal" range for LM-daw pitchbends
 #define DEFAULT_BEND_CENTS 100
 
 class OpulenzInstrument : public Instrument

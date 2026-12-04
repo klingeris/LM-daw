@@ -607,7 +607,7 @@ void Sf2Instrument::reloadSynth()
 
 	if (m_internalSampleRate != Engine::audioEngine()->outputSampleRate())
 	{
-		// LMMS supports a sample rate of 192 kHZ, while FluidSynth only supports up to 96 kHZ.
+		// LM-daw supports a sample rate of 192 kHZ, while FluidSynth only supports up to 96 kHZ.
 		// Because of this, the instrument is resampled using libsamplerate when necessary.
 		// This uses linear interpolation, so the instrument's interpolation is set to FLUID_INTERP_LINEAR
 		// to match. A better option might be to make the interpolation option modifiable by the user, as well as only

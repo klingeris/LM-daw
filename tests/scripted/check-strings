@@ -29,7 +29,7 @@ def error(where, my_str):
     print(f'Error: {where}: {my_str}')
 
 # if a string makes a classname, we need to check if that class is in the source
-# however, some of these strings name classes that are not from LMMS, so these can be ignored for such checks:
+# however, some of these strings name classes that are not from LM-daw, so these can be ignored for such checks:
 def is_our_class(classname: str) -> int:
     return classname[0] != 'Q'  # Qt classes
 
@@ -37,7 +37,7 @@ def is_our_class(classname: str) -> int:
 # prepare some variables
 
 if not Path('.gitmodules').is_file():
-    print('You need to call this script from the LMMS top directory')
+    print('You need to call this script from the LM-daw top directory')
     exit(1)
 
 result = subprocess.run(['git', 'ls-files', '*.[ch]', '*.[ch]pp', '*.ui', ':!tests/*'],

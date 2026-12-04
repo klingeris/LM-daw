@@ -1,5 +1,5 @@
 /*
- * Mixer.cpp - effect mixer for LMMS
+ * Mixer.cpp - effect mixer for LM-daw
  *
  * Copyright (c) 2008-2011 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *

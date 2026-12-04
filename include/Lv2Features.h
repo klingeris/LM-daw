@@ -54,7 +54,7 @@ namespace lmms
 class Lv2Features
 {
 public:
-	//! Return if a feature is supported by LMMS
+	//! Return if a feature is supported by LM-daw
 	static bool isFeatureSupported(const char *featName);
 
 	Lv2Features();

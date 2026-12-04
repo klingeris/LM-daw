@@ -297,7 +297,7 @@ void Lv2Manager::initPlugins()
 		}
 	}
 
-	// TODO: might be better in the LMMS core
+	// TODO: might be better in the LM-daw core
 	if(ConfigManager::enableBlockedPlugins())
 	{
 		qWarning() <<

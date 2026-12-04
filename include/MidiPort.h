@@ -1,5 +1,5 @@
 /*
- * MidiPort.h - abstraction of MIDI ports which are part of LMMS' MIDI
+ * MidiPort.h - abstraction of MIDI ports which are part of LM-daw's MIDI
  *              sequencing system
  *
  * Copyright (c) 2005-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>

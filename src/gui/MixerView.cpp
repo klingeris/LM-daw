@@ -1,5 +1,5 @@
 /*
- * MixerView.cpp - effect-mixer-view for LMMS
+ * MixerView.cpp - effect-mixer-view for LM-daw
  *
  * Copyright (c) 2008-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *

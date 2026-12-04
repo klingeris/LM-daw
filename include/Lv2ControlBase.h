@@ -111,15 +111,15 @@ protected:
 	/*
 		utils for the run thread
 	*/
-	//! Copy values from the LMMS core (connected models, MIDI events, ...) into
+	//! Copy values from the LM-daw core (connected models, MIDI events, ...) into
 	//! the respective ports
 	void copyModelsFromLmms();
-	//! Bring values from all ports to the LMMS core
+	//! Bring values from all ports to the LM-daw core
 	void copyModelsToLmms() const;
 
-	//! Copy buffer passed by LMMS into our ports
+	//! Copy buffer passed by LM-daw into our ports
 	void copyBuffersFromLmms(const SampleFrame* buf, f_cnt_t frames);
-	//! Copy our ports into buffers passed by LMMS
+	//! Copy our ports into buffers passed by LM-daw
 	void copyBuffersToLmms(SampleFrame* buf, f_cnt_t frames) const;
 	//! Run the Lv2 plugin instance for @param frames frames
 	void run(f_cnt_t frames);
@@ -143,7 +143,7 @@ protected:
 private:
 	//! Independent processors
 	//! If this is a mono effect, the vector will have size 2 in order to
-	//! fulfill LMMS' requirement of having stereo input and output
+	//! fulfill LM-daw's requirement of having stereo input and output
 	std::vector<std::unique_ptr<Lv2Proc>> m_procs;
 
 	bool m_hasGUI = false;

@@ -34,7 +34,7 @@
 namespace lmms
 {
 
-// note: a bar was erroneously called "tact" in older versions of LMMS
+// note: a bar was erroneously called "tact" in older versions of LM-daw
 const int DefaultTicksPerBar = 192;
 const int DefaultStepsPerBar = 16;
 const int DefaultBeatsPerBar = DefaultTicksPerBar / DefaultStepsPerBar;

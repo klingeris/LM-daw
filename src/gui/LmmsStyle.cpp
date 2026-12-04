@@ -1,5 +1,5 @@
 /*
- * LmmsStyle.cpp - the graphical style used by LMMS to create a consistent
+ * LmmsStyle.cpp - the graphical style used by LM-daw to create a consistent
  *				  interface
  *
  * Copyright (c) 2007-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
@@ -150,7 +150,7 @@ LmmsStyle::LmmsStyle() :
 				qApp->setStyleSheet(file.readAll());
 				TextFloat::displayMessage(
 					tr("Theme updated"),
-					tr("LMMS theme file %1 has been reloaded.").arg(file.fileName()),
+					tr("LM-daw theme file %1 has been reloaded.").arg(file.fileName()),
 					embed::getIconPixmap("colorize"),
 					3000
 				);

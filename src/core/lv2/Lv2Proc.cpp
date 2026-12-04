@@ -266,7 +266,7 @@ void Lv2Proc::copyModelsFromCore()
 		}
 	} copy;
 
-	// feed each input port with the respective data from the LMMS core
+	// feed each input port with the respective data from the LM-daw core
 	for (const std::unique_ptr<Lv2Ports::PortBase>& port : m_ports)
 	{
 		if (port->m_flow == Lv2Ports::Flow::Input)
@@ -312,7 +312,7 @@ void Lv2Proc::copyModelsToCore()
 		}
 	} copy;
 
-	// fetch data from each output port and bring it to the LMMS core
+	// fetch data from each output port and bring it to the LM-daw core
 	for (const std::unique_ptr<Lv2Ports::PortBase>& port : m_ports)
 	{
 		if (port->m_flow == Lv2Ports::Flow::Output)
@@ -512,7 +512,7 @@ void Lv2Proc::initMOptions()
 {
 	/*
 		sampleRate:
-		LMMS can in theory inform plugins of a new sample rate.
+		LM-daw can in theory inform plugins of a new sample rate.
 		However, Lv2 plugins seem to not allow sample rate changes
 		(not even through LV2_Options_Interface) - it's assumed to be
 		fixed after being passed via LV2_Descriptor::instantiate.

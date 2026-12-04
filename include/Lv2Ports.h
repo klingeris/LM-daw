@@ -153,7 +153,7 @@ struct VisitablePort : public Base
 
 struct ControlPortBase : public VisitablePort<ControlPortBase, PortBase>
 {
-	//! LMMS models
+	//! LM-daw models
 	//! Always up-to-date, except during runs
 	std::unique_ptr<class AutomatableModel> m_connectedModel;
 
@@ -183,19 +183,19 @@ struct Audio : public VisitablePort<Audio, PortBase>
 {
 	Audio(std::size_t bufferSize, bool isSidechain);
 
-	//! @brief Copy buffer passed by LMMS into our ports
+	//! @brief Copy buffer passed by LM-daw into our ports
 	//! @param lmmsBuf The buffer to copy from
 	//! @param channel channel index into each sample frame
 	//! @param frames The length of the buffer @p lmmsBuf
 	void copyBuffersFromCore(const SampleFrame* lmmsBuf, unsigned channel, f_cnt_t frames);
 
-	//! @brief Add buffer passed by LMMS into our ports, and halve the result
+	//! @brief Add buffer passed by LM-daw into our ports, and halve the result
 	//! @param lmmsBuf The buffer to average from
 	//! @param channel channel index into each sample frame
 	//! @param frames The length of the buffer @p lmmsBuf
 	void averageWithBuffersFromCore(const SampleFrame* lmmsBuf, unsigned channel, f_cnt_t frames);
 
-	//! @brief Copy our ports into buffers passed by LMMS
+	//! @brief Copy our ports into buffers passed by LM-daw
 	//! @param lmmsBuf The buffer to copy into
 	//! @param channel channel index into each sample frame
 	//! @param frames The length of the buffer @p lmmsBuf

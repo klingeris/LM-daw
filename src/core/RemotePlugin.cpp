@@ -76,7 +76,7 @@ namespace lmms
 {
 
 // simple helper thread monitoring our RemotePlugin - if process terminates
-// unexpectedly invalidate plugin so LMMS doesn't lock up
+// unexpectedly invalidate plugin so LM-daw doesn't lock up
 ProcessWatcher::ProcessWatcher( RemotePlugin * _p ) :
 	QThread(),
 	m_plugin( _p ),

@@ -1,5 +1,5 @@
 /*
- * VstSyncController.cpp - manage synchronization between LMMS and VST plugins
+ * VstSyncController.cpp - manage synchronization between LM-daw and VST plugins
  *
  * Copyright (c) 2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * Copyright (c) 2013 Mike Choi <rdavidian71/at/gmail/dot/com>

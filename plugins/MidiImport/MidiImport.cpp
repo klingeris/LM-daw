@@ -66,7 +66,7 @@ Plugin::Descriptor PLUGIN_EXPORT midiimport_plugin_descriptor =
 {
 	LMMS_STRINGIFY(PLUGIN_NAME),
 	"MIDI Import",
-	QT_TRANSLATE_NOOP("PluginBrowser", "Filter for importing MIDI files into LMMS"),
+	QT_TRANSLATE_NOOP("PluginBrowser", "Filter for importing MIDI files into LM-daw"),
 	"Tobias Doerffel <tobydox/at/users/dot/sf/dot/net>",
 	0x0100,
 	Plugin::Type::ImportFilter,
@@ -109,7 +109,7 @@ bool MidiImport::tryImport(TrackContainer* tc)
 	{
 		QMessageBox::information(gui::getGUI()->mainWindow(),
 			tr("Setup incomplete"),
-			tr("You did not compile LMMS with support for "
+			tr("You did not compile LM-daw with support for "
 				"SoundFont2 player, which is used to add default "
 				"sound to imported MIDI files. "
 				"Therefore no sound will be played back after "
@@ -147,7 +147,7 @@ public:
 	{
 		if (!at)
 		{
-			// Keep LMMS responsive, for now the import runs
+			// Keep LM-daw responsive, for now the import runs
 			// in the main thread. This should probably be
 			// removed if that ever changes.
 			qApp->processEvents();
@@ -200,7 +200,7 @@ public:
 	smfMidiChannel* create(TrackContainer* tc, QString tn)
 	{
 		if (!it) {
-			// Keep LMMS responsive
+			// Keep LM-daw responsive
 			qApp->processEvents();
 			it = dynamic_cast<InstrumentTrack*>(Track::create(Track::Type::Instrument, tc));
 
@@ -415,7 +415,7 @@ bool MidiImport::readSMF(TrackContainer* tc)
 			}
 			else if (evt->is_note())
 			{
-				// LMMS does not currently support specifying the channel of a single note
+				// LM-daw does not currently support specifying the channel of a single note
 				// To be safe, put the notes from different channels on separate tracks so that no information is lost
 				smfMidiChannel* ch = chs[evt->chan + 16 * t].create(tc, trackName);
 				auto noteEvt = static_cast<Alg_note*>(evt);
@@ -424,7 +424,7 @@ bool MidiImport::readSMF(TrackContainer* tc)
 					ticks < 1 ? 1 : ticks,
 					noteEvt->get_start_time() * ticksPerBeat,
 					noteEvt->get_identifier(),
-					// Map from MIDI velocity to LMMS volume
+					// Map from MIDI velocity to LM-daw volume
 					noteEvt->get_loud() * (200.f / 127.f)
 				);
 				ch->addNote(n);

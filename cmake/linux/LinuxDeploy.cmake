@@ -225,7 +225,7 @@ elseif(CPACK_TOOL STREQUAL "makeself")
 		${MAKESELF_QUIET}
 		"${APP}"
 		"${RUN_FILE}"
-		"${LMMS} Installer"
+		"${CPACK_PROJECT_DISPLAY_NAME} Installer"
 		"./setup.sh"
 		${OUTPUT_QUIET}
 		COMMAND_ECHO ${COMMAND_ECHO}

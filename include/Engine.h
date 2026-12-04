@@ -1,5 +1,5 @@
 /*
- * Engine.h - engine-system of LMMS
+ * Engine.h - engine-system of LM-daw
  *
  * Copyright (c) 2006-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *

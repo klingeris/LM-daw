@@ -97,7 +97,17 @@
        <item>
         <widget class="QLabel" name="label_2">
          <property name="text">
-          <string>LM-daw - easy music production for everyone, based on LMMS.</string>
+          <string>LM-daw - easy music production for everyone.</string>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="attributionLabel">
+         <property name="text">
+          <string notr="true">LM-daw is based on LMMS (https://lmms.io).</string>
          </property>
          <property name="wordWrap">
           <bool>true</bool>
@@ -149,7 +159,7 @@
        <item>
         <widget class="QLabel" name="label_4">
          <property name="text">
-          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://lmms.io&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#33cc33;&quot;&gt;https://lmms.io&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+          <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/klingeris/LM-daw&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#33cc33;&quot;&gt;https://github.com/klingeris/LM-daw&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
          </property>
          <property name="wordWrap">
           <bool>true</bool>
@@ -218,8 +228,7 @@
          </property>
          <property name="plainText">
           <string>Current language not translated (or native English).
-If you're interested in translating LM-daw in another language or want to improve existing translations, you're welcome to help us! Simply contact the maintainer!
-LM-daw is based on LMMS (https://lmms.io).</string>
+If you're interested in translating LM-daw in another language or want to improve existing translations, you're welcome to help us! Simply contact the maintainer!</string>
          </property>
         </widget>
        </item>

@@ -1,5 +1,5 @@
 /*
- * SideBar.cpp - side-bar in LMMS' MainWindow
+ * SideBar.cpp - side-bar in LM-daw's MainWindow
  *
  * Copyright (c) 2004-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *

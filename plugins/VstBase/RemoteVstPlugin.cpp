@@ -1,5 +1,5 @@
 /*
- * RemoteVstPlugin.cpp - LMMS VST Support Layer (RemotePlugin client)
+ * RemoteVstPlugin.cpp - LM-daw VST Support Layer (RemotePlugin client)
  *
  * Copyright (c) 2005-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
@@ -1805,8 +1805,8 @@ int RemoteVstPlugin::updateInOutCount()
 /* TODO:
  * - complete audioMasterGetTime-handling (bars etc.)
  * - implement audioMasterProcessEvents
- * - audioMasterGetVendorVersion: return LMMS-version (config.h!)
- * - audioMasterGetDirectory: return either VST-plugin-dir or LMMS-workingdir
+ * - audioMasterGetVendorVersion: return LM-daw-version (config.h!)
+ * - audioMasterGetDirectory: return either VST-plugin-dir or LM-daw-workingdir
  * - audioMasterOpenFileSelector: show QFileDialog?
  */
 intptr_t RemoteVstPlugin::hostCallback( AEffect * _effect, int32_t _opcode,
@@ -2128,7 +2128,7 @@ intptr_t RemoteVstPlugin::hostCallback( AEffect * _effect, int32_t _opcode,
 			SHOW_CALLBACK( "amc: audioMasterGetProductString\n" );
 			// fills <ptr> with a string with product name
 			// (max 64 char)
-			std::strcpy(p, "LMMS VST Support Layer (LVSL)");
+			std::strcpy(p, "LM-daw VST Support Layer (LVSL)");
 			return 1;
 
 		case audioMasterGetVendorVersion:

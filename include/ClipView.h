@@ -290,7 +290,7 @@ private:
 	//! @brief A pointer for the text bubble used when moving segments,
 	//! etc.
 	//!
-	//! In a number of situations, LMMS displays a floating text bubble
+	//! In a number of situations, LM-daw displays a floating text bubble
 	//! beside the cursor as you move or resize elements of a track
 	//! about. This pointer keeps track of it, as you only ever need
 	//! one at a time.

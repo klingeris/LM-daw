@@ -1,5 +1,5 @@
 /*
- * carlapatchbay.cpp - Carla for LMMS (Patchbay)
+ * carlapatchbay.cpp - Carla for LM-daw (Patchbay)
  *
  * Copyright (C) 2014-2018 Filipe Coelho <falktx@falktx.com>
  *

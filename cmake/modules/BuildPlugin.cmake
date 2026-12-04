@@ -1,6 +1,6 @@
 # BuildPlugin.cmake - Copyright (c) 2008 Tobias Doerffel
 #
-# description: build LMMS-plugin
+# description: build LM-daw-plugin
 # usage: BUILD_PLUGIN(<PLUGIN_NAME> <PLUGIN_SOURCES> MOCFILES <HEADERS_FOR_MOC> EMBEDDED_RESOURCES <LIST_OF_FILES_TO_EMBED> LINK <SHARED|MODULE>)
 
 INCLUDE(GenQrc)

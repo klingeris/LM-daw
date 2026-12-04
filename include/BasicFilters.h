@@ -5,7 +5,7 @@
  * modified and enhanced by Tobias Doerffel
  * 
  * Lowpass_SV code originally from Nekobee, Copyright (C) 2004 Sean Bolton and others
- * adapted & modified for use in LMMS
+ * adapted & modified for use in LM-daw
  *
  * Copyright (c) 2004-2009 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *

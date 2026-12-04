@@ -1,6 +1,6 @@
 /*
  * Ladspa2LMMS.cpp - class that identifies and instantiates LADSPA effects
- *                     for use with LMMS
+ *                     for use with LM-daw
  *
  * Copyright (c) 2005-2008 Danny McRae <khjklujn@netscape.net>
  *

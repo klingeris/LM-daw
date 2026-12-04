@@ -1,5 +1,5 @@
 /*
- * carlarack.cpp - Carla for LMMS (Rack)
+ * carlarack.cpp - Carla for LM-daw (Rack)
  *
  * Copyright (C) 2014-2018 Filipe Coelho <falktx@falktx.com>
  *

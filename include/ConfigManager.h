@@ -1,5 +1,5 @@
 /*
- * ConfigManager.h - class ConfigManager, a class for managing LMMS-configuration
+ * ConfigManager.h - class ConfigManager, a class for managing LM-daw-configuration
  *
  * Copyright (c) 2005-2008 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  * 
@@ -225,7 +225,7 @@ public:
 	}
 
 	// Used when the configversion attribute is not present in a configuration file.
-	// Returns the appropriate config file version based on the LMMS version.
+	// Returns the appropriate config file version based on the LM-daw version.
 	unsigned int legacyConfigVersion();
 
 	QString defaultVersion() const;

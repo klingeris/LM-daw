@@ -1,5 +1,5 @@
 /*
- * SetupDialog.cpp - dialog for setting up LMMS
+ * SetupDialog.cpp - dialog for setting up LM-daw
  *
  * Copyright (c) 2005-2014 Tobias Doerffel <tobydox/at/users.sourceforge.net>
  *
@@ -824,7 +824,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 		pathSelectorsLayout->addSpacing(10);
 	};
 
-	addPathEntry(tr("LMMS working directory"), m_workingDir,
+	addPathEntry(tr("LM-daw working directory"), m_workingDir,
 		SLOT(setWorkingDir(const QString&)),
 		SLOT(openWorkingDir()),
 		m_workingDirLineEdit);
@@ -959,7 +959,7 @@ SetupDialog::~SetupDialog()
 void SetupDialog::accept()
 {
 	/* Hide dialog before setting values. This prevents an obscure bug
-	where non-embedded VST windows would steal focus and prevent LMMS
+	where non-embedded VST windows would steal focus and prevent LM-daw
 	from taking mouse input, rendering the application unusable. */
 	QDialog::accept();
 
@@ -1322,7 +1322,7 @@ void SetupDialog::toggleMidiAutoQuantization(bool enabled)
 void SetupDialog::openWorkingDir()
 {
 	QString new_dir = FileDialog::getExistingDirectory(this,
-		tr("Choose the LMMS working directory"), m_workingDir);
+		tr("Choose the LM-daw working directory"), m_workingDir);
 	if (!new_dir.isEmpty())
 	{
 		m_workingDirLineEdit->setText(new_dir);
