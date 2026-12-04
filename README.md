@@ -20,7 +20,7 @@
         <a href="https://github.com/klingeris/LM-daw/actions/workflows/build.yml"><img src="https://github.com/YOUR_USERNAME/LM-Daw/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
         <a href="https://github.com/klingeris/LM-daw/releases"><img src="https://img.shields.io/github/release/YOUR_USERNAME/LM-Daw.svg?maxAge=3600" alt="Latest release"></a>
         <a href="https://github.com/klingeris/LM-daw/releases"><img src="https://img.shields.io/github/downloads/YOUR_USERNAME/LM-Daw/total.svg?maxAge=3600" alt="Overall downloads on GitHub"></a>
-        <a href="https://discord.gg/YOUR_DISCORD_INVITE"><img src="https://img.shields.io/badge/chat-on%20discord-7289DA.svg" alt="Join the chat at Discord"></a>
+        <a href="https://discord.gg/YOUR_DISCORD_INVITE"><img src="https://img.shields.io/badge/chat-on%20discord-7289DA.svg" alt="Join the chat at Discord PLACEHOLDER"></a>
     </p>
 </div>
 
