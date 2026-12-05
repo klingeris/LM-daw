@@ -350,7 +350,7 @@ public slots:
 	void addPatternTrack();
 
 
-private slots:
+public slots:
 	void insertBar();
 	void removeBar();
 	void addSampleTrack();

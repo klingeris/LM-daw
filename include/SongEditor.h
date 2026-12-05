@@ -134,6 +134,9 @@ private:
 
 	Song * m_song;
 
+	public:
+	Song* getSong() const { return m_song; }
+
 	QScrollBar * m_leftRightScroll;
 
 	void adjustLeftRightScoll(int value);

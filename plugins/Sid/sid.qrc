@@ -1,0 +1,34 @@
+<RCC>
+	<qresource prefix="artwork/sid">
+		<file alias="3off.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/3off.png</file>
+		<file alias="3offred.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/3offred.png</file>
+		<file alias="6581.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/6581.png</file>
+		<file alias="6581red.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/6581red.png</file>
+		<file alias="8580.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/8580.png</file>
+		<file alias="8580red.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/8580red.png</file>
+		<file alias="artwork.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/artwork.png</file>
+		<file alias="bp.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/bp.png</file>
+		<file alias="bpred.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/bpred.png</file>
+		<file alias="filter.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/filter.png</file>
+		<file alias="filterred.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/filterred.png</file>
+		<file alias="hp.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/hp.png</file>
+		<file alias="hpred.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/hpred.png</file>
+		<file alias="logo.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/logo.png</file>
+		<file alias="lp.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/lp.png</file>
+		<file alias="lpred.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/lpred.png</file>
+		<file alias="noise.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/noise.png</file>
+		<file alias="noisered.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/noisered.png</file>
+		<file alias="pulse.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/pulse.png</file>
+		<file alias="pulsered.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/pulsered.png</file>
+		<file alias="ring.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/ring.png</file>
+		<file alias="ringred.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/ringred.png</file>
+		<file alias="saw.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/saw.png</file>
+		<file alias="sawred.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/sawred.png</file>
+		<file alias="sync.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/sync.png</file>
+		<file alias="syncred.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/syncred.png</file>
+		<file alias="test.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/test.png</file>
+		<file alias="testred.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/testred.png</file>
+		<file alias="triangle.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/triangle.png</file>
+		<file alias="trianglered.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Sid/trianglered.png</file>
+	</qresource>
+</RCC>

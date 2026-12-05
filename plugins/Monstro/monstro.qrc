@@ -1,0 +1,32 @@
+<RCC>
+	<qresource prefix="artwork/monstro">
+		<file alias="am_active.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/am_active.png</file>
+		<file alias="am_inactive.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/am_inactive.png</file>
+		<file alias="artwork_mat.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/artwork_mat.png</file>
+		<file alias="artwork_op.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/artwork_op.png</file>
+		<file alias="exp.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/exp.png</file>
+		<file alias="fm_active.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/fm_active.png</file>
+		<file alias="fm_inactive.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/fm_inactive.png</file>
+		<file alias="logo.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/logo.png</file>
+		<file alias="matview_active.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/matview_active.png</file>
+		<file alias="matview_inactive.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/matview_inactive.png</file>
+		<file alias="mix_active.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/mix_active.png</file>
+		<file alias="mix_inactive.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/mix_inactive.png</file>
+		<file alias="moog.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/moog.png</file>
+		<file alias="noise.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/noise.png</file>
+		<file alias="opview_active.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/opview_active.png</file>
+		<file alias="opview_inactive.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/opview_inactive.png</file>
+		<file alias="pm_active.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/pm_active.png</file>
+		<file alias="pm_inactive.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/pm_inactive.png</file>
+		<file alias="ramp.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/ramp.png</file>
+		<file alias="rand.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/rand.png</file>
+		<file alias="saw.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/saw.png</file>
+		<file alias="sin.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/sin.png</file>
+		<file alias="sinabs.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/sinabs.png</file>
+		<file alias="sqr.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/sqr.png</file>
+		<file alias="sqrsoft.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/sqrsoft.png</file>
+		<file alias="tinyled_off.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/tinyled_off.png</file>
+		<file alias="tinyled_on.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/tinyled_on.png</file>
+		<file alias="tri.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Monstro/tri.png</file>
+	</qresource>
+</RCC>

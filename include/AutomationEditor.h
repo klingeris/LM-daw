@@ -38,11 +38,16 @@
 #include "SampleClip.h"
 #include "TimePos.h"
 
+class QLabel;
 class QPushButton;
 class QScrollBar;
+class QToolButton;
 
 namespace lmms
 {
+
+class AutomatableModel;
+
 namespace gui
 {
 
@@ -102,6 +107,11 @@ public:
 public slots:
 	void update();
 	void updateAfterClipChange();
+
+	//! @brief Remove a single control from the current automation clip
+	void disconnectObject( lmms::AutomatableModel* model );
+	//! @brief Remove all controls from the current automation clip
+	void disconnectAllObjects();
 
 
 protected:
@@ -351,6 +361,8 @@ protected slots:
 
 private slots:
 	void updateWindowTitle();
+	void updateConnectionsLabel();
+	void showConnectHelp();
 	void setProgressionType(int progType);
 
 	//! The Edit Tangent edit mode should only be available for Cubic Hermite progressions, so this method is responsible
@@ -377,6 +389,9 @@ private:
 	ComboBox * m_quantizeComboBox;
 
 	QPushButton* m_resetGhostNotes;
+
+	QLabel* m_connectionsLabel;
+	QToolButton* m_disconnectButton;
 };
 
 } // namespace gui

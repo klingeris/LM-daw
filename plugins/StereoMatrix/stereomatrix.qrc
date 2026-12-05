@@ -1,0 +1,5 @@
+<RCC>
+	<qresource prefix="artwork/stereomatrix">
+		<file alias="artwork.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/StereoMatrix/artwork.svg</file>
+	</qresource>
+</RCC>

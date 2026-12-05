@@ -97,6 +97,7 @@ public:
 public slots:
 	void execConnectionDialog();
 	void removeConnection();
+	void createAutomation();
 
 private slots:
 	/// Copy the model's value to the clipboard.

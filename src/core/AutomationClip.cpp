@@ -26,6 +26,8 @@
 
 #include "AutomationClip.h"
 
+#include <QStringList>
+
 #include "AutomationNode.h"
 #include "AutomationClipView.h"
 #include "AutomationTrack.h"
@@ -873,9 +875,18 @@ QString AutomationClip::name() const
 	{
 		return Clip::name();
 	}
-	if (!m_objects.empty() && m_objects.front() != nullptr)
+
+	QStringList names;
+	for( const auto& object : m_objects )
 	{
-		return m_objects.front()->fullDisplayName();
+		if( object != nullptr )
+		{
+			names << object->fullDisplayName();
+		}
+	}
+	if( !names.isEmpty() )
+	{
+		return names.join( ", " );
 	}
 	return tr( "Drag a control while pressing <%1>" ).arg(UI_COPY_KEY);
 }

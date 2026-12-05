@@ -1,0 +1,14 @@
+<RCC>
+	<qresource prefix="artwork/waveshaper">
+		<file alias="add1_active.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/WaveShaper/add1_active.png</file>
+		<file alias="add1_inactive.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/WaveShaper/add1_inactive.png</file>
+		<file alias="artwork.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/WaveShaper/artwork.png</file>
+		<file alias="reset_active.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/WaveShaper/reset_active.png</file>
+		<file alias="reset_inactive.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/WaveShaper/reset_inactive.png</file>
+		<file alias="smooth_active.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/WaveShaper/smooth_active.png</file>
+		<file alias="smooth_inactive.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/WaveShaper/smooth_inactive.png</file>
+		<file alias="sub1_active.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/WaveShaper/sub1_active.png</file>
+		<file alias="sub1_inactive.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/WaveShaper/sub1_inactive.png</file>
+		<file alias="wavegraph.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/WaveShaper/wavegraph.png</file>
+	</qresource>
+</RCC>

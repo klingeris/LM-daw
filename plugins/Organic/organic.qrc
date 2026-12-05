@@ -1,0 +1,8 @@
+<RCC>
+	<qresource prefix="artwork/organic">
+		<file alias="artwork.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Organic/artwork.png</file>
+		<file alias="logo.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Organic/logo.png</file>
+		<file alias="randomise.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Organic/randomise.png</file>
+		<file alias="randomise_pressed.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Organic/randomise_pressed.png</file>
+	</qresource>
+</RCC>

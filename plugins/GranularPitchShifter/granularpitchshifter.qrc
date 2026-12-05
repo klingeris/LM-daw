@@ -1,0 +1,9 @@
+<RCC>
+	<qresource prefix="artwork/granularpitchshifter">
+		<file alias="artwork.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/GranularPitchShifter/artwork.png</file>
+		<file alias="help_active.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/GranularPitchShifter/help_active.png</file>
+		<file alias="help_inactive.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/GranularPitchShifter/help_inactive.png</file>
+		<file alias="prefilter_active.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/GranularPitchShifter/prefilter_active.png</file>
+		<file alias="prefilter_inactive.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/GranularPitchShifter/prefilter_inactive.png</file>
+	</qresource>
+</RCC>

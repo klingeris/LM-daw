@@ -55,16 +55,16 @@ lmms--gui--AutomationEditor {
 	color: #ffffff;
 	background-color: #141616;
 	qproperty-backgroundShade: rgba(255, 255, 255, 15);
-	qproperty-nodeInValueColor: rgba(103, 73, 194, 150);
-	qproperty-nodeOutValueColor: rgba(125, 40, 40, 150);
-	qproperty-nodeTangentLineColor: rgba(200, 200, 200, 255);
-	qproperty-crossColor: rgba(215, 210, 254, 150);
+	qproperty-nodeInValueColor: rgba(255, 196, 87, 230);
+	qproperty-nodeOutValueColor: rgba(239, 112, 82, 210);
+	qproperty-nodeTangentLineColor: rgba(210, 220, 228, 255);
+	qproperty-crossColor: rgba(210, 220, 228, 170);
 	/* Grid colors */
 	qproperty-lineColor: #292929;
-	qproperty-beatLineColor: #4a3bba;
-	qproperty-barLineColor: #8173fe;
+	qproperty-beatLineColor: #2c7a7b;
+	qproperty-barLineColor: #4fb3a8;
 
-	qproperty-graphColor: rgba(69,42,153,180);
+	qproperty-graphColor: rgba(44, 122, 123, 170);
 	qproperty-scaleColor: #262b30;
 	qproperty-ghostNoteColor: rgba(248, 248, 255, 125);
 	qproperty-detuningNoteColor: rgba(248, 11, 11, 125);
@@ -893,8 +893,8 @@ lmms--gui--SampleClipView {
 
 /* automation clip */
 lmms--gui--AutomationClipView {
-	background-color: #663DE1;
-	color: rgba(255,255,255,90);
+	background-color: #2C7A7B;
+	color: rgba(255,255,255,130);
 }
 
 /* pattern clip */

@@ -27,15 +27,22 @@
 
 #include "AutomationEditor.h"
 
+#include <QFontMetrics>
 #include <QInputDialog>
 #include <QLabel>
+#include <QMenu>
+#include <QMessageBox>
 #include <QPainter>
 #include <QPainterPath> // IWYU pragma: keep
 #include <QPushButton>
 #include <QScrollBar>
 #include <QStyleOption>
+#include <QToolButton>
 #include <QToolTip>
+#include <algorithm>
 #include <cmath>
+
+#include "AutomatableModel.h"
 
 #include "ActionGroup.h"
 #include "AutomationNode.h"
@@ -45,6 +52,7 @@
 #include "Engine.h"
 #include "FontHelper.h"
 #include "GuiApplication.h"
+#include "KeyboardShortcuts.h"
 #include "Knob.h"
 #include "MainWindow.h"
 #include "MidiClip.h"
@@ -230,6 +238,42 @@ void AutomationEditor::updateAfterClipChange()
 	// of levels and so on...)
 	resizeEvent(nullptr);
 
+	update();
+}
+
+
+
+
+void AutomationEditor::disconnectObject( AutomatableModel* model )
+{
+	if( m_clip == nullptr || model == nullptr ) { return; }
+
+	auto& objects = m_clip->m_objects;
+	auto it = std::find( objects.begin(), objects.end(), model );
+	if( it == objects.end() ) { return; }
+
+	m_clip->addJournalCheckPoint();
+	objects.erase( it );
+
+	emit m_clip->dataChanged();
+	Engine::getSong()->setModified();
+	updateAfterClipChange();
+	update();
+}
+
+
+
+
+void AutomationEditor::disconnectAllObjects()
+{
+	if( m_clip == nullptr || m_clip->m_objects.empty() ) { return; }
+
+	m_clip->addJournalCheckPoint();
+	m_clip->clearObjects();
+
+	emit m_clip->dataChanged();
+	Engine::getSong()->setModified();
+	updateAfterClipChange();
 	update();
 }
 
@@ -2044,6 +2088,24 @@ AutomationEditorWindow::AutomationEditorWindow() :
 	editActionsToolBar->addAction(m_flipXAction);
 	editActionsToolBar->addAction(m_flipYAction);
 
+	// Control connections. This makes it obvious which controls follow this
+	// curve and how to add more of them.
+	DropToolBar *connectionsToolBar = addDropToolBarToTop(tr("Control connections"));
+
+	m_connectionsLabel = new QLabel(connectionsToolBar);
+	m_connectionsLabel->setContentsMargins(4, 0, 8, 0);
+	m_connectionsLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
+
+	m_disconnectButton = new QToolButton(connectionsToolBar);
+	m_disconnectButton->setText(tr("Connections"));
+	m_disconnectButton->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+	m_disconnectButton->setIcon(embed::getIconPixmap("automation"));
+	m_disconnectButton->setPopupMode(QToolButton::InstantPopup);
+	m_disconnectButton->setMenu(new QMenu(m_disconnectButton));
+
+	connectionsToolBar->addWidget(m_connectionsLabel);
+	connectionsToolBar->addWidget(m_disconnectButton);
+
 	// Interpolation actions
 	DropToolBar *interpolationActionsToolBar = addDropToolBarToTop(tr("Interpolation controls"));
 
@@ -2156,6 +2218,8 @@ AutomationEditorWindow::AutomationEditorWindow() :
 	setWindowIcon( embed::getIconPixmap( "automation" ) );
 	setAcceptDrops( true );
 	m_toolBar->setAcceptDrops( true );
+
+	updateConnectionsLabel();
 }
 
 
@@ -2175,10 +2239,12 @@ void AutomationEditorWindow::setCurrentClip(AutomationClip* clip)
 	if (clip == nullptr)
 	{
 		setWindowTitle( tr( "Automation Editor - no clip" ) );
+		updateConnectionsLabel();
 		return;
 	}
 
 	setWindowTitle( tr( "Automation Editor - %1" ).arg( m_editor->m_clip->name() ) );
+	updateConnectionsLabel();
 
 
 	switch(m_editor->m_clip->progressionType())
@@ -2202,6 +2268,7 @@ void AutomationEditorWindow::setCurrentClip(AutomationClip* clip)
 	{
 		connect(clip, SIGNAL(dataChanged()), this, SLOT(update()));
 		connect( clip, SIGNAL(dataChanged()), this, SLOT(updateWindowTitle()));
+		connect( clip, SIGNAL(dataChanged()), this, SLOT(updateConnectionsLabel()));
 		connect(clip, SIGNAL(destroyed()), this, SLOT(clearCurrentClip()));
 
 		connect(m_flipXAction, SIGNAL(triggered()), clip, SLOT(flipX()));
@@ -2295,6 +2362,78 @@ void AutomationEditorWindow::updateWindowTitle()
 	}
 
 	setWindowTitle( tr( "Automation Editor - %1" ).arg( m_editor->m_clip->name() ) );
+}
+
+
+
+
+void AutomationEditorWindow::updateConnectionsLabel()
+{
+	if( m_connectionsLabel == nullptr || m_disconnectButton == nullptr ) { return; }
+
+	QMenu* menu = m_disconnectButton->menu();
+	menu->clear();
+
+	if( !m_editor->validClip() )
+	{
+		m_connectionsLabel->setText( tr( "No automation clip selected" ) );
+		m_connectionsLabel->setToolTip( QString() );
+		return;
+	}
+
+	QStringList names;
+	const auto& objects = m_editor->m_clip->objects();
+	for( const auto& object : objects )
+	{
+		if( object ) { names << object->fullDisplayName(); }
+	}
+
+	if( names.isEmpty() )
+	{
+		m_connectionsLabel->setText( tr( "No controls connected - drag one here" ) );
+		m_connectionsLabel->setToolTip( tr( "%1+drag a knob, slider or other control "
+			"onto this window to connect it." ).arg( QString::fromLatin1( UI_COPY_KEY ) ) );
+	}
+	else
+	{
+		QFontMetrics metrics( m_connectionsLabel->font() );
+		const QString elided = metrics.elidedText( names.join( ", " ),
+			Qt::ElideRight, 360 );
+		m_connectionsLabel->setText( tr( "Connected: %1" ).arg( elided ) );
+		m_connectionsLabel->setToolTip( names.join( "\n" ) );
+
+		for( const auto& object : objects )
+		{
+			if( !object ) { continue; }
+			QAction* action = menu->addAction( tr( "Disconnect \"%1\"" )
+				.arg( object->fullDisplayName() ) );
+			connect( action, &QAction::triggered, this, [this, object]()
+			{
+				m_editor->disconnectObject( object.data() );
+			} );
+		}
+		menu->addSeparator();
+		menu->addAction( tr( "Disconnect all controls" ),
+			m_editor, &AutomationEditor::disconnectAllObjects );
+	}
+
+	menu->addSeparator();
+	menu->addAction( tr( "How to connect controls..." ),
+		this, &AutomationEditorWindow::showConnectHelp );
+}
+
+
+
+
+void AutomationEditorWindow::showConnectHelp()
+{
+	QMessageBox::information( this, tr( "Connecting controls" ),
+		tr( "There are two ways to connect a control to this automation clip:\n\n"
+			"- %1+drag a knob, slider or other control onto this window.\n"
+			"- Right-click the control and choose \"Add automation...\".\n\n"
+			"You can connect several controls to the same clip. They will all "
+			"follow the same automation curve." )
+			.arg( QString::fromLatin1( UI_COPY_KEY ) ) );
 }
 
 void AutomationEditorWindow::setProgressionType(int progType)

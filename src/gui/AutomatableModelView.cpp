@@ -22,18 +22,32 @@
  *
  */
 
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QIcon>
+#include <QLabel>
+#include <QListWidget>
 #include <QMenu>
 #include <QMouseEvent>
+#include <QStringList>
+#include <QVBoxLayout>
+#include <vector>
 
 #include "AutomatableModelView.h"
 #include "AutomationClip.h"
 #include "ControllerConnectionDialog.h"
 #include "ControllerConnection.h"
 #include "embed.h"
+#include "Engine.h"
 #include "GuiApplication.h"
 #include "KeyboardShortcuts.h"
 #include "MainWindow.h"
+#include "Song.h"
 #include "StringPairDrag.h"
+#include "TextFloat.h"
+#include "Track.h"
+#include "TrackContainer.h"
+#include "AutomationTrack.h"
 #include "Clipboard.h"
 
 #include "AutomationEditor.h"
@@ -41,6 +55,68 @@
 
 namespace lmms::gui
 {
+
+namespace
+{
+
+struct AutomationTarget
+{
+	AutomationClip* clip;
+	QString label;
+};
+
+//! @brief Collect every automation clip in the project so a control can be
+//! connected to an existing automation instead of always creating a new track.
+std::vector<AutomationTarget> automationTargetsFor(Song* song)
+{
+	std::vector<AutomationTarget> targets;
+
+	const auto addTrack = [&targets](Track* track)
+	{
+		if (track == nullptr) { return; }
+		if (track->type() != Track::Type::Automation &&
+			track->type() != Track::Type::HiddenAutomation)
+		{
+			return;
+		}
+
+		for (Clip* clip : track->getClips())
+		{
+			auto* autoClip = dynamic_cast<AutomationClip*>(clip);
+			if (autoClip == nullptr) { continue; }
+
+			QStringList names;
+			for (const auto& object : autoClip->objects())
+			{
+				if (object) { names << object->fullDisplayName(); }
+			}
+
+			QString label;
+			if (names.isEmpty())
+			{
+				label = QObject::tr("Empty automation clip");
+			}
+			else if (names.size() == 1)
+			{
+				label = names.first();
+			}
+			else
+			{
+				label = QObject::tr("%1 (%2 controls)")
+					.arg(names.join(", ")).arg(names.size());
+			}
+
+			targets.push_back({ autoClip, label });
+		}
+	};
+
+	addTrack(song->globalAutomationTrack());
+	for (Track* track : song->tracks()) { addTrack(track); }
+
+	return targets;
+}
+
+} // namespace
 
 static float floatFromClipboard(bool* ok=nullptr);
 
@@ -81,6 +157,12 @@ void AutomatableModelView::addDefaultActions( QMenu* menu )
 	QAction* pasteAction = menu->addAction( embed::getIconPixmap( "edit_paste" ),
 						pasteDesc, amvSlots, SLOT(pasteFromClipboard()));
 	pasteAction->setEnabled(canPaste);
+
+	menu->addSeparator();
+
+	menu->addAction( embed::getIconPixmap( "automation" ),
+						AutomatableModel::tr( "Add automation..." ),
+						amvSlots, SLOT(createAutomation()));
 
 	menu->addSeparator();
 
@@ -243,6 +325,107 @@ void AutomatableModelViewSlots::removeConnection()
 	{
 		delete m->controllerConnection();
 		m->setControllerConnection( nullptr );
+	}
+}
+
+
+
+
+void AutomatableModelViewSlots::createAutomation()
+{
+	AutomatableModel* model = m_amv->modelUntyped();
+	Song* song = Engine::getSong();
+	if( model == nullptr || song == nullptr )
+	{
+		return;
+	}
+
+	const auto targets = automationTargetsFor(song);
+
+	// If there already are automations, let the user choose whether to add
+	// this control to one of them or to create a fresh automation track.
+	if( !targets.empty() )
+	{
+		QDialog dialog( getGUI() ? getGUI()->mainWindow() : nullptr );
+		dialog.setWindowTitle( tr( "Add automation" ) );
+
+		auto* layout = new QVBoxLayout( &dialog );
+
+		auto* label = new QLabel( tr( "Connect \"%1\" to:" )
+			.arg( model->fullDisplayName().toHtmlEscaped() ), &dialog );
+		label->setWordWrap( true );
+		layout->addWidget( label );
+
+		auto* list = new QListWidget( &dialog );
+		list->setMinimumWidth( 360 );
+		new QListWidgetItem( QIcon( embed::getIconPixmap( "add_automation" ) ),
+			tr( "Create a new automation track" ), list );
+		for( const auto& target : targets )
+		{
+			auto* item = new QListWidgetItem( QIcon( embed::getIconPixmap( "automation" ) ),
+				target.label, list );
+			item->setToolTip( tr( "Connect this control to \"%1\"" )
+				.arg( target.label ) );
+		}
+		list->setCurrentRow( 0 );
+		layout->addWidget( list );
+
+		auto* buttons = new QDialogButtonBox(
+			QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dialog );
+		layout->addWidget( buttons );
+
+		QObject::connect( buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept );
+		QObject::connect( buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject );
+		QObject::connect( list, &QListWidget::itemDoubleClicked, &dialog, &QDialog::accept );
+
+		if( dialog.exec() != QDialog::Accepted )
+		{
+			return;
+		}
+
+		const int row = list->currentRow();
+		if( row > 0 && row - 1 < static_cast<int>( targets.size() ) )
+		{
+			AutomationClip* clip = targets[row - 1].clip;
+			if( !clip->addObject( model ) )
+			{
+				TextFloat::displayMessage( tr( "Already connected" ),
+					tr( "\"%1\" is already connected to this automation clip." )
+						.arg( model->fullDisplayName() ),
+					embed::getIconPixmap( "automation" ), 2500 );
+			}
+			else
+			{
+				song->setModified();
+			}
+
+			if( getGUI() && getGUI()->automationEditor() )
+			{
+				getGUI()->automationEditor()->open( clip );
+			}
+			return;
+		}
+	}
+
+	auto track = dynamic_cast<AutomationTrack*>(
+		Track::create( Track::Type::Automation, song ) );
+	if( track == nullptr )
+	{
+		return;
+	}
+
+	auto clip = dynamic_cast<AutomationClip*>( track->createClip( song->getPlayPos() ) );
+	if( clip == nullptr )
+	{
+		return;
+	}
+
+	clip->addObject( model );
+	song->setModified();
+
+	if( getGUI() && getGUI()->automationEditor() )
+	{
+		getGUI()->automationEditor()->open( clip );
 	}
 }
 

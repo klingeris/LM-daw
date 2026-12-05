@@ -1,0 +1,5 @@
+<RCC>
+	<qresource prefix="artwork/bitcrush">
+		<file alias="artwork.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/Bitcrush/artwork.svg</file>
+	</qresource>
+</RCC>

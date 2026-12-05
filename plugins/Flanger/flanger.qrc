@@ -1,0 +1,5 @@
+<RCC>
+	<qresource prefix="artwork/flanger">
+		<file alias="artwork.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/Flanger/artwork.svg</file>
+	</qresource>
+</RCC>

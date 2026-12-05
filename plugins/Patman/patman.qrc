@@ -1,0 +1,12 @@
+<RCC>
+	<qresource prefix="artwork/patman">
+		<file alias="artwork.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Patman/artwork.png</file>
+		<file alias="logo.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Patman/logo.png</file>
+		<file alias="loop_off.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Patman/loop_off.png</file>
+		<file alias="loop_on.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Patman/loop_on.png</file>
+		<file alias="select_file.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Patman/select_file.png</file>
+		<file alias="select_file_on.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Patman/select_file_on.png</file>
+		<file alias="tune_off.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Patman/tune_off.png</file>
+		<file alias="tune_on.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Patman/tune_on.png</file>
+	</qresource>
+</RCC>

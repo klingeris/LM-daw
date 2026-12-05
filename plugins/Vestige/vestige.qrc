@@ -1,0 +1,11 @@
+<RCC>
+	<qresource prefix="artwork/vestige">
+		<file alias="artwork.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/Vestige/artwork.svg</file>
+		<file alias="controls.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/Vestige/controls.svg</file>
+		<file alias="controls_active.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/Vestige/controls_active.svg</file>
+		<file alias="logo-symbolic.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/Vestige/logo-symbolic.svg</file>
+		<file alias="logo.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/Vestige/logo.svg</file>
+		<file alias="select_file.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/Vestige/select_file.svg</file>
+		<file alias="select_file_active.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/Vestige/select_file_active.svg</file>
+	</qresource>
+</RCC>

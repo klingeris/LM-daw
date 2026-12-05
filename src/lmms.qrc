@@ -1,0 +1,7 @@
+<RCC>
+	<qresource prefix="/">
+		<file alias="AUTHORS">/media/klingeris12/SSD/Projects/LM-daw/doc/AUTHORS</file>
+		<file alias="LICENSE.txt">/media/klingeris12/SSD/Projects/LM-daw/LICENSE.txt</file>
+		<file alias="CONTRIBUTORS">/media/klingeris12/SSD/Projects/LM-daw/CONTRIBUTORS</file>
+	</qresource>
+</RCC>

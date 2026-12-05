@@ -1,0 +1,5 @@
+<RCC>
+	<qresource prefix="artwork/ladspaeffect">
+		<file alias="logo.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/LadspaEffect/logo.png</file>
+	</qresource>
+</RCC>

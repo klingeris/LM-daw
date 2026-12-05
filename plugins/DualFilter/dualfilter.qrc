@@ -1,0 +1,5 @@
+<RCC>
+	<qresource prefix="artwork/dualfilter">
+		<file alias="artwork.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/DualFilter/artwork.svg</file>
+	</qresource>
+</RCC>

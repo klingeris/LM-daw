@@ -1,0 +1,17 @@
+<RCC>
+	<qresource prefix="artwork/analyzer">
+		<file alias="advanced_off.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/SpectrumAnalyzer/advanced_off.svg</file>
+		<file alias="advanced_on.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/SpectrumAnalyzer/advanced_on.svg</file>
+		<file alias="advanced_src.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/SpectrumAnalyzer/advanced_src.svg</file>
+		<file alias="block_size.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/SpectrumAnalyzer/block_size.svg</file>
+		<file alias="freeze.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/SpectrumAnalyzer/freeze.svg</file>
+		<file alias="freeze_off.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/SpectrumAnalyzer/freeze_off.svg</file>
+		<file alias="pause.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/SpectrumAnalyzer/pause.svg</file>
+		<file alias="play.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/SpectrumAnalyzer/play.svg</file>
+		<file alias="window.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/SpectrumAnalyzer/window.svg</file>
+		<file alias="x_linear.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/SpectrumAnalyzer/x_linear.svg</file>
+		<file alias="x_log.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/SpectrumAnalyzer/x_log.svg</file>
+		<file alias="y_linear.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/SpectrumAnalyzer/y_linear.svg</file>
+		<file alias="y_log.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/SpectrumAnalyzer/y_log.svg</file>
+	</qresource>
+</RCC>

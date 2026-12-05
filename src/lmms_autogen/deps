@@ -1,0 +1,8 @@
+lmms_autogen/timestamp: \
+	/media/klingeris12/SSD/Projects/LM-daw/cmake/modules/GenQrc.cmake \
+	/media/klingeris12/SSD/Projects/LM-daw/src/CMakeLists.txt \
+	/media/klingeris12/SSD/Projects/LM-daw/src/core/main.cpp \
+	/media/klingeris12/SSD/Projects/LM-daw/src/lmmsconfig.h.in \
+	/media/klingeris12/SSD/Projects/LM-daw/src/lmmsversion.h.in \
+	/usr/share/cmake-3.31/Modules/exportheader.cmake.in \
+	/usr/bin/cmake

@@ -1,0 +1,5 @@
+<RCC>
+	<qresource prefix="artwork/reverbsc">
+		<file alias="artwork.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/ReverbSC/artwork.svg</file>
+	</qresource>
+</RCC>
