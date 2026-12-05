@@ -66,13 +66,13 @@ GranularPitchShifterControlDialog::GranularPitchShifterControlDialog(GranularPit
 	makeKnob(KnobType::Small17, 66, 157, tr("Density:"), "x", &controls->m_densityModel);
 	makeKnob(KnobType::Small17, 8, 157, tr("Glide:"), " seconds", &controls->m_glideModel);
 	
-	LcdFloatSpinBox* pitchBox = new LcdFloatSpinBox(3, 2, "11green", tr("Pitch"), this);
+	LcdFloatSpinBox* pitchBox = new LcdFloatSpinBox(3, 2, "11red", tr("Pitch"), this);
 	pitchBox->move(15, 41);
 	pitchBox->setModel(&controls->m_pitchModel);
 	pitchBox->setToolTip(tr("Pitch"));
 	pitchBox->setSeamless(true, true);
 	
-	LcdFloatSpinBox* pitchSpreadBox = new LcdFloatSpinBox(3, 2, "11green", tr("Pitch Stereo Spread"), this);
+	LcdFloatSpinBox* pitchSpreadBox = new LcdFloatSpinBox(3, 2, "11red", tr("Pitch Stereo Spread"), this);
 	pitchSpreadBox->move(133, 66);
 	pitchSpreadBox->setModel(&controls->m_pitchSpreadModel);
 	pitchSpreadBox->setToolTip(tr("Pitch Stereo Spread"));

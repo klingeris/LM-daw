@@ -117,7 +117,7 @@ QSplashScreen QLabel {
 
 
 QMenu {
-	border-top: 2px solid #08993E;
+	border-top: 2px solid #99080B;
 	background-color: #15191c;
 }
 
@@ -208,8 +208,8 @@ lmms--gui--PianoRoll {
 
 	/* Grid colors */
 	qproperty-lineColor: #292929;
-	qproperty-beatLineColor: #2d6b45;
-	qproperty-barLineColor: #42a065;
+	qproperty-beatLineColor: #6b2d2f;
+	qproperty-barLineColor: #a04244;
 
 	/* Text on the white piano keys */
 	qproperty-textColor: #000;
@@ -221,7 +221,7 @@ lmms--gui--TabWidget {
 	background-color: #262b30;
 	qproperty-tabText: rgba(255, 255, 255, 180);
 	qproperty-tabTitleText: #fff;
-	qproperty-tabSelected: #1c4933;
+	qproperty-tabSelected: #491c20;
 	qproperty-tabTextSelected: rgba(255, 255, 255, 255);
 	qproperty-tabBackground: #181b1f;
 	qproperty-tabBorder: #181b1f;
@@ -236,7 +236,7 @@ lmms--gui--GroupBox {
 lmms--gui--Oscilloscope {
 	background: none;
 	border: none;
-	qproperty-leftChannelColor: rgb(71, 253, 133);
+	qproperty-leftChannelColor: rgb(253, 71, 72);
 	qproperty-rightChannelColor: rgb(238, 253, 71);
 	qproperty-otherChannelsColor: rgb(71, 235, 253);
 	qproperty-clippingColor: rgb(255, 64, 64);
@@ -402,7 +402,7 @@ QPushButton#btn:hover {
 
 QPushButton#btn:pressed,
 QPushButton#btn:checked {
-	color: #02ee89;
+	color: #ee021e;
 	background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(0, 0, 0, 25%), stop:0.1 transparent, stop:0.9 rgba(0, 0, 0, 15%), stop:1 rgba(0, 0, 0, 35%));
 }
 
@@ -805,13 +805,13 @@ lmms--gui--MixerChannelView QGraphicsView {
 }
 
 lmms--gui--PeakIndicator {
-	background-color: #111811;
+	background-color: #181311;
 	font-size: 7pt;
 }
 
 /* persistent peak markers for fx peak meters */
 lmms--gui--Fader {
-	qproperty-peakOk: #0ad45c;
+	qproperty-peakOk: #d40a11;
 	qproperty-peakWarn: #d6ec52;
 	qproperty-peakClip: #c12038;
 }
@@ -838,9 +838,9 @@ lmms--gui--TimeLineWidget {
 
 	/* Properties for the loop indicator rectangle in active state.
 	   See above for detailed description. */
-	qproperty-activeLoopColor: #21A14F;
-	qproperty-activeLoopBrush: #21A14F;
-	qproperty-activeLoopInnerColor: #21A14F;
+	qproperty-activeLoopColor: #A12123;
+	qproperty-activeLoopBrush: #A12123;
+	qproperty-activeLoopInnerColor: #A12123;
 	qproperty-activeLoopHandleColor: rgba( 192, 192, 192, 200 );
 
 	/* Vertical padding for the loop indicator rectangle.
@@ -876,11 +876,11 @@ lmms--gui--ClipView   {
 
 /* MIDI (instrument) clip */
 lmms--gui--MidiClipView {
-	background-color: #21A14F;
+	background-color: #A12123;
 	color: rgba(255,255,255,220);
 
 	qproperty-noteFillColor: rgba(255, 255, 255, 220);
-	qproperty-noteBorderColor: rgb(33, 161, 79);
+	qproperty-noteBorderColor: rgb(161, 33, 35);
 	qproperty-mutedNoteFillColor: rgba(100, 100, 100, 220);
 	qproperty-mutedNoteBorderColor: rgb(55, 61, 72);
 }
@@ -950,7 +950,7 @@ lmms--gui--SubWindow > QPushButton:hover{
 /* Envelope graph */
 lmms--gui--EnvelopeGraph {
 	qproperty-noAmountColor: rgb(96, 91, 96);
-	qproperty-fullAmountColor: rgb(0, 255, 128);
+	qproperty-fullAmountColor: rgb(255, 0, 22);
 	qproperty-markerFillColor: rgb(153, 175, 255);
 	qproperty-markerOutlineColor: rgb(0, 0, 0);
 }
@@ -958,7 +958,7 @@ lmms--gui--EnvelopeGraph {
 /* LFO graph */
 lmms--gui--LfoGraph {
 	qproperty-noAmountColor: rgb(96, 91, 96);
-	qproperty-fullAmountColor: rgb(0, 255, 128);
+	qproperty-fullAmountColor: rgb(255, 0, 22);
 }
 
 /* Plugins */
@@ -1007,8 +1007,8 @@ lmms--gui--AudioFileProcessorView lmms--gui--Knob {
 }
 
 lmms--gui--OrganicInstrumentView lmms--gui--Knob {
-	color: rgb(124, 207, 98);
-	qproperty-outerColor: rgb(13, 42, 4);
+	color: rgb(207, 160, 98);
+	qproperty-outerColor: rgb(42, 26, 4);
 	qproperty-innerRadius: 2;
 	qproperty-outerRadius: 7.5;
 	qproperty-centerPointX: 10.5;
@@ -1056,8 +1056,8 @@ lmms--gui--SfxrInstrumentView lmms--gui--Knob#envKnob {
 }
 
 lmms--gui--SfxrInstrumentView lmms--gui--Knob#freqKnob {
-	color:	#1e4a22;
-	qproperty-outerColor: #3c9544;
+	color:	#4a291e;
+	qproperty-outerColor: #95523c;
 }
 
 lmms--gui--SfxrInstrumentView lmms--gui--Knob#changeKnob {
@@ -1128,16 +1128,16 @@ lmms--gui--WatsynView lmms--gui--Knob#bKnob {
 }
 
 lmms--gui--WatsynView lmms--gui--Knob#mixKnob {
-	color: #43ff82;
-	qproperty-outerColor: #43ff82;
+	color: #ff4343;
+	qproperty-outerColor: #ff4343;
 	qproperty-outerRadius: 13;
 	qproperty-centerPointX: 15.5;
 	qproperty-centerPointY: 15.5;
 }
 
 lmms--gui--WatsynView lmms--gui--Knob#mixenvKnob {
-	color: #43ff82;
-	qproperty-outerColor: #43ff82;
+	color: #ff4343;
+	qproperty-outerColor: #ff4343;
 }
 
 lmms--gui--WatsynView lmms--gui--Knob#xtalkKnob {
@@ -1171,9 +1171,9 @@ lmms--gui--CompressorControlDialog {
 	qproperty-outVolAreaColor: rgba(209, 216, 228, 30);
 	qproperty-outVolColor: rgba(209, 216, 228, 240);
 	qproperty-gainReductionColor: rgba(180, 100, 100, 210);
-	qproperty-kneeColor: rgba(39, 171, 95, 255);
+	qproperty-kneeColor: rgba(171, 39, 45, 255);
 	qproperty-kneeColor2: rgba(9, 171, 160, 255);
-	qproperty-threshColor: rgba(39, 171, 95, 100);
+	qproperty-threshColor: rgba(171, 39, 45, 100);
 	qproperty-textColor: rgba(209, 216, 228, 50);
 	qproperty-graphColor: rgba(209, 216, 228, 50);
 	qproperty-resetColor: rgba(200, 100, 15, 200);
@@ -1181,8 +1181,8 @@ lmms--gui--CompressorControlDialog {
 }
 
 lmms--gui--CompressorControlDialog lmms--gui--Knob {
-	color: #2fcc71;
-	qproperty-outerColor: #2fcc71;
+	color: #cc2f36;
+	qproperty-outerColor: #cc2f36;
 	qproperty-lineWidth: 2;
 }
 
@@ -1207,21 +1207,21 @@ lmms--gui--FrequencyShifterControlDialog lmms--gui--Knob#fs_phase {
 }
 
 lmms--gui--VectorView {
-	qproperty-colorTrace: rgba(60, 255, 130, 255);
+	qproperty-colorTrace: rgba(255, 60, 63, 255);
 	qproperty-colorGrid: rgba(76, 80, 84, 128);
 	qproperty-colorLabels: rgba(76, 80, 84, 255);
 }
 
 lmms--gui--BarModelEditor {
-	qproperty-backgroundBrush: rgba(28, 73, 51, 255);
-	qproperty-barBrush: rgba(17, 136, 71, 255);
+	qproperty-backgroundBrush: rgba(73, 28, 32, 255);
+	qproperty-barBrush: rgba(136, 17, 24, 255);
 }
 
 /* palette information  */
 
 lmms--gui--LmmsPalette {
 	qproperty-background: #262b30;
-	qproperty-windowText: #1de276;
+	qproperty-windowText: #e21d29;
 	qproperty-base: #101213;
 	qproperty-text: #d1d8e4;
 	qproperty-button: #3f4750;

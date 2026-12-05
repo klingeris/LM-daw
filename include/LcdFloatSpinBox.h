@@ -69,7 +69,7 @@ protected:
 	void paintEvent(QPaintEvent *pe) override;
 
 private:
-	void layoutSetup(const QString &style = QString("19green"));
+	void layoutSetup(const QString &style = QString("19red"));
 	void enterValue();
 	float getStep() const;
 

@@ -43,7 +43,7 @@ GroupBox::GroupBox( const QString & _caption, QWidget * _parent ) :
 	m_led = new PixmapButton( this, _caption );
 	m_led->setCheckable( true );
 	m_led->move( 3, 0 );
-	m_led->setActiveGraphic( embed::getIconPixmap( "led_green" ) );
+	m_led->setActiveGraphic( embed::getIconPixmap( "led_red" ) );
 	m_led->setInactiveGraphic( embed::getIconPixmap( "led_off" ) );
 
 	setModel( new BoolModel( false, nullptr, _caption, true ) );

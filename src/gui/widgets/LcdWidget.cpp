@@ -46,7 +46,7 @@ LcdWidget::LcdWidget(QWidget* parent, const QString& name, bool leadingZero) :
 
 
 LcdWidget::LcdWidget(int numDigits, QWidget* parent, const QString& name, bool leadingZero) :
-	LcdWidget(numDigits, QString("19green"), parent, name, leadingZero)
+	LcdWidget(numDigits, QString("19red"), parent, name, leadingZero)
 {
 }
 

@@ -38,7 +38,7 @@ namespace lmms::gui
 
 static const auto names = std::array<QString, 3>
 {
-	"led_yellow", "led_green", "led_red"
+	"led_yellow", "led_red", "led_green"
 } ;
 
 

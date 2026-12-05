@@ -87,7 +87,7 @@ FrequencyShifterControlDialog::FrequencyShifterControlDialog(FrequencyShifterCon
 	const QSize K24(24, 24);
 	const QSize K19(19, 19);
 
-	LcdFloatSpinBox* shiftSpin = new LcdFloatSpinBox(6, 3, "19red", tr("Frequency Shift"), this);
+	LcdFloatSpinBox* shiftSpin = new LcdFloatSpinBox(6, 3, "19green", tr("Frequency Shift"), this);
 	shiftSpin->move(100, 43);
 	shiftSpin->setModel(&c->m_freqShift);
 	shiftSpin->setSeamless(true, true);
