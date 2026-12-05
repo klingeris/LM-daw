@@ -40,9 +40,9 @@ Features
 - MIDI file importing and exporting
 - Built-in synthesizer, instrument, and effect plugins out of the box
 
-### What's New in LM-daw (Fork Additions) PLANNED.
-- **More Features:** Slide notes, better automation control, better audio flexibility... and more to come.
-- **Quality-of-life upgrades:** UI changes, Significant changes to small details.
+### What's New in LM-daw (Fork Additions)
+ LM-daw tries to improve the usability of LMMS, lists of things that were changed in LM-daw:
+ - Better Automation tools - allows to edit automations in the song-editor, and every thing that can be automated has a button that automatically creates a new automation track with the thing already connected.
 
 Building
 ---------
