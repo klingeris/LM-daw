@@ -1,8 +1,9 @@
 <div align="center">
     <h1>
-    <img src="https://raw.githubusercontent.com/LMMS/artwork/master/Icon%20%26%20Mimetypes/lmms-64x64.svg" alt="LM-daw Logo"><br>LM-daw
+    <img src="lm-daw.svg" alt="LM-daw Logo" width="64" height="64"><br>LM-daw
     </h1>
     <p>Cross-platform music production software — an expanded version of LMMS</p>
+    <p><sub>An unofficial fork of <a href="https://github.com/LMMS/lmms">LMMS</a>, not affiliated with the LMMS project.</sub></p>
     <p>
         <a href="https://github.com/klingeris/LM-daw/releases">Releases</a>
         ⦁︎
@@ -20,7 +21,6 @@
         <a href="https://github.com/klingeris/LM-daw/actions/workflows/build.yml"><img src="https://github.com/klingeris/LM-daw/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
         <a href="https://github.com/klingeris/LM-daw/releases"><img src="https://img.shields.io/github/release/klingeris/LM-daw.svg?maxAge=3600" alt="Latest release"></a>
         <a href="https://github.com/klingeris/LM-daw/releases"><img src="https://img.shields.io/github/downloads/klingeris/LM-daw/total.svg?maxAge=3600" alt="Overall downloads on GitHub"></a>
-        <a href="https://discord.gg/YOUR_DISCORD_INVITE"><img src="https://img.shields.io/badge/chat-on%20discord-7289DA.svg" alt="Join the chat at Discord PLACEHOLDER"></a>
     </p>
 </div>
 
