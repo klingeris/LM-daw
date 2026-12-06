@@ -11,11 +11,7 @@
         ⦁︎
         <a href="https://github.com/klingeris/LM-daw/issues">Issues</a>
         ⦁︎
-        <a href="https://lmms.io/documentation">Upstream LMMS manual</a>
-        ⦁︎
-        <a href="https://lmms.io/lsp/">Sharing platform</a>
-        ⦁︎
-        <a href="https://lmms.github.io/lmms">Internal documentation</a>
+        <a href="#about-lmms-upstream">About LMMS</a>
     </p>
     <p>
         <a href="https://github.com/klingeris/LM-daw/actions/workflows/build.yml"><img src="https://github.com/klingeris/LM-daw/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
@@ -28,9 +24,39 @@ What is LM-daw?
 --------------
 **LM-daw** is an open-source, cross-platform DAW (digital audio workstation) forked from [LMMS](https://lmms.io/). It changes how things work, adding things that could be frustrating to deal with and more features to be a good daw.
 
-Features
+LM-daw includes everything LMMS offers (see [About LMMS](#about-lmms-upstream) at the bottom of this page) plus the additions below.
+
+What's New in LM-daw (Fork Additions)
+-------------------------------------
+LM-daw tries to improve the usability of LMMS. This is the list of things that were changed in LM-daw:
+
+- **Better automation tools:** allows editing automations in the Song Editor, and everything that can be automated has a button that automatically creates a new automation track with that control already connected.
+
+Building
 ---------
-### Core DAW & Workflow
+See [Compiling LMMS](https://github.com/LMMS/lmms/wiki/Compiling) for the base build instructions (update repository paths and build options for LM-daw as needed).
+
+Contributing & License
+----------------------
+If you want to help shape LM-daw—through coding, UI/UX or artwork, testing, demo tracks, or improving documentation—contributions are welcome. Before starting on a large feature, please [open an issue](https://github.com/klingeris/LM-daw/issues/new) to discuss the idea and proposed implementation so efforts stay coordinated.
+
+LM-daw is licensed under the same GNU General Public License as LMMS. The original LMMS copyright notices, authors, contributors, and license terms are preserved throughout the source tree and in the in-app About dialog.
+
+<br>
+
+About LMMS (upstream)
+=====================
+LM-daw is built on [LMMS](https://lmms.io/), a free, open-source, cross-platform DAW. Everything in this section describes the original LMMS project, not the changes made in LM-daw.
+
+### LMMS links
+- [LMMS website](https://lmms.io/)
+- [LMMS source code (GitHub)](https://github.com/LMMS/lmms)
+- [LMMS manual](https://lmms.io/documentation)
+- [LMMS sharing platform](https://lmms.io/lsp/)
+- [LMMS internal (code) documentation](https://lmms.github.io/lmms)
+- [Compiling LMMS](https://github.com/LMMS/lmms/wiki/Compiling)
+
+### LMMS features
 - Song-Editor for arranging melodies, samples, patterns, and automation
 - Pattern-Editor for creating beats and patterns
 - Piano-Roll for editing patterns and melodies
@@ -40,18 +66,5 @@ Features
 - MIDI file importing and exporting
 - Built-in synthesizer, instrument, and effect plugins out of the box
 
-### What's New in LM-daw (Fork Additions)
- LM-daw tries to improve the usability of LMMS, lists of things that were changed in LM-daw:
- - Better Automation tools - allows to edit automations in the song-editor, and every thing that can be automated has a button that automatically creates a new automation track with the thing already connected.
-
-Building
----------
-See [Compiling LMMS](https://github.com/LMMS/lmms/wiki/Compiling) for the base build instructions (update repository paths and build options for LM-daw as needed).
-
-Contributing & Upstream Attribution
------------------------------------
+### Credits
 LM-daw builds upon the work of the [LMMS](https://github.com/LMMS/lmms) project and its contributors. Huge credit goes to the LMMS developers, translators, artists, testers, and community members whose work makes this project possible. Please support the upstream project at [lmms.io](https://lmms.io/) and consider contributing improvements back to [LMMS](https://github.com/LMMS/lmms).
-
-LM-daw is licensed under the same GNU General Public License as LMMS. The original LMMS copyright notices, authors, contributors, and license terms are preserved throughout the source tree and in the in-app About dialog.
-
-If you want to help shape LM-daw—through coding, UI/UX or artwork, testing, demo tracks, or improving documentation—contributions are welcome. Before starting on a large feature, please [open an issue](https://github.com/klingeris/LM-daw/issues/new) to discuss the idea and proposed implementation so efforts stay coordinated.
