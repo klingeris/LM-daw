@@ -31,6 +31,14 @@ What's New in LM-daw (Fork Additions)
 LM-daw tries to improve the usability of LMMS. This is the list of things that were changed in LM-daw:
 
 - **Better automation tools:** allows editing automations in the Song Editor, and everything that can be automated has a button that automatically creates a new automation track with that control already connected.
+- **Shortcuts:**
+  [Piano Roll & Song Editor]
+  ctrl+b copies and pastes into the next free spot, and holding right click in an empty space starts to delete things on the way, just like the piano roll.
+  **PLANNED:**
+- **Custom UI layouts:** custom layouts for you, so you could find specific things easier.
+- **Custom Color Schemes:** have multiple things in different color, like how everything is right now recolored from green to red.
+- **Discord RPC**
+- **Reworked UI**
 
 Building
 ---------
