@@ -35,6 +35,7 @@
 #include <algorithm>
 
 #include "AudioEngine.h"
+#include "DiscordRPC.h"
 #include "embed.h"
 #include "Engine.h"
 #include "FileDialog.h"
@@ -121,6 +122,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	m_detachBehavior{ConfigManager::inst()->value("ui", "detachbehavior", "show")},
 	m_loopMarkerMode{ConfigManager::inst()->value("app", "loopmarkermode", "dual")},
 	m_autoScroll(ConfigManager::inst()->value("ui", "autoscroll", "stepped")),
+	m_ctrlBDupMethod(ConfigManager::inst()->value("ui", "ctrlbmethod", "next")),
 	m_lang(ConfigManager::inst()->value(
 			"app", "language")),
 	m_saveInterval(	ConfigManager::inst()->value(
@@ -294,6 +296,16 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	guiGroupLayout->addWidget(new QLabel{tr("Default Autoscroll Mode"), guiGroupBox});
 	guiGroupLayout->addWidget(m_autoScrollComboBox);
 
+	m_ctrlBDupMethodComboBox = new QComboBox{guiGroupBox};
+	m_ctrlBDupMethodComboBox->addItem(tr("After the selection (next free spot)"), "next");
+	m_ctrlBDupMethodComboBox->addItem(tr("Any empty space (earliest gap)"), "any");
+	m_ctrlBDupMethodComboBox->setCurrentIndex(m_ctrlBDupMethodComboBox->findData(m_ctrlBDupMethod));
+	connect(m_ctrlBDupMethodComboBox, qOverload<int>(&QComboBox::currentIndexChanged),
+		this, [this](){ m_ctrlBDupMethod = m_ctrlBDupMethodComboBox->currentData().toString(); });
+
+	guiGroupLayout->addWidget(new QLabel{tr("Ctrl+B duplicate placement"), guiGroupBox});
+	guiGroupLayout->addWidget(m_ctrlBDupMethodComboBox);
+
 	generalControlsLayout->addWidget(guiGroupBox);
 
 	generalControlsLayout->addSpacing(10);
@@ -310,6 +322,58 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 		m_openLastProject, SLOT(toggleOpenLastProject(bool)), false);
 
 	generalControlsLayout->addWidget(projectsGroupBox);
+
+	generalControlsLayout->addSpacing(10);
+
+	// Discord Rich Presence settings.
+	QGroupBox * discordGroupBox = new QGroupBox(tr("Discord Rich Presence"), generalControls);
+	QVBoxLayout * discordGroupLayout = new QVBoxLayout(discordGroupBox);
+
+	m_discordEnabledCheckBox = new QCheckBox(tr("Enable Discord Rich Presence"), discordGroupBox);
+	m_discordEnabledCheckBox->setChecked(
+		ConfigManager::inst()->value("discordrpc", "enabled", "0").toInt());
+	discordGroupLayout->addWidget(m_discordEnabledCheckBox);
+
+	auto addLineEdit = [&](const QString& caption, const QString& key,
+		const QString& defaultValue) -> QLineEdit*
+	{
+		discordGroupLayout->addWidget(new QLabel(caption, discordGroupBox));
+		auto lineEdit = new QLineEdit(
+			ConfigManager::inst()->value("discordrpc", key, defaultValue), discordGroupBox);
+		discordGroupLayout->addWidget(lineEdit);
+		return lineEdit;
+	};
+
+	m_discordClientIdLineEdit = addLineEdit(
+		tr("Application client ID (leave as-is unless using your own Discord app)"),
+		"clientid", DiscordRPC::defaultClientId());
+	m_discordDetailsLineEdit = addLineEdit(
+		tr("Details text"), "details", tr("In {{project}} for {{timeElapsed}}"));
+	m_discordStateLineEdit = addLineEdit(
+		tr("State text"), "state", tr("{{status}} | {{bpm}} BPM"));
+	m_discordLargeImageLineEdit = addLineEdit(
+		tr("Large image key (optional; upload it to your Discord app first)"),
+		"largeimage", "");
+
+	m_discordDetailsLineEdit->setPlaceholderText(
+		tr("e.g. In {{project}} for {{timeElapsed}}"));
+	m_discordStateLineEdit->setPlaceholderText(
+		tr("e.g. {{status}} at {{bpm}} BPM"));
+
+	auto placeholderHint = new QLabel(
+		tr("Placeholders: {{project}}, {{timeElapsed}}, {{playTime}}, "
+		   "{{bpm}}, {{tracks}}, {{status}}, {{version}}"),
+		discordGroupBox);
+	placeholderHint->setWordWrap(true);
+	placeholderHint->setTextInteractionFlags(Qt::TextSelectableByMouse);
+	discordGroupLayout->addWidget(placeholderHint);
+
+	m_discordShowElapsedCheckBox = new QCheckBox(tr("Show elapsed time"), discordGroupBox);
+	m_discordShowElapsedCheckBox->setChecked(
+		ConfigManager::inst()->value("discordrpc", "showelapsed", "1").toInt());
+	discordGroupLayout->addWidget(m_discordShowElapsedCheckBox);
+
+	generalControlsLayout->addWidget(discordGroupBox);
 
 	generalControlsLayout->addSpacing(10);
 
@@ -995,6 +1059,25 @@ void SetupDialog::accept()
 	ConfigManager::inst()->setValue("app", "loopmarkermode", m_loopMarkerMode);
 	ConfigManager::inst()->setValue("app", "language", m_lang);
 	ConfigManager::inst()->setValue("ui", "autoscroll", m_autoScroll);
+	ConfigManager::inst()->setValue("ui", "ctrlbmethod", m_ctrlBDupMethod);
+
+	ConfigManager::inst()->setValue("discordrpc", "enabled",
+					QString::number(m_discordEnabledCheckBox->isChecked()));
+	ConfigManager::inst()->setValue("discordrpc", "clientid",
+					m_discordClientIdLineEdit->text().trimmed());
+	ConfigManager::inst()->setValue("discordrpc", "details",
+					m_discordDetailsLineEdit->text());
+	ConfigManager::inst()->setValue("discordrpc", "state",
+					m_discordStateLineEdit->text());
+	ConfigManager::inst()->setValue("discordrpc", "largeimage",
+					m_discordLargeImageLineEdit->text().trimmed());
+	ConfigManager::inst()->setValue("discordrpc", "showelapsed",
+					QString::number(m_discordShowElapsedCheckBox->isChecked()));
+
+	if( auto* rpc = DiscordRPC::instance() )
+	{
+		rpc->reloadSettings();
+	}
 	ConfigManager::inst()->setValue("ui", "saveinterval",
 					QString::number(m_saveInterval));
 	ConfigManager::inst()->setValue("ui", "enableautosave",

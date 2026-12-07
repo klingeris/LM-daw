@@ -132,6 +132,9 @@ private:
 	int trackIndexFromSelectionPoint(int yPos);
 	int indexOfTrackView(const TrackView* tv);
 
+	//! @brief Duplicate the selected clips into the next free spot
+	void duplicateSelectedClips();
+
 	Song * m_song;
 
 	public:

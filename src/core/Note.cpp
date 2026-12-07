@@ -67,7 +67,8 @@ Note::Note( const Note & note ) :
 	m_length( note.m_length ),
 	m_pos( note.m_pos ),
 	m_detuning(note.m_detuning),
-	m_type(note.m_type)
+	m_type(note.m_type),
+	m_color(note.m_color)
 {
 }
 
@@ -85,6 +86,7 @@ Note& Note::operator=(const Note& note)
 	m_pos = note.m_pos;
 	m_type = note.m_type;
 	m_detuning = note.m_detuning;
+	m_color = note.m_color;
 
 	return *this;
 }
@@ -194,6 +196,11 @@ void Note::saveSettings( QDomDocument & doc, QDomElement & parent )
 	parent.setAttribute( "pos", m_pos );
 	parent.setAttribute("type", static_cast<int>(m_type));
 
+	if( m_color.isValid() )
+	{
+		parent.setAttribute( "color", m_color.name( QColor::HexArgb ) );
+	}
+
 	if( m_detuning && m_length )
 	{
 		m_detuning->saveSettings( doc, parent );
@@ -214,6 +221,15 @@ void Note::loadSettings( const QDomElement & _this )
 	// Default m_type value is 0, which corresponds to RegularNote
 	static_assert(0 == static_cast<int>(Type::Regular));
 	m_type = static_cast<Type>(_this.attribute("type", "0").toInt());
+
+	if( _this.hasAttribute( "color" ) )
+	{
+		m_color = QColor( _this.attribute( "color" ) );
+	}
+	else
+	{
+		m_color = QColor();
+	}
 
 	if( _this.hasChildNodes() )
 	{

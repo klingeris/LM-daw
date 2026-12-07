@@ -41,12 +41,14 @@
 #include "AudioDevice.h"
 #include "AudioEngine.h"
 #include "AutomatableSlider.h"
+#include "Clip.h"
 #include "ClipView.h"
 #include "ComboBox.h"
 #include "ConfigManager.h"
 #include "CPULoadWidget.h"
 #include "DeprecationHelper.h"
 #include "embed.h"
+#include "Engine.h"
 #include "GuiApplication.h"
 #include "LcdSpinBox.h"
 #include "MainWindow.h"
@@ -54,10 +56,12 @@
 #include "Oscilloscope.h"
 #include "PianoRoll.h"
 #include "PositionLine.h"
+#include "Song.h"
 #include "SubWindow.h"
 #include "TextFloat.h"
 #include "TimeDisplayWidget.h"
 #include "TimeLineWidget.h"
+#include "Track.h"
 #include "TrackView.h"
 
 namespace lmms::gui
@@ -522,10 +526,146 @@ void SongEditor::keyPressEvent( QKeyEvent * ke )
 	{
 		m_zoomingModel->reset();
 	}
-	else
+	else if( ke->key() == Qt::Key_B && ke->modifiers() & Qt::ControlModifier )
 	{
-		QWidget::keyPressEvent(ke);
+		// Ctrl+B: duplicate the selected clips into the next free spot
+		duplicateSelectedClips();
+		ke->accept();
 	}
+}
+
+
+
+
+void SongEditor::duplicateSelectedClips()
+{
+	// Gather the selected clip views
+	QVector<ClipView*> clipViews;
+	for( selectableObject* obj : selectedObjects() )
+	{
+		auto* clipView = dynamic_cast<ClipView*>( obj );
+		if( clipView && clipView->getClip() )
+		{
+			clipViews.push_back( clipView );
+		}
+	}
+
+	if( clipViews.isEmpty() )
+	{
+		return;
+	}
+
+	// Determine the time span covered by the selection
+	bool first = true;
+	tick_t minStart = 0;
+	tick_t maxEnd = 0;
+	for( ClipView* clipView : clipViews )
+	{
+		const Clip* clip = clipView->getClip();
+		const tick_t start = clip->startPosition().getTicks();
+		const tick_t end = start + clip->length().getTicks();
+		if( first )
+		{
+			minStart = start;
+			maxEnd = end;
+			first = false;
+		}
+		else
+		{
+			minStart = std::min( minStart, start );
+			maxEnd = std::max( maxEnd, end );
+		}
+	}
+
+	tick_t span = maxEnd - minStart;
+	if( span <= 0 )
+	{
+		span = TimePos::ticksPerBar();
+	}
+
+	// Offset by whole bars so the copies land on a clean grid position
+	const tick_t barTicks = TimePos::ticksPerBar();
+	tick_t step = ( ( span + barTicks - 1 ) / barTicks ) * barTicks;
+	if( step <= 0 )
+	{
+		step = barTicks;
+	}
+
+	// Check whether any of the copies would overlap an existing clip on its track
+	auto collides = [&]( tick_t targetStart )
+	{
+		for( ClipView* clipView : clipViews )
+		{
+			const Clip* src = clipView->getClip();
+			const Track* track = src->getTrack();
+			if( !track )
+			{
+				continue;
+			}
+			const tick_t s = targetStart + ( src->startPosition().getTicks() - minStart );
+			const tick_t e = s + std::max<tick_t>( 1, src->length().getTicks() );
+			for( const Clip* other : track->getClips() )
+			{
+				if( other == src )
+				{
+					continue;
+				}
+				const tick_t os = other->startPosition().getTicks();
+				const tick_t oe = os + std::max<tick_t>( 1, other->length().getTicks() );
+				if( os < e && oe > s )
+				{
+					return true;
+				}
+			}
+		}
+		return false;
+	};
+
+	// The user can choose where duplicates go:
+	//   "next" - right after the selection (classic behavior)
+	//   "any"  - the earliest empty spot on the timeline
+	const QString method = ConfigManager::inst()->value(
+		"ui", "ctrlbmethod", "next" );
+
+	tick_t targetStart = ( method == "any" ) ? 0 : minStart + step;
+
+	// Find the next free spot, moving forward in whole-bar steps
+	int guard = 0;
+	while( collides( targetStart ) && guard++ < 10000 )
+	{
+		targetStart += step;
+	}
+
+	const tick_t offset = targetStart - minStart;
+
+	// Create the duplicates and make them the new selection
+	for( ClipView* clipView : clipViews )
+	{
+		Clip* src = clipView->getClip();
+		if( !src )
+		{
+			continue;
+		}
+
+		const tick_t newStart = src->startPosition().getTicks() + offset;
+
+		// Clip copy constructors register the new clip with the track
+		Clip* duplicate = src->clone();
+		if( !duplicate )
+		{
+			continue;
+		}
+		duplicate->movePosition( TimePos( newStart ) );
+		duplicate->selectViewOnCreate( true );
+
+		// The originals are no longer selected so repeated Ctrl+B keeps
+		// advancing instead of duplicating an ever-growing selection
+		src->selectViewOnCreate( false );
+		clipView->setSelected( false );
+	}
+
+	Engine::getSong()->setModified();
+	realignTracks();
 }
 
 

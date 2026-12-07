@@ -33,6 +33,11 @@
 class QLabel;
 class QSocketNotifier;
 
+namespace lmms
+{
+class DiscordRPC;
+}
+
 namespace lmms::gui
 {
 
@@ -105,6 +110,7 @@ private:
 	ControllerRackView* m_controllerRackView;
 	QLabel* m_loadingProgressLabel;
 	QSocketNotifier* m_sigintNotifier;
+	DiscordRPC* m_discordRPC;
 };
 
 // Short-hand function

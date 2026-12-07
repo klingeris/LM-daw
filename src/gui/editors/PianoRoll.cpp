@@ -29,6 +29,7 @@
 #include <QtMath>  // IWYU pragma: keep
 #include <QApplication>
 #include <QCheckBox>
+#include <QColorDialog>
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QInputDialog>
@@ -40,6 +41,7 @@
 #include <QPointer>
 #include <QPushButton>
 #include <QScrollBar>
+#include <QStringList>
 #include <QStyleOption>
 #include <QToolButton>
 
@@ -394,9 +396,22 @@ PianoRoll::PianoRoll() :
 			InstrumentFunctionNoteStacking::ChordTable::getInstance();
 
 	m_scaleModel.addItem( tr("No scale") );
-	for (const InstrumentFunctionNoteStacking::Chord& chord : chord_table.chords())
+	// Put the most commonly used scales first, then everything else.
+	QStringList commonScales{ "Major", "Minor" };
+	for( const auto& scaleName : commonScales )
 	{
-		if( chord.isScale() )
+		for( const auto& chord : chord_table.chords() )
+		{
+			if( chord.isScale() && chord.getName() == scaleName )
+			{
+				m_scaleModel.addItem( chord.getName() );
+				break;
+			}
+		}
+	}
+	for( const auto& chord : chord_table.chords() )
+	{
+		if( chord.isScale() && !commonScales.contains( chord.getName() ) )
 		{
 			m_scaleModel.addItem( chord.getName() );
 		}
@@ -1031,10 +1046,23 @@ void PianoRoll::drawNoteRect( QPainter & p, int x, int y,
 
 	// adjust note to make it a bit faded if it has a lower volume
 	// in stereo using gradients
-	QColor lcol = QColor::fromHsv( col.hue(), col.saturation(),
+	QColor lcol;
+	QColor rcol;
+	if( n->hasColor() && !n->selected() )
+	{
+		// Respect a custom note color while still showing panning/opacity
+		lcol = n->color();
+		rcol = n->color();
+		lcol.setAlpha( qBound( 0, static_cast<int>( noteOpc * leftPercent ), 255 ) );
+		rcol.setAlpha( qBound( 0, static_cast<int>( noteOpc * rightPercent ), 255 ) );
+	}
+	else
+	{
+		lcol = QColor::fromHsv( col.hue(), col.saturation(),
 				       static_cast<int>(volVal * leftPercent), noteOpc );
-	QColor rcol = QColor::fromHsv( col.hue(), col.saturation(),
+		rcol = QColor::fromHsv( col.hue(), col.saturation(),
 				       static_cast<int>(volVal * rightPercent), noteOpc );
+	}
 
 	QLinearGradient gradient( x, y, x, y + noteHeight );
 	gradient.setColorAt( 0, rcol );
@@ -1450,6 +1478,15 @@ void PianoRoll::keyPressEvent(QKeyEvent* ke)
 				ke->accept();
 				break;
 			}
+
+		case Qt::Key_B:
+			if( ke->modifiers() & Qt::ControlModifier )
+			{
+				// Ctrl + B = duplicate selected notes into the next free spot
+				duplicateSelectedNotes();
+				ke->accept();
+			}
+			break;
 
 		case Qt::Key_A:
 			if (ke->modifiers() & Qt::ControlModifier && m_editMode != EditMode::Strum && m_editMode != EditMode::Knife)
@@ -3809,7 +3846,9 @@ void PianoRoll::paintEvent(QPaintEvent * pe )
 			{
 				// We've done and checked all, let's draw the note with
 				// the appropriate color
-				const auto fillColor = note->type() == Note::Type::Regular ? m_noteColor : m_stepNoteColor;
+				const auto fillColor = note->hasColor()
+					? note->color()
+					: ( note->type() == Note::Type::Regular ? m_noteColor : m_stepNoteColor );
 
 				drawNoteRect(
 					p, x + m_whiteKeyWidth, noteYPos(note->key()), note_width,
@@ -4777,6 +4816,180 @@ void PianoRoll::cutSelectedNotes()
 
 
 
+void PianoRoll::duplicateSelectedNotes()
+{
+	if( ! hasValidMidiClip() )
+	{
+		return;
+	}
+
+	NoteVector selected_notes = getSelectedNotes();
+	if( selected_notes.empty() )
+	{
+		return;
+	}
+
+	// Determine the time span covered by the selection
+	bool first = true;
+	tick_t minStart = 0;
+	tick_t maxEnd = 0;
+	for( const Note *note : selected_notes )
+	{
+		const tick_t start = note->pos().getTicks();
+		const tick_t end = start + static_cast<tick_t>( note->length() );
+		if( first )
+		{
+			minStart = start;
+			maxEnd = end;
+			first = false;
+		}
+		else
+		{
+			minStart = std::min( minStart, start );
+			maxEnd = std::max( maxEnd, end );
+		}
+	}
+
+	tick_t span = maxEnd - minStart;
+	if( span <= 0 )
+	{
+		span = TimePos::ticksPerBar();
+	}
+
+	// Offset by whole bars so the copy lands on a clean grid position
+	const tick_t barTicks = TimePos::ticksPerBar();
+	tick_t step = ( ( span + barTicks - 1 ) / barTicks ) * barTicks;
+	if( step <= 0 )
+	{
+		step = barTicks;
+	}
+
+	const NoteVector & allNotes = m_midiClip->notes();
+	auto collides = [&]( tick_t targetStart )
+	{
+		for( const Note *src : selected_notes )
+		{
+			const tick_t s = targetStart + ( src->pos().getTicks() - minStart );
+			const tick_t e = s + std::max<tick_t>( 1, src->length().getTicks() );
+			for( const Note *other : allNotes )
+			{
+				if( other->key() != src->key() )
+				{
+					continue;
+				}
+				const tick_t os = other->pos().getTicks();
+				const tick_t oe = os + std::max<tick_t>( 1, other->length().getTicks() );
+				if( os < e && oe > s )
+				{
+					return true;
+				}
+			}
+		}
+		return false;
+	};
+
+	// The user can choose where duplicates go:
+	//   "next" - right after the selection (classic behavior)
+	//   "any"  - the earliest empty spot on the timeline
+	const QString method = ConfigManager::inst()->value(
+		"ui", "ctrlbmethod", "next" );
+
+	tick_t targetStart = ( method == "any" ) ? 0 : minStart + step;
+
+	// Find the next free spot, moving forward in whole-bar steps
+	int guard = 0;
+	while( collides( targetStart ) && guard++ < 10000 )
+	{
+		targetStart += step;
+	}
+
+	const tick_t offset = targetStart - minStart;
+
+	m_midiClip->addJournalCheckPoint();
+
+	// The duplicates become the new selection
+	for( Note *note : selected_notes )
+	{
+		note->setSelected( false );
+	}
+
+	for( Note *note : selected_notes )
+	{
+		Note copy( *note );
+		copy.setPos( TimePos( note->pos().getTicks() + offset ) );
+		copy.setSelected( true );
+		m_midiClip->addNote( copy, false );
+	}
+
+	Engine::getSong()->setModified();
+	update();
+	getGUI()->songEditor()->update();
+}
+
+
+
+
+void PianoRoll::setNoteColor()
+{
+	if( ! hasValidMidiClip() )
+	{
+		return;
+	}
+
+	NoteVector selected_notes = getSelectedNotes();
+	if( selected_notes.empty() )
+	{
+		return;
+	}
+
+	QColor initial = selected_notes.front()->hasColor()
+		? selected_notes.front()->color()
+		: m_noteColor;
+	const QColor color = QColorDialog::getColor( initial, this, tr( "Note color" ) );
+	if( ! color.isValid() )
+	{
+		return;
+	}
+
+	m_midiClip->addJournalCheckPoint();
+	for( Note *note : selected_notes )
+	{
+		note->setColor( color );
+	}
+	Engine::getSong()->setModified();
+	update();
+	getGUI()->songEditor()->update();
+}
+
+
+
+
+void PianoRoll::clearNoteColor()
+{
+	if( ! hasValidMidiClip() )
+	{
+		return;
+	}
+
+	NoteVector selected_notes = getSelectedNotes();
+	if( selected_notes.empty() )
+	{
+		return;
+	}
+
+	m_midiClip->addJournalCheckPoint();
+	for( Note *note : selected_notes )
+	{
+		note->setColor( QColor() );
+	}
+	Engine::getSong()->setModified();
+	update();
+	getGUI()->songEditor()->update();
+}
+
+
+
+
 void PianoRoll::pasteNotes()
 {
 	// For getString() and MimeType enum class
@@ -5244,6 +5457,27 @@ PianoRollWindow::PianoRollWindow() :
 	notesActionsToolBar->addSeparator();
 	notesActionsToolBar->addWidget(quantizeButton);
 
+	// Note color menu
+	auto colorButton = new QToolButton(notesActionsToolBar);
+	auto colorMenu = new QMenu(colorButton);
+
+	auto setColorAction = new QAction(embed::getIconPixmap("colorize"), tr("Set note color..."), this);
+	setColorAction->setShortcut(keySequence(Qt::CTRL, Qt::SHIFT, Qt::Key_C));
+	auto clearColorAction = new QAction(tr("Clear note color"), this);
+
+	connect(setColorAction, &QAction::triggered, [this](){ m_editor->setNoteColor(); });
+	connect(clearColorAction, &QAction::triggered, [this](){ m_editor->clearNoteColor(); });
+
+	colorButton->setPopupMode(QToolButton::MenuButtonPopup);
+	colorButton->setDefaultAction(setColorAction);
+	colorButton->addAction(setColorAction);
+	colorButton->setMenu(colorMenu);
+	colorMenu->addAction(setColorAction);
+	colorMenu->addAction(clearColorAction);
+	colorButton->setToolTip(tr("Color selected notes"));
+
+	notesActionsToolBar->addWidget(colorButton);
+
 	// -- File actions
 	DropToolBar* fileActionsToolBar = addDropToolBarToTop(tr("File actions"));
 
@@ -5456,7 +5690,9 @@ PianoRollWindow::PianoRollWindow() :
 	auto scale_hbox = new QHBoxLayout();
 	scale_hbox->setContentsMargins(0, 0, 0, 0);
 	scale_hbox->addWidget(scale_lbl);
-	// Add the key selection between scale label and key
+	// Two separate menus: first the key, then the scale (e.g. G -> Melodic Minor)
+	auto key_lbl = new QLabel(tr("Key"), m_toolBar);
+	scale_hbox->addWidget(key_lbl);
 	scale_hbox->addWidget(m_keyComboBox);
 	scale_hbox->addWidget(m_scaleComboBox);
 	scale_widget->setLayout(scale_hbox);

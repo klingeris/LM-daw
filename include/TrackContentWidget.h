@@ -179,6 +179,10 @@ protected:
 
 	void mouseReleaseEvent( QMouseEvent * me ) override;
 
+	//! @brief Respond to a mouse move on the trackContentWidget
+	//! @param me the Mouse Move Event to respond to
+	void mouseMoveEvent(QMouseEvent* me) override;
+
 	//! @brief Repaint the trackContentWidget on command
 	//! @param pe The Paint Event to respond to
 	void paintEvent(QPaintEvent* pe) override;
@@ -207,6 +211,12 @@ protected:
 private:
 	//! @brief Return the track shown by the trackContentWidget
 	Track* getTrack();
+
+	//! @brief Erase any clips under the given global position (right-drag erase)
+	void eraseClipsAtGlobalPos(const QPoint& globalPos);
+
+	//! @brief True while the user is holding right-click to erase clips
+	bool m_rightDragErase = false;
 
 	//! @brief Return the position of the trackContentWidget in bars.
 	//! @param mouseX The mouse's current X position in pixels.

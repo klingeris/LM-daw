@@ -26,6 +26,8 @@
 #ifndef LMMS_NOTE_H
 #define LMMS_NOTE_H
 
+#include <QColor>
+
 #include <memory>
 #include <optional>
 #include <vector>
@@ -123,6 +125,12 @@ public:
 
 	Type type() const { return m_type; }
 	inline void setType(Type t) { m_type = t; }
+
+	//! @brief Custom color for this note. An invalid color means the default
+	//! note color of the piano roll is used.
+	inline const QColor& color() const { return m_color; }
+	inline bool hasColor() const { return m_color.isValid(); }
+	inline void setColor(const QColor& color) { m_color = color; }
 
 	//! Types of per-note automation. Currently only detuning/pitch bending is supported.
 	enum class ParameterType
@@ -277,6 +285,7 @@ private:
 	std::shared_ptr<DetuningHelper> m_detuning;
 
 	Type m_type = Type::Regular;
+	QColor m_color;
 };
 
 using NoteVector = std::vector<Note*>;

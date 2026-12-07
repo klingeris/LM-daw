@@ -219,6 +219,12 @@ protected slots:
 	void copySelectedNotes();
 	void cutSelectedNotes();
 	void pasteNotes();
+	//! @brief Copy the selected notes and paste them into the next free spot
+	void duplicateSelectedNotes();
+	//! @brief Open a color picker and color the selected notes
+	void setNoteColor();
+	//! @brief Remove any custom color from the selected notes
+	void clearNoteColor();
 	bool deleteSelectedNotes();
 
 	void updatePosition();

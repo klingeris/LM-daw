@@ -155,8 +155,18 @@ private:
 	QComboBox* m_loopMarkerComboBox;
 	QString m_autoScroll;
 	QComboBox* m_autoScrollComboBox;
+	QString m_ctrlBDupMethod;
+	QComboBox* m_ctrlBDupMethodComboBox;
 	QString m_lang;
 	QStringList m_languages;
+
+	// Discord Rich Presence settings widgets.
+	QCheckBox* m_discordEnabledCheckBox;
+	QLineEdit* m_discordClientIdLineEdit;
+	QLineEdit* m_discordDetailsLineEdit;
+	QLineEdit* m_discordStateLineEdit;
+	QLineEdit* m_discordLargeImageLineEdit;
+	QCheckBox* m_discordShowElapsedCheckBox;
 
 	// Performance settings widgets.
 	int m_saveInterval;

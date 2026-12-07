@@ -494,6 +494,19 @@ void TrackContentWidget::mousePressEvent( QMouseEvent * me )
 {
 	const auto pos = position(me);
 
+	// Right-clicking empty space in the Song Editor starts an erase drag:
+	// as the user drags over clips they are deleted. We leave right-click
+	// alone when there is clip data to paste so the paste menu keeps working.
+	if( me->button() == Qt::RightButton
+		&& !m_trackView->trackContainerView()->fixedClips()
+		&& !Clipboard::hasFormat( Clipboard::MimeType::StringPair ) )
+	{
+		m_rightDragErase = true;
+		eraseClipsAtGlobalPos( globalPosition( me ) );
+		me->accept();
+		return;
+	}
+
 	// Enable box select if control is held when clicking an empty space
 	// (If we had clicked a Clip it would have intercepted the mouse event)
 	if( me->modifiers() & Qt::ControlModifier ){
@@ -530,8 +543,58 @@ void TrackContentWidget::mousePressEvent( QMouseEvent * me )
 
 void TrackContentWidget::mouseReleaseEvent( QMouseEvent * me )
 {
+	if( me->button() == Qt::RightButton && m_rightDragErase )
+	{
+		m_rightDragErase = false;
+		me->accept();
+		return;
+	}
+
 	getGUI()->songEditor()->syncEditMode();
 	QWidget::mouseReleaseEvent(me);
+}
+
+
+
+
+void TrackContentWidget::mouseMoveEvent( QMouseEvent * me )
+{
+	if( m_rightDragErase && ( me->buttons() & Qt::RightButton ) )
+	{
+		eraseClipsAtGlobalPos( globalPosition( me ) );
+		me->accept();
+		return;
+	}
+
+	QWidget::mouseMoveEvent( me );
+}
+
+
+
+
+void TrackContentWidget::eraseClipsAtGlobalPos( const QPoint& globalPos )
+{
+	TrackContainerView* container = m_trackView->trackContainerView();
+	if( !container )
+	{
+		return;
+	}
+
+	// Collect first because remove() may delete the views
+	QVector<ClipView*> toErase;
+	for( ClipView* clipView : container->findChildren<ClipView*>() )
+	{
+		if( clipView && clipView->isVisible()
+			&& clipView->rect().contains( clipView->mapFromGlobal( globalPos ) ) )
+		{
+			toErase.push_back( clipView );
+		}
+	}
+
+	for( ClipView* clipView : toErase )
+	{
+		clipView->remove();
+	}
 }
 
 

@@ -32,18 +32,22 @@
 #include "AutomationEditor.h"
 #include "ConfigManager.h"
 #include "ControllerRackView.h"
+#include "DiscordRPC.h"
+#include "Engine.h"
 #include "MixerView.h"
 #include "MainWindow.h"
 #include "MicrotunerConfig.h"
 #include "PatternEditor.h"
 #include "PianoRoll.h"
 #include "ProjectNotes.h"
+#include "Song.h"
 #include "SongEditor.h"
 
 #include <QApplication>
 #include <QDebug>
 #include <QGuiApplication>
 #include <QDir>
+#include <QFileInfo>
 #include <QtGlobal>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -196,6 +200,36 @@ GuiApplication::GuiApplication()
 	displayInitProgress(tr("Preparing automation editor"));
 	m_automationEditor = new AutomationEditorWindow;
 	connect(m_automationEditor, SIGNAL(destroyed(QObject*)), this, SLOT(childDestroyed(QObject*)));
+
+	// Discord Rich Presence (disabled by default, configured in Settings)
+	m_discordRPC = new DiscordRPC(this);
+	if (auto* song = Engine::getSong())
+	{
+		auto updateProjectName = [this, song]()
+		{
+			const QString fileName = song->projectFileName();
+			m_discordRPC->setProjectName(fileName.isEmpty()
+				? QString()
+				: QFileInfo(fileName).completeBaseName());
+		};
+		connect(song, &Song::projectFileNameChanged, this, updateProjectName);
+		connect(song, &Song::playbackStateChanged, this, [this, song]()
+		{
+			m_discordRPC->setPlaying(song->isPlaying());
+		});
+		// Keep {{bpm}} / {{tracks}} in sync with the project
+		connect(song, &Song::tempoChanged, this, [this]()
+		{
+			m_discordRPC->refresh();
+		});
+		connect(song, &Song::projectLoaded, this, [this, updateProjectName]()
+		{
+			updateProjectName();
+			m_discordRPC->refresh();
+		});
+		updateProjectName();
+		m_discordRPC->setPlaying(song->isPlaying());
+	}
 
 	splashScreen.finish(m_mainWindow);
 	m_mainWindow->finalize();

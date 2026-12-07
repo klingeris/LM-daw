@@ -32,19 +32,23 @@ LM-daw tries to improve the usability of LMMS. This is the list of things that w
 
 - **Better automation tools:** allows editing automations in the Song Editor, and everything that can be automated has a button that automatically creates a new automation track with that control already connected.
 - **New shortcuts (Piano Roll & Song Editor):**
-  - `Ctrl+B` copies and pastes into the next free spot.
+  - `Ctrl+B` copies and pastes into the next free spot. The placement method (right after the selection, or the earliest empty space) can be changed in the settings.
   - Holding right click in an empty space deletes things as you drag over them, just like the Piano Roll.
+- **Note coloring:** selected notes can be given a custom color from the Piano Roll toolbar (`Ctrl+Shift+C`).
+- **Key & scale menus:** pick a key and a scale separately, with Major and Minor listed first.
+- **Discord Rich Presence:** works out of the box with LM-daw's built-in application ID; enable and customize it in the settings. Text supports placeholders such as `{{project}}`, `{{timeElapsed}}`, `{{playTime}}`, `{{bpm}}`, `{{tracks}}`, `{{status}}` and `{{version}}`.
 - **New look:** new icon and splash screen, and the whole theme is recolored from green to red.
 
 ### Planned
 - **Custom UI layouts:** custom layouts so you can find specific things more easily.
 - **Custom color schemes:** choose between multiple color themes (the red theme is just the first one).
-- **Discord Rich Presence**
 - **Reworked UI**
 
 Building
 ---------
 See [Compiling LMMS](https://github.com/LMMS/lmms/wiki/Compiling) for the base build instructions (update repository paths and build options for LM-daw as needed).
+
+For convenience, `./build-lm-daw.sh` configures, builds and installs into `install/`. It uses ccache and stores the cache in `.cache/ccache` inside the repository (i.e. on the project drive) instead of the home directory; override it with `CCACHE_DIR=/some/path`. The number of parallel compile jobs defaults to `nproc` and can be changed with `JOBS=2 ./build-lm-daw.sh`.
 
 Contributing & License
 ----------------------
