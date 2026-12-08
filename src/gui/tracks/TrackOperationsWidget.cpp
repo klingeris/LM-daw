@@ -30,7 +30,9 @@
 #include <QMessageBox>
 #include <QMouseEvent>
 #include <QPainter>
+#include <QPolygon>
 #include <QPushButton>
+#include <QRegion>
 
 #include "AutomatableButton.h"
 #include "AutomationClip.h"
@@ -85,15 +87,33 @@ TrackOperationsWidget::TrackOperationsWidget(TrackView* parent)
 	m_trackOps->setMenu( toMenu );
 	m_trackOps->setToolTip(tr("Actions"));
 	m_trackOps->setCursor(Qt::PointingHandCursor);
+	m_trackOps->setFixedSize(20, 20);
 
 	m_muteBtn = new AutomatableButton(operationsWidget, tr("Mute"));
 	m_muteBtn->setCheckable(true);
 	m_muteBtn->setToolTip(tr("Mute"));
 	m_muteBtn->setObjectName("btn-mute");
+	m_muteBtn->setFixedSize(20, 20);
 	m_soloBtn = new AutomatableButton(operationsWidget, tr("Solo"));
 	m_soloBtn->setCheckable(true);
 	m_soloBtn->setToolTip(tr("Solo"));
 	m_soloBtn->setObjectName("btn-solo");
+	m_soloBtn->setFixedSize(20, 20);
+
+	// Diamond-shaped controls (no rounded/square feel).
+	auto applyDiamondMask = [](QWidget* w)
+	{
+		const QRect r = w->rect().adjusted(1, 1, -1, -1);
+		QPolygon poly;
+		poly << QPoint(r.center().x(), r.top())
+			 << QPoint(r.right(), r.center().y())
+			 << QPoint(r.center().x(), r.bottom())
+			 << QPoint(r.left(), r.center().y());
+		w->setMask(QRegion(poly));
+	};
+	applyDiamondMask(m_trackOps);
+	applyDiamondMask(m_muteBtn);
+	applyDiamondMask(m_soloBtn);
 
 	operationsLayout->addWidget(m_trackOps);
 	operationsLayout->addWidget(m_muteBtn);

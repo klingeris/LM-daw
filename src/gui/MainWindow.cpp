@@ -32,8 +32,12 @@
 #include <QMdiArea>
 #include <QMenuBar>
 #include <QMessageBox>
+#include <QPainter>
 #include <QShortcut>
 #include <QSplitter>
+
+#include "DiamondPaint.h"
+#include "UiTheme.h"
 
 #include "AboutDialog.h"
 #include "AutomationEditor.h"
@@ -192,7 +196,6 @@ MainWindow::MainWindow() :
 	// create global-toolbar at the top of our window
 	m_toolBar = new QWidget( main_widget );
 	m_toolBar->setObjectName( "mainToolbar" );
-	m_toolBar->setFixedHeight( 64 );
 	m_toolBar->move( 0, 0 );
 
 	// add layout for organizing quite complex toolbar-layouting
@@ -203,6 +206,17 @@ MainWindow::MainWindow() :
 	vbox->addWidget( m_toolBar );
 	vbox->addWidget( w );
 	setCentralWidget( main_widget );
+
+	// Apply layout preset (config-driven; no custom user layouts yet).
+	const QString layoutPreset = ConfigManager::inst()->value("ui", "layoutpreset", "classic");
+	const bool compact = (layoutPreset == "compact");
+	m_toolBar->setFixedHeight(64);
+	// Top bar spec: 4px edge gap, 8px between buttons/groups.
+	m_toolBarLayout->setContentsMargins(4, 4, 4, 4);
+	m_toolBarLayout->setHorizontalSpacing(8);
+	m_toolBarLayout->setVerticalSpacing(4);
+	m_toolBar->setAutoFillBackground(false);
+	m_toolBar->installEventFilter(this);
 
 	m_updateTimer.start( 1000 / 60, this );  // 60 fps
 
@@ -389,83 +403,82 @@ void MainWindow::finalize()
 				  this, SLOT(aboutLMMS()));
 
 	// create tool-buttons
-	auto project_new = new ToolButton(
-		embed::getIconPixmap("project_new"), tr("Create new project"), this, SLOT(createNewProject()), m_toolBar);
+	auto makeToolButton = [&](const QPixmap& pm, const QString& tip, auto slot, bool checkable=false) -> ToolButton*
+	{
+		auto* b = new ToolButton(pm, tip, this, slot, m_toolBar);
+		b->setCheckable(checkable);
+		b->setFixedSize(24, 24);
+		b->setIconSize(QSize(14, 14));
+		return b;
+	};
 
-	auto project_new_from_template = new ToolButton(embed::getIconPixmap("project_new_from_template"),
-		tr("Create new project from template"), this, SLOT(emptySlot()), m_toolBar);
+	auto project_new = makeToolButton(embed::getIconPixmap("project_new"), tr("Create new project"), SLOT(createNewProject()));
+	auto project_new_from_template = makeToolButton(embed::getIconPixmap("project_new_from_template"), tr("Create new project from template"), SLOT(emptySlot()));
 	project_new_from_template->setMenu( templates_menu );
 	project_new_from_template->setPopupMode( ToolButton::InstantPopup );
 
-	auto project_open = new ToolButton(
-		embed::getIconPixmap("project_open"), tr("Open existing project"), this, SLOT(openProject()), m_toolBar);
-
-	auto project_open_recent = new ToolButton(embed::getIconPixmap("project_open_recent"),
-		tr("Recently opened projects"), this, SLOT(emptySlot()), m_toolBar);
+	auto project_open = makeToolButton(embed::getIconPixmap("project_open"), tr("Open existing project"), SLOT(openProject()));
+	auto project_open_recent = makeToolButton(embed::getIconPixmap("project_open_recent"), tr("Recently opened projects"), SLOT(emptySlot()));
 	project_open_recent->setMenu( new RecentProjectsMenu(this) );
 	project_open_recent->setPopupMode( ToolButton::InstantPopup );
 
-	auto project_save = new ToolButton(
-		embed::getIconPixmap("project_save"), tr("Save current project"), this, SLOT(saveProject()), m_toolBar);
+	auto project_save = makeToolButton(embed::getIconPixmap("project_save"), tr("Save current project"), SLOT(saveProject()));
+	auto project_export = makeToolButton(embed::getIconPixmap("project_export"), tr("Export current project"), SLOT(onExportProject()));
 
-	auto project_export = new ToolButton(
-		embed::getIconPixmap("project_export"), tr("Export current project"), this, SLOT(onExportProject()), m_toolBar);
-
-	m_metronomeToggle = new ToolButton(
-				embed::getIconPixmap( "metronome" ),
-				tr( "Metronome" ),
-				this, SLOT(onToggleMetronome()),
-							m_toolBar );
-	m_metronomeToggle->setCheckable(true);
+	m_metronomeToggle = makeToolButton(embed::getIconPixmap("metronome"), tr("Metronome"), SLOT(onToggleMetronome()), true);
 	m_metronomeToggle->setChecked(Engine::getSong()->metronome().active());
 
-	m_toolBarLayout->setColumnMinimumWidth( 0, 5 );
-	m_toolBarLayout->addWidget( project_new, 0, 1 );
-	m_toolBarLayout->addWidget( project_new_from_template, 0, 2 );
-	m_toolBarLayout->addWidget( project_open, 0, 3 );
-	m_toolBarLayout->addWidget( project_open_recent, 0, 4 );
-	m_toolBarLayout->addWidget( project_save, 0, 5 );
-	m_toolBarLayout->addWidget( project_export, 0, 6 );
-	m_toolBarLayout->addWidget( m_metronomeToggle, 0, 7 );
-
-
 	// window-toolbar
-	auto song_editor_window = new ToolButton(embed::getIconPixmap("songeditor"), tr("Song Editor") + " (Ctrl+1)", this,
-		SLOT(toggleSongEditorWin()), m_toolBar);
+	auto song_editor_window = makeToolButton(embed::getIconPixmap("songeditor"), tr("Song Editor") + " (Ctrl+1)", SLOT(toggleSongEditorWin()));
 	song_editor_window->setShortcut(keySequence(Qt::CTRL, Qt::Key_1));
 
-	auto pattern_editor_window = new ToolButton(embed::getIconPixmap("pattern_track_btn"),
-		tr("Pattern Editor") + " (Ctrl+2)", this, SLOT(togglePatternEditorWin()), m_toolBar);
+	auto pattern_editor_window = makeToolButton(embed::getIconPixmap("pattern_track_btn"), tr("Pattern Editor") + " (Ctrl+2)", SLOT(togglePatternEditorWin()));
 	pattern_editor_window->setShortcut(keySequence(Qt::CTRL, Qt::Key_2));
 
-	auto piano_roll_window = new ToolButton(
-		embed::getIconPixmap("piano"), tr("Piano Roll") + " (Ctrl+3)", this, SLOT(togglePianoRollWin()), m_toolBar);
+	auto piano_roll_window = makeToolButton(embed::getIconPixmap("piano"), tr("Piano Roll") + " (Ctrl+3)", SLOT(togglePianoRollWin()));
 	piano_roll_window->setShortcut(keySequence(Qt::CTRL, Qt::Key_3));
 
-	auto automation_editor_window = new ToolButton(embed::getIconPixmap("automation"),
-		tr("Automation Editor") + " (Ctrl+4)", this, SLOT(toggleAutomationEditorWin()), m_toolBar);
+	auto automation_editor_window = makeToolButton(embed::getIconPixmap("automation"), tr("Automation Editor") + " (Ctrl+4)", SLOT(toggleAutomationEditorWin()));
 	automation_editor_window->setShortcut(keySequence(Qt::CTRL, Qt::Key_4));
 
-	auto mixer_window = new ToolButton(
-		embed::getIconPixmap("mixer"), tr("Mixer") + " (Ctrl+5)", this, SLOT(toggleMixerWin()), m_toolBar);
+	auto mixer_window = makeToolButton(embed::getIconPixmap("mixer"), tr("Mixer") + " (Ctrl+5)", SLOT(toggleMixerWin()));
 	mixer_window->setShortcut(keySequence(Qt::CTRL, Qt::Key_5));
 
-	auto controllers_window = new ToolButton(embed::getIconPixmap("controller"),
-		tr("Show/hide controller rack") + " (Ctrl+6)", this, SLOT(toggleControllerRack()), m_toolBar);
+	auto controllers_window = makeToolButton(embed::getIconPixmap("controller"), tr("Show/hide controller rack") + " (Ctrl+6)", SLOT(toggleControllerRack()));
 	controllers_window->setShortcut(keySequence(Qt::CTRL, Qt::Key_6));
 
-	auto project_notes_window = new ToolButton(embed::getIconPixmap("project_notes"),
-		tr("Show/hide project notes") + " (Ctrl+7)", this, SLOT(toggleProjectNotesWin()), m_toolBar);
+	auto project_notes_window = makeToolButton(embed::getIconPixmap("project_notes"), tr("Show/hide project notes") + " (Ctrl+7)", SLOT(toggleProjectNotesWin()));
 	project_notes_window->setShortcut(keySequence(Qt::CTRL, Qt::Key_7));
 
-	m_toolBarLayout->addWidget( song_editor_window, 1, 1 );
-	m_toolBarLayout->addWidget( pattern_editor_window, 1, 2 );
-	m_toolBarLayout->addWidget( piano_roll_window, 1, 3 );
-	m_toolBarLayout->addWidget( automation_editor_window, 1, 4 );
-	m_toolBarLayout->addWidget( mixer_window, 1, 5 );
-	m_toolBarLayout->addWidget( controllers_window, 1, 6 );
-	m_toolBarLayout->addWidget( project_notes_window, 1, 7 );
-	m_toolBarLayout->setColumnStretch( 100, 1 );
+	m_toolBarLayout->setColumnMinimumWidth(0, 4);
+	int col = 1;
+	const std::vector<QWidget*> projectButtons = {
+		project_new, project_new_from_template, project_open, project_open_recent, project_save, project_export, m_metronomeToggle
+	};
+	for (QWidget* b : projectButtons)
+	{
+		m_toolBarLayout->addWidget(b, 0, col, Qt::AlignTop);
+		++col;
+	}
+	// 8px visual gap after first 7 buttons (BPM/time/signature comes next per layout spec).
+	m_toolBarLayout->setColumnMinimumWidth(col, 8);
+	++col;
+	// Leave columns 9-12 for green area (BPM/time/time-signature) placed by SongEditor.
+	m_toolBarLayout->setColumnMinimumWidth(9, 0);
+	m_toolBarLayout->setColumnMinimumWidth(10, 0);
+	m_toolBarLayout->setColumnMinimumWidth(11, 0);
+	m_toolBarLayout->setColumnMinimumWidth(12, 0);
+	// Window/editor buttons go on the bottom row (row 1) to the right of pitch/volume.
+	int winCol = 13;
+	const std::vector<QWidget*> windowButtons = {
+		song_editor_window, pattern_editor_window, piano_roll_window, automation_editor_window, mixer_window, controllers_window, project_notes_window
+	};
+	for (QWidget* b : windowButtons)
+	{
+		m_toolBarLayout->addWidget(b, 1, winCol, Qt::AlignBottom);
+		++winCol;
+	}
+	m_toolBarLayout->setColumnStretch(100, 1);
 
 	// setup-dialog opened before?
 	if( !ConfigManager::inst()->value( "app", "configured" ).toInt() )
@@ -502,6 +515,18 @@ void MainWindow::finalize()
 	getGUI()->pianoRoll()->parentWidget()->hide();
 	getGUI()->songEditor()->parentWidget()->move(5, 5);
 	getGUI()->songEditor()->parentWidget()->show();
+
+	// Layout presets (config-driven). "piano_focus" opens Piano Roll by default.
+	const QString uiLayoutPreset = ConfigManager::inst()->value("ui", "layoutpreset", "classic");
+	if (uiLayoutPreset == "piano_focus")
+	{
+		getGUI()->songEditor()->parentWidget()->hide();
+		getGUI()->pianoRoll()->parentWidget()->show();
+	}
+	else if (uiLayoutPreset == "song_focus" || uiLayoutPreset == "compact" || uiLayoutPreset == "classic")
+	{
+		// default arrangement (song editor visible)
+	}
 
 	// reset window title every time we change the state of a subwindow to show the correct title
 	for( const QMdiSubWindow * subWindow : workspace()->subWindowList() )
@@ -1268,6 +1293,60 @@ void MainWindow::sessionCleanup()
 
 bool MainWindow::eventFilter(QObject* watched, QEvent* event)
 {
+	// Custom top bar background: dark grey + black bottom gradient + white diamond checkerboard (70% transparent)
+	// with the same bottom gradient applied to the pattern.
+	if (watched == m_toolBar && event->type() == QEvent::Paint)
+	{
+		QPainter p(m_toolBar);
+		p.setRenderHint(QPainter::Antialiasing, false);
+		const QRect r = m_toolBar->rect();
+
+		// Base: dark grey with a long, soft black gradient coming from the bottom.
+		QLinearGradient base(r.topLeft(), r.bottomLeft());
+		base.setColorAt(0.0, QColor(58, 60, 66));
+		base.setColorAt(0.25, QColor(48, 50, 56));
+		base.setColorAt(0.55, QColor(30, 32, 36));
+		base.setColorAt(0.80, QColor(12, 13, 15));
+		base.setColorAt(1.0, QColor(0, 0, 0));
+		p.fillRect(r, base);
+
+		// Checkerboard overlay: white squares only, 70% transparent (30% visible),
+		// with the same long/soft black gradient applied from the bottom.
+		QImage overlay(r.size(), QImage::Format_ARGB32_Premultiplied);
+		overlay.fill(Qt::transparent);
+		{
+			QPainter op(&overlay);
+			const int cell = qMax(1, r.height() / 2); // 2 squares high
+			const QColor white(255, 255, 255, 77); // 70% transparent
+			op.setPen(Qt::NoPen);
+			op.setBrush(white);
+			for (int y = -cell; y < r.height() + cell; y += cell)
+			{
+				for (int x = -cell; x < r.width() + cell; x += cell)
+				{
+					const bool alt = ((x / cell) + (y / cell)) & 1;
+					if (!alt) { continue; } // only white squares, no other
+					op.drawRect(x, y, cell, cell);
+				}
+			}
+			// Apply same black bottom gradient to the checkerboard (long, soft fade).
+			op.setCompositionMode(QPainter::CompositionMode_DestinationIn);
+			QLinearGradient fade(QPointF(0, 0), QPointF(0, r.height()));
+			fade.setColorAt(0.0, QColor(255, 255, 255, 255));
+			fade.setColorAt(0.25, QColor(255, 255, 255, 235));
+			fade.setColorAt(0.55, QColor(255, 255, 255, 150));
+			fade.setColorAt(0.80, QColor(255, 255, 255, 55));
+			fade.setColorAt(1.0, QColor(255, 255, 255, 0));
+			op.fillRect(overlay.rect(), fade);
+		}
+		p.drawImage(r.topLeft(), overlay);
+
+		// subtle bottom line
+		p.setPen(QColor(0, 0, 0, 180));
+		p.drawLine(r.bottomLeft(), r.bottomRight());
+		// fall through to default paint so children/toolbuttons draw
+	}
+
 	const auto isWinDeactivate = [](QEvent* event) -> bool
 	{
 		if (event->type() == QEvent::WindowDeactivate) { return true; }
@@ -1294,6 +1373,13 @@ bool MainWindow::eventFilter(QObject* watched, QEvent* event)
 	{
 		clearKeyModifiers();
 		return QObject::eventFilter(watched, event);
+	}
+
+	// For the toolbar paint event we drew the background but still want default child painting.
+	if (watched == m_toolBar && event->type() == QEvent::Paint)
+	{
+		// Let QMainWindow/QWidget paint children; we already painted background.
+		return false;
 	}
 
 	// Block tooltips globally (install event filter on QApplication instance)

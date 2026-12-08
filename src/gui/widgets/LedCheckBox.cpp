@@ -29,6 +29,7 @@
 #include <array>
 
 #include "DeprecationHelper.h"
+#include "DiamondPaint.h"
 #include "embed.h"
 #include "FontHelper.h"
 
@@ -90,6 +91,7 @@ void LedCheckBox::setLedColor(LedColor color)
 {
 	setCheckable( true );
 
+	m_colorIndex = static_cast<int>(color);
 	m_ledOnPixmap = embed::getIconPixmap(names[static_cast<std::size_t>(color)].toUtf8().constData());
 	m_ledOffPixmap = embed::getIconPixmap("led_off");
 
@@ -111,12 +113,28 @@ void LedCheckBox::onTextUpdated()
 	setFixedSize(width, height);
 }
 
+//! Diamond drawn in code instead of the old round PNG LEDs. The size matches
+//! the old sprites so no layout moves.
+static void paintLedDiamond(QPainter& p, const QRectF& rect, bool on, int colorIndex)
+{
+	// Order matches the LedColor enum: Yellow, Green, Red
+	static const std::array<std::array<QColor, 2>, 3> onColors{{
+		{ QColor(255, 226, 110), QColor(200, 140, 0) },
+		{ QColor(160, 245, 120), QColor(30, 150, 45) },
+		{ QColor(255, 125, 110), QColor(165, 20, 25) }
+	}};
+	static const std::array<QColor, 2> offColors{ QColor(84, 84, 90), QColor(34, 34, 38) };
+	const auto& c = on ? onColors[colorIndex] : offColors;
+	paintDiamond(p, rect, c[0], c[1], QColor(12, 12, 14, 220));
+}
+
 void LedCheckBox::paintLegacy(QPaintEvent * pe)
 {
 	QPainter p( this );
 	p.setFont(adjustedToPixelSize(font(), DEFAULT_FONT_SIZE));
 
-	p.drawPixmap(0, 0, model()->value() ? m_ledOnPixmap : m_ledOffPixmap);
+	paintLedDiamond(p, QRectF(1, 0, m_ledOffPixmap.height(), m_ledOffPixmap.height()),
+		model()->value(), m_colorIndex);
 
 	p.setPen( QColor( 64, 64, 64 ) );
 	p.drawText(m_ledOffPixmap.width() + 4, 11, text());
@@ -128,9 +146,9 @@ void LedCheckBox::paintNonLegacy(QPaintEvent * pe)
 {
 	QPainter p(this);
 
-	auto drawnPixmap = model()->value() ? m_ledOnPixmap : m_ledOffPixmap;
-
-	p.drawPixmap(0, rect().height() / 2 - drawnPixmap.height() / 2, drawnPixmap);
+	const int ledSize = m_ledOffPixmap.height();
+	paintLedDiamond(p, QRectF(1, rect().height() / 2.0 - ledSize / 2.0, ledSize, ledSize),
+		model()->value(), m_colorIndex);
 
 	QRect r = rect();
 	r -= QMargins(m_ledOffPixmap.width() + 5, 0, 0, 0);

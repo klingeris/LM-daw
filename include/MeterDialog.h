@@ -30,6 +30,8 @@
 
 #include "ModelView.h"
 
+class QLabel;
+
 namespace lmms::gui
 {
 
@@ -49,6 +51,7 @@ public:
 private:
 	LcdSpinBox * m_numerator;
 	LcdSpinBox * m_denominator;
+	QLabel* m_simpleTimeSigLabel = nullptr;
 
 } ;
 

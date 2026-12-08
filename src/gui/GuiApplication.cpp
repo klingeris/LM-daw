@@ -48,6 +48,8 @@
 #include <QGuiApplication>
 #include <QDir>
 #include <QFileInfo>
+#include <QFont>
+#include <QFontDatabase>
 #include <QtGlobal>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -115,6 +117,27 @@ GuiApplication::GuiApplication()
 	QDir::addSearchPath("artwork", ConfigManager::inst()->themeDir());
 	QDir::addSearchPath("artwork", ConfigManager::inst()->defaultThemeDir());
 	QDir::addSearchPath("artwork", ":/artwork");
+
+	// Load bundled/user fonts and apply the configured UI font (DM Sans by default).
+	// Users can drop .ttf/.otf files into <workingDir>/fonts/ or data/fonts/.
+	const QStringList fontDirs = {
+		ConfigManager::inst()->workingDir() + "fonts/",
+		ConfigManager::inst()->dataDir() + "fonts/"
+	};
+	for (const QString& fontDir : fontDirs)
+	{
+		for (const auto& fontFile : QDir(fontDir).entryList({"*.ttf", "*.otf"}, QDir::Files))
+		{
+			QFontDatabase::addApplicationFont(fontDir + fontFile);
+		}
+	}
+	const QString fontFamily = ConfigManager::inst()->value("ui", "fontfamily", "DM Sans");
+	if (!fontFamily.isEmpty())
+	{
+		QFont appFont = QApplication::font();
+		appFont.setFamily(fontFamily);
+		QApplication::setFont(appFont);
+	}
 
 	auto lmmsstyle = new LmmsStyle();
 	QApplication::setStyle(lmmsstyle);

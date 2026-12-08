@@ -26,12 +26,15 @@
 #include "AutomatableButton.h"
 
 #include <QMouseEvent>
+#include <QPainter>
 
 #include <algorithm>
 
 #include "CaptionMenu.h"
-#include "StringPairDrag.h"
+#include "DiamondPaint.h"
 #include "KeyboardShortcuts.h"
+#include "StringPairDrag.h"
+#include "UiTheme.h"
 
 
 namespace lmms::gui

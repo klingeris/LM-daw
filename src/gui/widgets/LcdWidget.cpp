@@ -30,8 +30,10 @@
 
 #include "LcdWidget.h"
 #include "DeprecationHelper.h"
-#include "embed.h"
 #include "FontHelper.h"
+#include "GuiApplication.h"
+#include "embed.h"
+#include "UiTheme.h"
 
 
 namespace lmms::gui
@@ -48,6 +50,12 @@ LcdWidget::LcdWidget(QWidget* parent, const QString& name, bool leadingZero) :
 LcdWidget::LcdWidget(int numDigits, QWidget* parent, const QString& name, bool leadingZero) :
 	LcdWidget(numDigits, QString("19red"), parent, name, leadingZero)
 {
+	// LM-daw style: no old LCD skin, render as flat themed number field.
+	setStyleSheet(
+		"background: transparent;"
+		"border: 1px solid #14171c;"
+		"color: #f0f0f0;"
+	);
 }
 
 
@@ -137,89 +145,49 @@ void LcdWidget::setTextShadowColor( const QColor & c )
 void LcdWidget::paintEvent( QPaintEvent* )
 {
 	QPainter p( this );
+	p.setRenderHint(QPainter::Antialiasing, false);
 
-	QSize cellSize( m_cellWidth, m_cellHeight );
+	const int margin = 1;
+	const int marginX1 = m_seamlessLeft ? 0 : margin + m_marginWidth;
+	const int marginX2 = m_seamlessRight ? 0 : margin + m_marginWidth;
+	const int displayH = m_label.isEmpty() ? height() : (m_cellHeight + margin * 2);
+	const QRect displayRect(0, 0, m_cellWidth * m_numDigits + marginX1 + marginX2, displayH);
 
-	QRect cellRect( 0, 0, m_cellWidth, m_cellHeight );
-
-	int margin = 1;  // QStyle::PM_DefaultFrameWidth;
-	//int lcdWidth = m_cellWidth * m_numDigits + (margin*m_marginWidth)*2;
-
-//	p.translate( width() / 2 - lcdWidth / 2, 0 ); 
-	p.save();
-
-	// Don't skip any space and don't draw margin on the left side in seamless mode
-	if (m_seamlessLeft)
+	// Flat LM-daw style number field (same color family as buttons).
+	QColor top(0x4a, 0x4e, 0x56);
+	QColor bottom(0x24, 0x27, 0x2c);
+	if (!isEnabled())
 	{
-		p.translate(0, margin);
+		top = top.darker(130);
+		bottom = bottom.darker(130);
 	}
-	else
-	{
-		p.translate(margin, margin);
-		// Left Margin
-		p.drawPixmap(cellRect, m_lcdPixmap,
-			QRect(QPoint(charsPerPixmap * m_cellWidth, isEnabled() ? 0 : m_cellHeight), cellSize));
+	QLinearGradient g(displayRect.topLeft(), displayRect.bottomLeft());
+	g.setColorAt(0.0, top);
+	g.setColorAt(1.0, bottom);
+	p.fillRect(displayRect, g);
+	p.setPen(QColor(0x0a, 0x0b, 0x0e));
+	p.drawRect(displayRect.adjusted(0, 0, -1, -1));
 
-		p.translate(m_marginWidth, 0);
-	}
+	// Value
+	QString s = m_display.isEmpty() ? QString("0") : m_display;
+	QFont valueFont = p.font();
+	valueFont.setBold(true);
+	p.setFont(adjustedToPixelSize(valueFont, 11));
+	p.setPen(isEnabled() ? UiTheme::text() : UiTheme::textMuted());
+	const QRect valueRect = m_label.isEmpty() ? displayRect.adjusted(2, 0, -2, -1)
+		: QRect(displayRect.left() + 2, displayRect.top() + 1, displayRect.width() - 4, 13);
+	p.drawText(valueRect, Qt::AlignCenter, s);
 
-	// Padding
-	for( int i=0; i < m_numDigits - m_display.length(); i++ ) 
-	{
-		p.drawPixmap(cellRect, m_lcdPixmap, QRect(QPoint(10 * m_cellWidth, isEnabled() ? 0 : m_cellHeight), cellSize));
-		p.translate( m_cellWidth, 0 );
-	}
-
-	// Digits
-	for (const auto& digit : m_display)
-	{
-		int val = digit.digitValue();
-		if( val < 0 ) 
-		{
-			if (digit == '-') val = 11;
-			else
-				val = 10;
-		}
-		p.drawPixmap(cellRect, m_lcdPixmap, QRect(QPoint(val * m_cellWidth, isEnabled() ? 0 : m_cellHeight), cellSize));
-		p.translate( m_cellWidth, 0 );
-	}
-
-	// Right Margin
-	p.drawPixmap(QRect(0, 0, m_seamlessRight ? 0 : m_marginWidth - 1, m_cellHeight), m_lcdPixmap,
-		QRect(charsPerPixmap * m_cellWidth, isEnabled() ? 0 : m_cellHeight, m_cellWidth / 2, m_cellHeight));
-
-	p.restore();
-
-	// Border
-	// When either the left or right edge is seamless, the border drawing must be done
-	// by the encapsulating class (usually LcdFloatSpinBox).
-	if (!m_seamlessLeft && !m_seamlessRight)
-	{
-		QStyleOptionFrame opt;
-		opt.initFrom(this);
-		opt.state = QStyle::State_Sunken;
-		opt.rect = QRect(0, 0, m_cellWidth * m_numDigits + (margin + m_marginWidth) * 2 - 1,
-			m_cellHeight + (margin * 2));
-
-		style()->drawPrimitive(QStyle::PE_Frame, &opt, &p, this);
-	}
-
-	p.resetTransform();
-
-	// Label
+	// Label (compact, inside the 24px control) - only when explicitly set.
 	if( !m_label.isEmpty() )
 	{
-		p.setFont(adjustedToPixelSize(p.font(), DEFAULT_FONT_SIZE));
-		p.setPen( textShadowColor() );
-		p.drawText(width() / 2 -
-				p.fontMetrics().horizontalAdvance(m_label) / 2 + 1,
-						height(), m_label);
-		p.setPen( textColor() );
-		p.drawText(width() / 2 -
-				p.fontMetrics().horizontalAdvance(m_label) / 2,
-						height() - 1, m_label);
+		QFont labelFont = p.font();
+		labelFont.setBold(false);
+		p.setFont(adjustedToPixelSize(labelFont, 8));
+		p.setPen(UiTheme::textMuted());
+		p.drawText(QRect(displayRect.left() + 2, displayRect.top() + 13, displayRect.width() - 4, 10),
+			Qt::AlignHCenter | Qt::AlignVCenter, m_label);
 	}
-
 }
 
 
@@ -248,22 +216,22 @@ void LcdWidget::updateSize()
 {
 	const int marginX1 = m_seamlessLeft ? 0 : 1 + m_marginWidth;
 	const int marginX2 = m_seamlessRight ? 0 : 1 + m_marginWidth;
-	const int marginY = 1;
 	if (m_label.isEmpty())
 	{
 		setFixedSize(
 			m_cellWidth * m_numDigits + marginX1 + marginX2,
-			m_cellHeight + (2 * marginY)
+			24
 		);
 	}
 	else
 	{
+		// Compact LM-daw top-bar style.
 		setFixedSize(
 			qMax<int>(
 				m_cellWidth * m_numDigits + marginX1 + marginX2,
-				QFontMetrics(adjustedToPixelSize(font(), DEFAULT_FONT_SIZE)).horizontalAdvance(m_label)
+				QFontMetrics(adjustedToPixelSize(font(), DEFAULT_FONT_SIZE)).horizontalAdvance(m_label) + 8
 			),
-			m_cellHeight + (2 * marginY) + 9
+			24
 		);
 	}
 
@@ -279,15 +247,11 @@ void LcdWidget::initUi(const QString& name , const QString& style)
 
 	setWindowTitle( name );
 
-	// We should make a factory for these or something.
-	//m_lcdPixmap = embed::getIconPixmap(QString("lcd_" + style).toUtf8().constData());
-	//m_lcdPixmap = embed::getIconPixmap("lcd_19green"); // TODO!!
-
+	// Keep pixmap metrics for compatibility but LM-daw draws a flat themed field now.
 	m_lcdPixmap = embed::getIconPixmap(QString("lcd_" + style).toUtf8().constData());
 	m_cellWidth = m_lcdPixmap.size().width() / LcdWidget::charsPerPixmap;
-	m_cellHeight = m_lcdPixmap.size().height() / 2;
-
-	m_marginWidth =  m_cellWidth / 2;
+	m_cellHeight = 24;
+	m_marginWidth = 4;
 
 	updateSize();
 }

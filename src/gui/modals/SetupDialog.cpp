@@ -123,6 +123,8 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	m_loopMarkerMode{ConfigManager::inst()->value("app", "loopmarkermode", "dual")},
 	m_autoScroll(ConfigManager::inst()->value("ui", "autoscroll", "stepped")),
 	m_ctrlBDupMethod(ConfigManager::inst()->value("ui", "ctrlbmethod", "next")),
+	m_layoutPreset{ConfigManager::inst()->value("ui", "layoutpreset", "classic")},
+	m_uiFontFamily{ConfigManager::inst()->value("ui", "fontfamily", "DM Sans")},
 	m_lang(ConfigManager::inst()->value(
 			"app", "language")),
 	m_saveInterval(	ConfigManager::inst()->value(
@@ -305,6 +307,24 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 
 	guiGroupLayout->addWidget(new QLabel{tr("Ctrl+B duplicate placement"), guiGroupBox});
 	guiGroupLayout->addWidget(m_ctrlBDupMethodComboBox);
+
+	m_layoutPresetComboBox = new QComboBox{guiGroupBox};
+	m_layoutPresetComboBox->addItem(tr("Classic (default)"), "classic");
+	m_layoutPresetComboBox->addItem(tr("Compact"), "compact");
+	m_layoutPresetComboBox->addItem(tr("Focus: Song Editor"), "song_focus");
+	m_layoutPresetComboBox->addItem(tr("Focus: Piano Roll"), "piano_focus");
+	m_layoutPresetComboBox->setCurrentIndex(qMax(0, m_layoutPresetComboBox->findData(m_layoutPreset)));
+	connect(m_layoutPresetComboBox, qOverload<int>(&QComboBox::currentIndexChanged),
+		this, [this](){ m_layoutPreset = m_layoutPresetComboBox->currentData().toString(); });
+	connect(m_layoutPresetComboBox, SIGNAL(currentIndexChanged(int)), this, SLOT(showRestartWarning()));
+	guiGroupLayout->addWidget(new QLabel{tr("Layout preset (restart may be required)"), guiGroupBox});
+	guiGroupLayout->addWidget(m_layoutPresetComboBox);
+
+	m_uiFontFamilyLineEdit = new QLineEdit(m_uiFontFamily, guiGroupBox);
+	m_uiFontFamilyLineEdit->setPlaceholderText(tr("e.g. DM Sans (default). You can type any installed font name."));
+	connect(m_uiFontFamilyLineEdit, &QLineEdit::textChanged, this, [this](const QString& v){ m_uiFontFamily = v; });
+	guiGroupLayout->addWidget(new QLabel{tr("UI font family (restart may be required)"), guiGroupBox});
+	guiGroupLayout->addWidget(m_uiFontFamilyLineEdit);
 
 	generalControlsLayout->addWidget(guiGroupBox);
 
@@ -1060,6 +1080,8 @@ void SetupDialog::accept()
 	ConfigManager::inst()->setValue("app", "language", m_lang);
 	ConfigManager::inst()->setValue("ui", "autoscroll", m_autoScroll);
 	ConfigManager::inst()->setValue("ui", "ctrlbmethod", m_ctrlBDupMethod);
+	ConfigManager::inst()->setValue("ui", "layoutpreset", m_layoutPreset);
+	ConfigManager::inst()->setValue("ui", "fontfamily", m_uiFontFamily.trimmed().isEmpty() ? "DM Sans" : m_uiFontFamily.trimmed());
 
 	ConfigManager::inst()->setValue("discordrpc", "enabled",
 					QString::number(m_discordEnabledCheckBox->isChecked()));

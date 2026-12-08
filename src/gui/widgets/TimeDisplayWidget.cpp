@@ -48,7 +48,7 @@ TimeDisplayWidget::TimeDisplayWidget() :
 	m_spinBoxesLayout.addWidget( &m_minorLCD );
 	m_spinBoxesLayout.addWidget( &m_milliSecondsLCD );
 
-	setMaximumHeight( 32 );
+	setMaximumHeight( 24 );
 
 	setToolTip(tr("Time units"));
 

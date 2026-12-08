@@ -36,6 +36,8 @@
 #include "embed.h"
 #include "LmmsStyle.h"
 #include "TextFloat.h"
+#include "ConfigManager.h"
+#include "UiTheme.h"
 
 
 namespace lmms::gui

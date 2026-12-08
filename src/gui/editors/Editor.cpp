@@ -32,6 +32,7 @@
 #include "MainWindow.h"
 #include "Song.h"
 #include "embed.h"
+#include "ConfigManager.h"
 
 namespace lmms::gui
 {
@@ -132,6 +133,17 @@ Editor::Editor(bool record, bool stepRecord) :
 		addButton(m_toggleStepRecordingAction, "stepRecordButton");
 	}
 	addButton(m_stopAction, "stopButton");
+
+	// Layout preset: compact hides secondary transport buttons to save space.
+	const QString preset = ConfigManager::inst()->value("ui", "layoutpreset", "classic");
+	if (preset == "compact")
+	{
+		for (QAction* action : {m_recordAction, m_recordAccompanyAction, m_toggleStepRecordingAction})
+		{
+			if (!action) { continue; }
+			if (auto* w = m_toolBar->widgetForAction(action)) { w->hide(); }
+		}
+	}
 }
 
 QAction *Editor::playAction() const

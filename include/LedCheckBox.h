@@ -74,6 +74,7 @@ private:
 	QString m_text;
 
 	bool m_legacyMode;
+	int m_colorIndex = 0; //!< index of the LedColor, used when painting the diamond
 	
 
 	void onTextUpdated(); //!< to be called when you updated @a m_text

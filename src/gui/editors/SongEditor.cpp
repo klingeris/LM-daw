@@ -138,100 +138,163 @@ SongEditor::SongEditor( Song * song ) :
 	// add some essential widgets to global tool-bar
 	QWidget * tb = getGUI()->mainWindow()->toolBar();
 
-	getGUI()->mainWindow()->addSpacingToToolBar( 40 );
+	getGUI()->mainWindow()->addSpacingToToolBar( 8 );
 
-	m_tempoSpinBox = new LcdSpinBox( 3, tb, tr( "Tempo" ) );
-	m_tempoSpinBox->setModel( &m_song->m_tempoModel );
-	m_tempoSpinBox->setLabel( tr( "TEMPO" ) );
-	m_tempoSpinBox->setToolTip(tr("Tempo in BPM"));
+	// Red area: Master volume / Transposition (icon on left, text next to it), flipped order.
+	auto makeControl = [&](const QString& icon, const QString& objectName) {
+		auto* w = new QWidget(tb);
+		w->setObjectName(objectName);
+		auto* l = new QVBoxLayout(w);
+		l->setContentsMargins(0, 0, 0, 0);
+		l->setSpacing(2);
+		auto* topRow = new QWidget(w);
+		auto* topLayout = new QHBoxLayout(topRow);
+		topLayout->setContentsMargins(0, 0, 0, 0);
+		topLayout->setSpacing(4);
+		auto* iconLbl = new QLabel(topRow);
+		iconLbl->setPixmap(embed::getIconPixmap(icon.toUtf8().constData()));
+		iconLbl->setFixedSize(16, 16);
+		iconLbl->setAlignment(Qt::AlignCenter);
+		auto* textLbl = new QLabel(topRow);
+		textLbl->setObjectName(objectName + "Text");
+		textLbl->setStyleSheet("color: #f0f0f0; font-size: 11px; background: transparent;");
+		topLayout->addWidget(iconLbl, 0, Qt::AlignVCenter | Qt::AlignLeft);
+		topLayout->addWidget(textLbl, 0, Qt::AlignVCenter | Qt::AlignLeft);
+		topLayout->addStretch(1);
+		l->addWidget(topRow, 0, Qt::AlignLeft | Qt::AlignTop);
+		w->setFixedHeight(28);
+		w->setMinimumWidth(150);
+		return std::pair<QWidget*, QLabel*>(w, textLbl);
+	};
 
-	int tempoSpinBoxCol = getGUI()->mainWindow()->addWidgetToToolBar( m_tempoSpinBox, 0 );
+	auto [pitchWidget, pitchText] = makeControl("master_pitch", "masterPitchControl");
+	auto [volumeWidget, volumeText] = makeControl("master_volume", "masterVolumeControl");
 
-	getGUI()->mainWindow()->addWidgetToToolBar( new TimeDisplayWidget, 1, tempoSpinBoxCol );
+	m_masterPitchSlider = new AutomatableSlider(pitchWidget, tr("Global transposition"));
+	m_masterPitchSlider->setModel(&m_song->m_masterPitchModel);
+	m_masterPitchSlider->setOrientation(Qt::Horizontal);
+	m_masterPitchSlider->setPageStep(1);
+	m_masterPitchSlider->setFixedHeight(14);
+	m_masterPitchSlider->setMinimumWidth(80);
+	m_masterPitchSlider->setToolTip(tr("Global transposition"));
+	m_masterPitchSlider->setObjectName("masterPitchSlider");
+	auto* pitchLayout = qobject_cast<QVBoxLayout*>(pitchWidget->layout());
+	pitchLayout->addWidget(m_masterPitchSlider, 0, Qt::AlignLeft | Qt::AlignBottom);
 
-	getGUI()->mainWindow()->addSpacingToToolBar( 10 );
-
-	m_timeSigDisplay = new MeterDialog( this, true );
-	m_timeSigDisplay->setModel( &m_song->m_timeSigModel );
-	getGUI()->mainWindow()->addWidgetToToolBar( m_timeSigDisplay );
-
-	getGUI()->mainWindow()->addSpacingToToolBar( 10 );
-
-	auto master_vol_lbl = new QLabel(tb);
-	master_vol_lbl->setPixmap( embed::getIconPixmap( "master_volume" ) );
-
-	m_masterVolumeSlider = new AutomatableSlider( tb,
-							tr( "Master volume" ) );
-	m_masterVolumeSlider->setModel( &m_song->m_masterVolumeModel );
-	m_masterVolumeSlider->setOrientation( Qt::Vertical );
-	m_masterVolumeSlider->setPageStep( 1 );
-	m_masterVolumeSlider->setTickPosition( QSlider::TicksLeft );
-	m_masterVolumeSlider->setFixedSize( 26, 60 );
-	m_masterVolumeSlider->setTickInterval( 50 );
+	m_masterVolumeSlider = new AutomatableSlider(volumeWidget, tr("Master volume"));
+	m_masterVolumeSlider->setModel(&m_song->m_masterVolumeModel);
+	m_masterVolumeSlider->setOrientation(Qt::Horizontal);
+	m_masterVolumeSlider->setPageStep(1);
+	m_masterVolumeSlider->setFixedHeight(14);
+	m_masterVolumeSlider->setMinimumWidth(80);
 	m_masterVolumeSlider->setToolTip(tr("Master volume"));
+	m_masterVolumeSlider->setObjectName("masterVolumeSlider");
+	auto* volumeLayout = qobject_cast<QVBoxLayout*>(volumeWidget->layout());
+	volumeLayout->addWidget(m_masterVolumeSlider, 0, Qt::AlignLeft | Qt::AlignBottom);
 
-	connect( m_masterVolumeSlider, SIGNAL(logicValueChanged(int)), this,
-			SLOT(setMasterVolume(int)));
-	connect( m_masterVolumeSlider, SIGNAL(sliderPressed()), this,
-			SLOT(showMasterVolumeFloat()));
-	connect( m_masterVolumeSlider, SIGNAL(logicSliderMoved(int)), this,
-			SLOT(updateMasterVolumeFloat(int)));
-	connect( m_masterVolumeSlider, SIGNAL(sliderReleased()), this,
-			SLOT(hideMasterVolumeFloat()));
+	auto updatePitchText = [this, pitchText](int) {
+		pitchText->setText(tr("Pitch: %1 keys").arg(m_song->m_masterPitchModel.value()));
+	};
+	auto updateVolumeText = [this, volumeText](int) {
+		volumeText->setText(tr("Volume: %1%").arg(m_song->m_masterVolumeModel.value()));
+	};
+	connect(&m_song->m_masterPitchModel, &IntModel::dataChanged, this, [updatePitchText]() { updatePitchText(0); });
+	connect(&m_song->m_masterVolumeModel, &IntModel::dataChanged, this, [updateVolumeText]() { updateVolumeText(0); });
+	updatePitchText(0);
+	updateVolumeText(0);
 
+	connect(m_masterVolumeSlider, SIGNAL(logicValueChanged(int)), this, SLOT(setMasterVolume(int)));
+	connect(m_masterVolumeSlider, SIGNAL(sliderPressed()), this, SLOT(showMasterVolumeFloat()));
+	connect(m_masterVolumeSlider, SIGNAL(logicSliderMoved(int)), this, SLOT(updateMasterVolumeFloat(int)));
+	connect(m_masterVolumeSlider, SIGNAL(sliderReleased()), this, SLOT(hideMasterVolumeFloat()));
 	m_mvsStatus = new TextFloat;
 	m_mvsStatus->setTitle(tr("Master volume"));
 	m_mvsStatus->setPixmap(embed::getIconPixmap("master_volume"));
 
-	getGUI()->mainWindow()->addWidgetToToolBar( master_vol_lbl );
-	getGUI()->mainWindow()->addWidgetToToolBar( m_masterVolumeSlider );
-
-
-	getGUI()->mainWindow()->addSpacingToToolBar( 10 );
-
-	auto master_pitch_lbl = new QLabel(tb);
-	master_pitch_lbl->setPixmap( embed::getIconPixmap( "master_pitch" ) );
-	master_pitch_lbl->setFixedHeight( 64 );
-
-	m_masterPitchSlider = new AutomatableSlider( tb, tr( "Global transposition" ) );
-	m_masterPitchSlider->setModel( &m_song->m_masterPitchModel );
-	m_masterPitchSlider->setOrientation( Qt::Vertical );
-	m_masterPitchSlider->setPageStep( 1 );
-	m_masterPitchSlider->setTickPosition( QSlider::TicksLeft );
-	m_masterPitchSlider->setFixedSize( 26, 60 );
-	m_masterPitchSlider->setTickInterval( 12 );
-	m_masterPitchSlider->setToolTip(tr("Global transposition"));
-	connect( m_masterPitchSlider, SIGNAL(logicValueChanged(int)), this,
-			SLOT(setMasterPitch(int)));
-	connect( m_masterPitchSlider, SIGNAL(sliderPressed()), this,
-			SLOT(showMasterPitchFloat()));
-	connect( m_masterPitchSlider, SIGNAL(logicSliderMoved(int)), this,
-			SLOT(updateMasterPitchFloat(int)));
-	connect( m_masterPitchSlider, SIGNAL(sliderReleased()), this,
-			SLOT(hideMasterPitchFloat()));
-
+	connect(m_masterPitchSlider, SIGNAL(logicValueChanged(int)), this, SLOT(setMasterPitch(int)));
+	connect(m_masterPitchSlider, SIGNAL(sliderPressed()), this, SLOT(showMasterPitchFloat()));
+	connect(m_masterPitchSlider, SIGNAL(logicSliderMoved(int)), this, SLOT(updateMasterPitchFloat(int)));
+	connect(m_masterPitchSlider, SIGNAL(sliderReleased()), this, SLOT(hideMasterPitchFloat()));
 	m_mpsStatus = new TextFloat;
-	m_mpsStatus->setTitle( tr( "Global transposition" ) );
-	m_mpsStatus->setPixmap( embed::getIconPixmap( "master_pitch" ) );
+	m_mpsStatus->setTitle(tr("Global transposition"));
+	m_mpsStatus->setPixmap(embed::getIconPixmap("master_pitch"));
 
-	getGUI()->mainWindow()->addWidgetToToolBar( master_pitch_lbl );
-	getGUI()->mainWindow()->addWidgetToToolBar( m_masterPitchSlider );
+	// Red area container (bottom-left): Pitch then Volume, icon+text above slider.
+	auto* redArea = new QWidget(tb);
+	auto* redLayout = new QHBoxLayout(redArea);
+	redLayout->setContentsMargins(0, 0, 0, 0);
+	redLayout->setSpacing(12);
+	redLayout->addWidget(pitchWidget, 0, Qt::AlignTop);
+	redLayout->addWidget(volumeWidget, 0, Qt::AlignTop);
+	redLayout->addStretch(1);
+	redArea->setFixedHeight(32);
 
-	getGUI()->mainWindow()->addSpacingToToolBar( 10 );
+	// Green area: BPM top-left, time below it, time signature to the right of time.
+	m_tempoSpinBox = new LcdSpinBox(3, tb, tr("Tempo"));
+	m_tempoSpinBox->setModel(&m_song->m_tempoModel);
+	m_tempoSpinBox->setLabel(tr("BPM"));
+	m_tempoSpinBox->setToolTip(tr("Tempo in BPM"));
+	m_tempoSpinBox->setFixedHeight(24);
 
-	// create widget for oscilloscope- and cpu-load-widget
+	auto* timeWidget = new TimeDisplayWidget;
+	timeWidget->setFixedHeight(24);
+
+	m_timeSigDisplay = new MeterDialog(this, true);
+	m_timeSigDisplay->setModel(&m_song->m_timeSigModel);
+	m_timeSigDisplay->setFixedHeight(64);
+	m_timeSigDisplay->setMinimumWidth(58);
+
+	auto* timeSigCol = new QWidget(tb);
+	auto* timeSigColLayout = new QVBoxLayout(timeSigCol);
+	timeSigColLayout->setContentsMargins(0, 0, 0, 0);
+	timeSigColLayout->setSpacing(0);
+	timeSigColLayout->addWidget(m_timeSigDisplay, 0, Qt::AlignHCenter | Qt::AlignVCenter);
+
+	auto* leftCol = new QWidget(tb);
+	auto* leftColLayout = new QVBoxLayout(leftCol);
+	leftColLayout->setContentsMargins(0, 0, 0, 0);
+	leftColLayout->setSpacing(2);
+	leftColLayout->addWidget(m_tempoSpinBox, 0, Qt::AlignLeft | Qt::AlignTop);
+	leftColLayout->addWidget(timeWidget, 0, Qt::AlignLeft | Qt::AlignTop);
+
+	auto* greenArea = new QWidget(tb);
+	auto* greenLayout = new QHBoxLayout(greenArea);
+	greenLayout->setContentsMargins(0, 2, 0, 0);
+	greenLayout->setSpacing(8);
+	greenLayout->addWidget(leftCol, 0, Qt::AlignTop);
+	greenLayout->addWidget(timeSigCol, 0, Qt::AlignVCenter);
+	greenArea->setFixedHeight(56);
+
+	// Oscilloscope (placed further to the right in the toolbar grid)
 	auto vc_w = new QWidget(tb);
+	vc_w->setFixedHeight(40);
 	auto vcw_layout = new QVBoxLayout(vc_w);
 	vcw_layout->setContentsMargins(0, 0, 0, 0);
-	vcw_layout->setSpacing( 0 );
+	vcw_layout->setSpacing(0);
+	auto* scope = new Oscilloscope(vc_w);
+	scope->setFixedHeight(30);
+	vcw_layout->addWidget(scope);
+	auto* cpu = new CPULoadWidget(vc_w);
+	cpu->setFixedHeight(10);
+	vcw_layout->addWidget(cpu);
 
-	vcw_layout->addStretch();
-	vcw_layout->addWidget( new Oscilloscope( vc_w ) );
-
-	vcw_layout->addWidget( new CPULoadWidget( vc_w ) );
-	vcw_layout->addStretch();
-
-	getGUI()->mainWindow()->addWidgetToToolBar( vc_w );
+	// Place into main toolbar grid:
+	// - red area bottom-left (row 1, under project buttons)
+	// - green area immediately after first 7 buttons (row 0-1)
+	// - oscilloscope further to the right (row 0-1)
+	if (auto* grid = qobject_cast<QGridLayout*>(tb->layout()))
+	{
+		grid->addWidget(redArea, 1, 1, 1, 7, Qt::AlignLeft | Qt::AlignTop);
+		grid->addWidget(greenArea, 0, 9, 2, 1, Qt::AlignLeft | Qt::AlignTop);
+		grid->addWidget(vc_w, 0, 40, 2, 1, Qt::AlignLeft | Qt::AlignVCenter);
+		grid->setColumnStretch(41, 1);
+	}
+	else
+	{
+		getGUI()->mainWindow()->addWidgetToToolBar(redArea, 1);
+		getGUI()->mainWindow()->addWidgetToToolBar(greenArea, 0);
+		getGUI()->mainWindow()->addWidgetToToolBar(vc_w, 0);
+	}
 
 	static_cast<QVBoxLayout *>( layout() )->insertWidget( 0, m_timeLine );
 

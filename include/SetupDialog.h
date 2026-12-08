@@ -157,6 +157,10 @@ private:
 	QComboBox* m_autoScrollComboBox;
 	QString m_ctrlBDupMethod;
 	QComboBox* m_ctrlBDupMethodComboBox;
+	QString m_layoutPreset;
+	QComboBox* m_layoutPresetComboBox;
+	QString m_uiFontFamily;
+	QLineEdit* m_uiFontFamilyLineEdit;
 	QString m_lang;
 	QStringList m_languages;
 

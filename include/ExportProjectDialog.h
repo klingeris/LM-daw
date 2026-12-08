@@ -52,6 +52,9 @@ public:
 
 	ExportProjectDialog(const QString& path, Mode mode, QWidget* parent = nullptr);
 
+protected:
+	void paintEvent(QPaintEvent* event) override;
+
 private:
 	void accept() override;
 	void reject() override;

@@ -118,11 +118,10 @@ void SubWindow::paintEvent( QPaintEvent * )
 
 	const bool isActive = windowState() & Qt::WindowActive;
 
-	//Create the titlebar with 2 overlapping rectangles, with one rounded.
+	// Create the titlebar (square corners to match LM-daw's no-rounded-shapes style).
 	QPainterPath path;
 	path.setFillRule(Qt::WindingFill);
-	path.addRoundedRect(QRect(0, 0, width(), 20), m_topRadius, m_topRadius);
-	path.addRect(0, 10, width(), m_titleBarHeight-10);
+	path.addRect(QRect(0, 0, width(), m_titleBarHeight));
 
 	p.fillPath(path, isActive ? activeColor() : p.pen().brush());
 

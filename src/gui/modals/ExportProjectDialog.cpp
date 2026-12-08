@@ -31,14 +31,18 @@
 #include <QFormLayout>
 #include <QGroupBox>
 #include <QLabel>
+#include <QPaintEvent>
+#include <QPainter>
 #include <QProgressBar>
 #include <QPushButton>
 #include <QSpinBox>
 #include <QVBoxLayout>
 
+#include "DiamondPaint.h"
 #include "Engine.h"
 #include "ProjectRenderer.h"
 #include "Song.h"
+#include "UiTheme.h"
 
 namespace lmms::gui {
 
@@ -78,6 +82,16 @@ ExportProjectDialog::ExportProjectDialog(const QString& path, Mode mode, QWidget
 	, m_mode(mode)
 {
 	setWindowTitle(tr("Export project"));
+
+	// Prominent diamond checkerboard background for export (per UI style direction),
+	// drawn in paintEvent(). Make child widgets/panels translucent so it shows through.
+	setAutoFillBackground(false);
+	setAttribute(Qt::WA_StyledBackground, true);
+	setStyleSheet(
+		"QDialog { background: transparent; }"
+		"QGroupBox { background-color: rgba(20, 22, 28, 170); border: 1px solid rgba(10,12,16,220); }"
+		"QLabel { background: transparent; }"
+	);
 
 	for (const auto& device : ProjectRenderer::fileEncodeDevices)
 	{
@@ -198,6 +212,23 @@ ExportProjectDialog::ExportProjectDialog(const QString& path, Mode mode, QWidget
 
 	connect(m_startButton, &QPushButton::clicked, this, &ExportProjectDialog::onStartButtonClicked);
 	connect(m_cancelButton, &QPushButton::clicked, this, &ExportProjectDialog::reject);
+}
+
+void ExportProjectDialog::paintEvent(QPaintEvent* event)
+{
+	QPainter p(this);
+	p.setRenderHint(QPainter::Antialiasing, false);
+	// Base vertical gradient (top-to-bottom) using theme colors (not hardcoded for future configurability).
+	paintVerticalGradientRect(p, rect(), UiTheme::bgTop(), UiTheme::bgBottom());
+
+	// Prominent diamond checkerboard overlay (visible but not overpowering the controls).
+	QColor a = UiTheme::checkerA();
+	QColor b = UiTheme::checkerB();
+	a.setAlpha(70);
+	b.setAlpha(40);
+	paintDiamondCheckerboard(p, rect(), a, b, 18);
+
+	QDialog::paintEvent(event);
 }
 
 void ExportProjectDialog::onFileFormatChanged(int index)

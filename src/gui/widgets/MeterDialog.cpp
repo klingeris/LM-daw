@@ -71,12 +71,16 @@ MeterDialog::MeterDialog( QWidget * _parent, bool _simple ) :
 
 	m_denominator = new LcdSpinBox( 2, den, tr( "Meter Denominator" ) );
 	m_denominator->setToolTip(tr("Meter denominator"));
-	if( _simple )
-	{
-		m_denominator->setLabel( tr( "TIME SIG" ) );
-	}
 
 	den_layout->addWidget( m_denominator );
+
+	if( _simple )
+	{
+		// Label outside the number field (not inside).
+		m_simpleTimeSigLabel = new QLabel(tr("TIME SIGN"), this);
+		m_simpleTimeSigLabel->setAlignment(Qt::AlignHCenter | Qt::AlignTop);
+		m_simpleTimeSigLabel->setStyleSheet("color: #d0d0d0; font-size: 9px; background: transparent;");
+	}
 
 	if( !_simple )
 	{
@@ -88,11 +92,27 @@ MeterDialog::MeterDialog( QWidget * _parent, bool _simple ) :
 	den_layout->addStretch();
 
 
-	vlayout->addSpacing( _simple ? 1 : 3 );
-	vlayout->addWidget( num );
-	vlayout->addSpacing( 2 );
-	vlayout->addWidget( den );
-	vlayout->addStretch();
+	if (_simple)
+	{
+		// Keep fields centered on Y axis as a group; label sits outside/under the number boxes.
+		vlayout->setContentsMargins(0, 0, 0, 0);
+		vlayout->setSpacing(0);
+		vlayout->addStretch(1);
+		vlayout->addWidget(num, 0, Qt::AlignHCenter);
+		vlayout->addSpacing(1);
+		vlayout->addWidget(den, 0, Qt::AlignHCenter);
+		vlayout->addSpacing(1);
+		vlayout->addWidget(m_simpleTimeSigLabel, 0, Qt::AlignHCenter);
+		vlayout->addStretch(1);
+	}
+	else
+	{
+		vlayout->addSpacing(3);
+		vlayout->addWidget(num);
+		vlayout->addSpacing(2);
+		vlayout->addWidget(den);
+		vlayout->addStretch();
+	}
 }
 
 
