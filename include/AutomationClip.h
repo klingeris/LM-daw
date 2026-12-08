@@ -174,6 +174,13 @@ public:
 		return m_timeMap;
 	}
 
+	//! Lock that guards the node map. Code that edits getTimeMap() directly
+	//! must hold it, because the audio thread reads the nodes under it.
+	QRecursiveMutex& clipMutex() const
+	{
+		return m_clipMutex;
+	}
+
 	inline float getMin() const
 	{
 		return firstObject()->minValue<float>();

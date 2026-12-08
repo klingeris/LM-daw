@@ -1,5 +1,0 @@
-<RCC>
-	<qresource prefix="artwork/peakcontrollereffect">
-		<file alias="artwork.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/PeakControllerEffect/artwork.svg</file>
-	</qresource>
-</RCC>

@@ -1,6 +1,0 @@
-<RCC>
-	<qresource prefix="artwork/lb302">
-		<file alias="artwork.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Lb302/artwork.png</file>
-		<file alias="logo.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Lb302/logo.png</file>
-	</qresource>
-</RCC>

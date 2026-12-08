@@ -136,6 +136,20 @@ static std::array<QString, 12> s_noteStrings {
 	"G", "G\u266F / A\u266D", "A", "A\u266F / B\u266D", "B"
 };
 
+//! Names of all scales in chord table order. Project files store the selected
+//! scale as an index into this order (that is what upstream LMMS does), which
+//! is independent of how the dropdown is sorted for display.
+static QStringList scaleNamesInTableOrder()
+{
+	QStringList names;
+	const auto& chordTable = InstrumentFunctionNoteStacking::ChordTable::getInstance();
+	for (const auto& chord : chordTable.chords())
+	{
+		if (chord.isScale()) { names << chord.getName(); }
+	}
+	return names;
+}
+
 static QString getNoteString(int key)
 {
 	return s_noteStrings[key % 12] + QString::number(static_cast<int>(FirstOctave + key / KeysPerOctave));
@@ -397,7 +411,10 @@ PianoRoll::PianoRoll() :
 
 	m_scaleModel.addItem( tr("No scale") );
 	// Put the most commonly used scales first, then everything else.
-	QStringList commonScales{ "Major", "Minor" };
+	// The chord table holds translated names, so compare against translations
+	const QStringList commonScales{
+		InstrumentFunctionNoteStacking::tr("Major"),
+		InstrumentFunctionNoteStacking::tr("Minor") };
 	for( const auto& scaleName : commonScales )
 	{
 		for( const auto& chord : chord_table.chords() )
@@ -5885,7 +5902,13 @@ void PianoRollWindow::saveSettings( QDomDocument & doc, QDomElement & de )
 
 	de.setAttribute("key", m_editor->m_keyModel.value());
 	de.setAttribute("chord", m_editor->m_chordModel.value());
-	de.setAttribute("scale", m_editor->m_scaleModel.value());
+	// Save the scale as its index in chord table order, not as the position in
+	// the (re-sorted) dropdown, so projects stay compatible with upstream LMMS
+	// and with projects saved before the dropdown was reordered
+	const int tableScaleIndex = m_editor->m_scaleModel.value() == 0
+		? 0
+		: scaleNamesInTableOrder().indexOf(m_editor->m_scaleModel.currentText()) + 1;
+	de.setAttribute("scale", qMax(0, tableScaleIndex));
 
 	MainWindow::saveWidgetState( this, de );
 }
@@ -5904,7 +5927,17 @@ void PianoRollWindow::loadSettings( const QDomElement & de )
 
 	m_editor->m_keyModel.setInitValue(de.attribute("key").toInt());
 	m_editor->m_chordModel.setInitValue(de.attribute("chord").toInt());
-	m_editor->m_scaleModel.setInitValue(de.attribute("scale").toInt());
+	{
+		// Translate the stored chord-table index back to the dropdown position
+		const QStringList tableScales = scaleNamesInTableOrder();
+		const int tableScaleIndex = de.attribute("scale").toInt();
+		int modelIndex = 0;
+		if (tableScaleIndex > 0 && tableScaleIndex <= tableScales.size())
+		{
+			modelIndex = qMax(0, m_editor->m_scaleModel.findText(tableScales.at(tableScaleIndex - 1)));
+		}
+		m_editor->m_scaleModel.setInitValue(modelIndex);
+	}
 	m_editor->loadMarkedSemiTones(de.firstChildElement("markedSemiTones"));
 
 	// update margins here because we're later in the startup process

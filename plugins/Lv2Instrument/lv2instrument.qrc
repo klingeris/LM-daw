@@ -1,5 +1,0 @@
-<RCC>
-	<qresource prefix="artwork/lv2instrument">
-		<file alias="logo.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Lv2Instrument/logo.png</file>
-	</qresource>
-</RCC>

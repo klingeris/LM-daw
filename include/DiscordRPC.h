@@ -14,6 +14,7 @@
 
 #include <QObject>
 #include <QString>
+#include <QStringList>
 
 class QLocalSocket;
 class QTimer;
@@ -72,6 +73,8 @@ private:
 	void sendPresence();
 	bool hasTimePlaceholders() const;
 	QString socketPath(int index) const;
+	QStringList socketCandidates() const;
+	static QString sanitizeField(const QString& text);
 	QString resolvePlaceholders(const QString& text) const;
 	static QString formatDuration(qint64 milliseconds);
 
@@ -90,6 +93,8 @@ private:
 	int m_socketIndex = 0;
 
 	QString m_clientId;
+	//! Client ID that was used for the handshake of the current connection
+	QString m_activeClientId;
 	QString m_details;
 	QString m_state;
 	QString m_largeImage;

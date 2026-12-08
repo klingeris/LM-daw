@@ -1,5 +1,0 @@
-<RCC>
-	<qresource prefix="artwork/delay">
-		<file alias="artwork.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/Delay/artwork.png</file>
-	</qresource>
-</RCC>

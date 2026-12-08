@@ -30,6 +30,7 @@
 #include <QApplication>
 #include <QContextMenuEvent>
 #include <QMouseEvent>
+#include <QMutexLocker>
 #include <QPainter>
 #include <QPainterPath>  // IWYU pragma: keep
 #include <QMenu>
@@ -254,7 +255,10 @@ void AutomationClipView::mousePressEvent( QMouseEvent * me )
 	}
 
 	// In knife mode let the base class split the clip as usual
+	// Shift+click is left to the base class so the clip can still be selected
+	// and moved from anywhere on its body
 	if( me->button() == Qt::LeftButton &&
+		!( me->modifiers() & Qt::ShiftModifier ) &&
 		!m_trackView->trackContainerView()->knifeMode() )
 	{
 		const NodeHit hit = nodeAt( pos );
@@ -483,6 +487,9 @@ void AutomationClipView::deleteNode( int tick )
 
 void AutomationClipView::applyEase( int tick, bool outSide, EaseType type )
 {
+	// The audio thread reads the nodes under this mutex while the song plays
+	QMutexLocker clipLocker( &m_clip->clipMutex() );
+
 	AutomationClip::timeMap& tm = m_clip->getTimeMap();
 	auto it = tm.find( tick );
 	if( it == tm.end() ) { return; }

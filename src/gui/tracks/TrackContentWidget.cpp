@@ -28,6 +28,7 @@
 #include <QContextMenuEvent>
 #include <QMenu>
 #include <QPainter>
+#include <QTimer>
 
 #include <algorithm>
 
@@ -42,6 +43,7 @@
 #include "Song.h"
 #include "SongEditor.h"
 #include "StringPairDrag.h"
+#include "Track.h"
 #include "TrackContainerView.h"
 #include "ClipView.h"
 #include "TrackView.h"
@@ -494,15 +496,18 @@ void TrackContentWidget::mousePressEvent( QMouseEvent * me )
 {
 	const auto pos = position(me);
 
-	// Right-clicking empty space in the Song Editor starts an erase drag:
-	// as the user drags over clips they are deleted. We leave right-click
-	// alone when there is clip data to paste so the paste menu keeps working.
+	// Right-clicking empty space in the Song Editor arms an erase drag:
+	// as the user drags over clips they are deleted. A plain right-click
+	// without any movement still opens the paste menu (see mouseReleaseEvent
+	// and contextMenuEvent), whatever is on the clipboard.
 	if( me->button() == Qt::RightButton
-		&& !m_trackView->trackContainerView()->fixedClips()
-		&& !Clipboard::hasFormat( Clipboard::MimeType::StringPair ) )
+		&& !m_trackView->trackContainerView()->fixedClips() )
 	{
 		m_rightDragErase = true;
-		eraseClipsAtGlobalPos( globalPosition( me ) );
+		m_rightDragMoved = false;
+		m_contextMenuSuppressed = false;
+		m_erasedTracks.clear();
+		m_rightPressGlobalPos = globalPosition( me );
 		me->accept();
 		return;
 	}
@@ -546,6 +551,26 @@ void TrackContentWidget::mouseReleaseEvent( QMouseEvent * me )
 	if( me->button() == Qt::RightButton && m_rightDragErase )
 	{
 		m_rightDragErase = false;
+		m_erasedTracks.clear();
+
+		if( m_rightDragMoved )
+		{
+			// Some platforms send the context menu request after the release;
+			// it must not pop up after an erase drag. The flag is cleared as
+			// soon as the event loop spins again.
+			m_swallowContextMenu = true;
+			QTimer::singleShot( 0, this, [this]() { m_swallowContextMenu = false; } );
+		}
+		else if( m_contextMenuSuppressed )
+		{
+			// Plain right-click: show the menu that was held back on press
+			QContextMenuEvent cme( QContextMenuEvent::Mouse,
+				m_suppressedMenuPos, m_suppressedMenuGlobalPos );
+			contextMenuEvent( &cme );
+		}
+
+		m_rightDragMoved = false;
+		m_contextMenuSuppressed = false;
 		me->accept();
 		return;
 	}
@@ -561,7 +586,17 @@ void TrackContentWidget::mouseMoveEvent( QMouseEvent * me )
 {
 	if( m_rightDragErase && ( me->buttons() & Qt::RightButton ) )
 	{
-		eraseClipsAtGlobalPos( globalPosition( me ) );
+		const QPoint gpos = globalPosition( me );
+		if( !m_rightDragMoved
+			&& ( gpos - m_rightPressGlobalPos ).manhattanLength() < 4 )
+		{
+			// Still a click, not a drag
+			me->accept();
+			return;
+		}
+
+		m_rightDragMoved = true;
+		eraseClipsAtGlobalPos( gpos );
 		me->accept();
 		return;
 	}
@@ -580,20 +615,40 @@ void TrackContentWidget::eraseClipsAtGlobalPos( const QPoint& globalPos )
 		return;
 	}
 
-	// Collect first because remove() may delete the views
+	// Only look at the track under the cursor instead of every clip in the
+	// project. Collect first because remove() may delete the views.
 	QVector<ClipView*> toErase;
-	for( ClipView* clipView : container->findChildren<ClipView*>() )
+	for( TrackView* trackView : container->trackViews() )
 	{
-		if( clipView && clipView->isVisible()
-			&& clipView->rect().contains( clipView->mapFromGlobal( globalPos ) ) )
+		TrackContentWidget* tcw = trackView->getTrackContentWidget();
+		if( !tcw->rect().contains( tcw->mapFromGlobal( globalPos ) ) )
 		{
-			toErase.push_back( clipView );
+			continue;
+		}
+
+		for( ClipView* clipView : tcw->findChildren<ClipView*>( QString(), Qt::FindDirectChildrenOnly ) )
+		{
+			if( clipView->isVisible()
+				&& clipView->rect().contains( clipView->mapFromGlobal( globalPos ) ) )
+			{
+				toErase.push_back( clipView );
+			}
 		}
 	}
 
 	for( ClipView* clipView : toErase )
 	{
+		// ClipView::remove() adds an undo checkpoint on every call. One
+		// checkpoint per track is enough to undo the whole drag in one step.
+		Track* track = clipView->getClip() ? clipView->getClip()->getTrack() : nullptr;
+		const bool alreadyCheckpointed = track && m_erasedTracks.contains( track );
+		const bool wasJournalling = track && track->isJournalling();
+
+		if( alreadyCheckpointed ) { track->setJournalling( false ); }
 		clipView->remove();
+		if( alreadyCheckpointed ) { track->setJournalling( wasJournalling ); }
+
+		if( track ) { m_erasedTracks.insert( track ); }
 	}
 }
 
@@ -647,6 +702,23 @@ void TrackContentWidget::contextMenuEvent( QContextMenuEvent * cme )
 {
 	// For hasFormat(), MimeType enum class and getMimeData()
 	using namespace Clipboard;
+
+	// A right-click may turn into an erase drag, so hold the menu back until
+	// the button is released without movement (see mouseReleaseEvent)
+	if( m_rightDragErase )
+	{
+		m_contextMenuSuppressed = true;
+		m_suppressedMenuPos = cme->pos();
+		m_suppressedMenuGlobalPos = cme->globalPos();
+		cme->accept();
+		return;
+	}
+
+	if( m_swallowContextMenu )
+	{
+		cme->accept();
+		return;
+	}
 
 	if( cme->modifiers() )
 	{

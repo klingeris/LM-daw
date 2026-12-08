@@ -1,5 +1,0 @@
-<RCC>
-	<qresource prefix="artwork/taptempo">
-		<file alias="logo.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/TapTempo/logo.png</file>
-	</qresource>
-</RCC>

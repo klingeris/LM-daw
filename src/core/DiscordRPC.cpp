@@ -135,6 +135,17 @@ void DiscordRPC::applySettings()
 		return;
 	}
 
+	// The client ID is only sent in the handshake, so a changed ID needs a
+	// fresh connection to take effect.
+	if (m_socket->state() != QLocalSocket::UnconnectedState
+		&& !m_activeClientId.isEmpty() && m_activeClientId != m_clientId)
+	{
+		m_socket->abort();
+		m_ready = false;
+		m_readBuffer.clear();
+		m_reconnectTimer->stop();
+	}
+
 	// Only poll when the text actually shows a clock. Static text (project,
 	// BPM, version...) is refreshed by the events that change it.
 	if (hasTimePlaceholders())
@@ -213,22 +224,64 @@ void DiscordRPC::refresh()
 
 
 
+QStringList DiscordRPC::socketCandidates() const
+{
+	QStringList paths;
+#ifdef Q_OS_WIN
+	for (int i = 0; i < 10; ++i)
+	{
+		paths << QStringLiteral("\\\\.\\pipe\\discord-ipc-%1").arg(i);
+	}
+#else
+	QStringList dirs;
+	const QString runtime = qEnvironmentVariable("XDG_RUNTIME_DIR");
+	if (!runtime.isEmpty())
+	{
+		dirs << runtime
+			// Sandboxed Discord builds keep their socket in a subfolder
+			<< runtime + QStringLiteral("/app/com.discordapp.Discord")
+			<< runtime + QStringLiteral("/app/com.discordapp.DiscordCanary")
+			<< runtime + QStringLiteral("/snap.discord");
+	}
+	const QString tmp = qEnvironmentVariable("TMPDIR");
+	if (!tmp.isEmpty()) { dirs << tmp; }
+	dirs << QStringLiteral("/tmp");
+	dirs.removeDuplicates();
+
+	// ipc-0 in every folder is tried before ipc-1 and so on
+	for (int i = 0; i < 10; ++i)
+	{
+		for (const QString& dir : dirs)
+		{
+			paths << QStringLiteral("%1/discord-ipc-%2").arg(dir).arg(i);
+		}
+	}
+#endif
+	return paths;
+}
+
+
+
+
 QString DiscordRPC::socketPath(int index) const
 {
-#ifdef Q_OS_WIN
-	return QStringLiteral("\\\\.\\pipe\\discord-ipc-%1").arg(index);
-#else
-	QString base = qEnvironmentVariable("XDG_RUNTIME_DIR");
-	if (base.isEmpty())
+	const QStringList candidates = socketCandidates();
+	return candidates.isEmpty() ? QString() : candidates.at(index % candidates.size());
+}
+
+
+
+
+QString DiscordRPC::sanitizeField(const QString& text)
+{
+	// Discord rejects the whole activity when a text field is shorter than
+	// 2 or longer than 128 characters, so fix the text up before sending.
+	QString result = text.trimmed();
+	if (result.size() > 128)
 	{
-		base = qEnvironmentVariable("TMPDIR");
+		result = result.left(127) + QChar(0x2026);
 	}
-	if (base.isEmpty())
-	{
-		base = QStringLiteral("/tmp");
-	}
-	return QStringLiteral("%1/discord-ipc-%2").arg(base).arg(index);
-#endif
+	return result;
 }
 
 
@@ -295,10 +348,16 @@ void DiscordRPC::onSocketError()
 	m_ready = false;
 	m_readBuffer.clear();
 
-	// Cycle through the possible IPC sockets so we also find Discord if it
-	// happened to create a socket with a higher index.
-	m_socketIndex = (m_socketIndex + 1) % 10;
-	scheduleReconnect(5000);
+	// Cycle through the possible IPC sockets (and the sandboxed locations) so
+	// we also find Discord if it created a socket with a higher index. Walk
+	// the candidates quickly and only pause once all of them have failed.
+	const int count = std::max<int>(1, socketCandidates().size());
+	m_socketIndex = (m_socketIndex + 1) % count;
+	const int delay = m_socketIndex == 0 ? 5000 : 100;
+
+	// abort() may already have queued a slower reconnect from onDisconnected()
+	m_reconnectTimer->stop();
+	scheduleReconnect(delay);
 }
 
 
@@ -331,6 +390,7 @@ void DiscordRPC::sendHandshake()
 	QJsonObject handshake;
 	handshake.insert("v", 1);
 	handshake.insert("client_id", m_clientId);
+	m_activeClientId = m_clientId;
 
 	sendFrame(0, QJsonDocument(handshake).toJson(QJsonDocument::Compact));
 }
@@ -352,7 +412,9 @@ void DiscordRPC::onReadyRead()
 		{
 			// Malformed frame; drop everything and reconnect.
 			m_readBuffer.clear();
+			m_ready = false;
 			m_socket->abort();
+			scheduleReconnect();
 			return;
 		}
 
@@ -363,6 +425,21 @@ void DiscordRPC::onReadyRead()
 
 		const QByteArray payload = m_readBuffer.mid(8, length);
 		m_readBuffer.remove(0, 8 + length);
+
+		if (opcode == 3) // PING
+		{
+			sendFrame(4, payload); // PONG with the same payload
+			continue;
+		}
+
+		if (opcode == 2) // CLOSE (e.g. invalid client ID)
+		{
+			m_ready = false;
+			m_readBuffer.clear();
+			m_socket->abort();
+			scheduleReconnect();
+			return;
+		}
 
 		if (opcode != 1)
 		{
@@ -376,14 +453,25 @@ void DiscordRPC::onReadyRead()
 		}
 
 		const QJsonObject object = doc.object();
-		if (object.value("evt").toString() == "READY")
+		const QString evt = object.value("evt").toString();
+		if (evt == "READY")
 		{
 			m_ready = true;
 			updatePresence();
 		}
-		else if (object.contains("evt") && object.value("evt").toString() == "ERROR")
+		else if (evt == "ERROR")
 		{
-			m_ready = false;
+			// A rejected SET_ACTIVITY must not kill the connection: the next
+			// update (with different text) can still succeed. Any other error
+			// means the session is unusable, so start over.
+			if (object.value("cmd").toString() != "SET_ACTIVITY")
+			{
+				m_ready = false;
+				m_readBuffer.clear();
+				m_socket->abort();
+				scheduleReconnect();
+				return;
+			}
 		}
 	}
 }
@@ -513,8 +601,11 @@ void DiscordRPC::sendPresence()
 	m_lastPresenceSentMs = QDateTime::currentMSecsSinceEpoch();
 
 	QJsonObject activity;
-	activity.insert("details", resolvePlaceholders(m_details));
-	activity.insert("state", resolvePlaceholders(m_state));
+	// Empty fields are left out entirely; Discord refuses empty strings
+	const QString details = sanitizeField(resolvePlaceholders(m_details));
+	const QString state = sanitizeField(resolvePlaceholders(m_state));
+	if (details.size() >= 2) { activity.insert("details", details); }
+	if (state.size() >= 2) { activity.insert("state", state); }
 
 	if (m_showElapsed)
 	{

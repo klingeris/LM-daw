@@ -604,12 +604,10 @@ void SongEditor::duplicateSelectedClips()
 			}
 			const tick_t s = targetStart + ( src->startPosition().getTicks() - minStart );
 			const tick_t e = s + std::max<tick_t>( 1, src->length().getTicks() );
+			// The originals stay where they are, so they count as obstacles
+			// too (otherwise a copy could land exactly on top of its source)
 			for( const Clip* other : track->getClips() )
 			{
-				if( other == src )
-				{
-					continue;
-				}
 				const tick_t os = other->startPosition().getTicks();
 				const tick_t oe = os + std::max<tick_t>( 1, other->length().getTicks() );
 				if( os < e && oe > s )

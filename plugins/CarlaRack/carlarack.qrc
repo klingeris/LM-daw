@@ -1,5 +1,0 @@
-<RCC>
-	<qresource prefix="artwork/carlarack">
-		<file alias="logo.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/CarlaRack/logo.png</file>
-	</qresource>
-</RCC>

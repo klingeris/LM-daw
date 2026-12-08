@@ -25,6 +25,8 @@
 #ifndef LMMS_GUI_TRACK_CONTENT_WIDGET_H
 #define LMMS_GUI_TRACK_CONTENT_WIDGET_H
 
+#include <QPoint>
+#include <QSet>
 #include <QWidget>
 
 #include "JournallingObject.h"
@@ -217,6 +219,17 @@ private:
 
 	//! @brief True while the user is holding right-click to erase clips
 	bool m_rightDragErase = false;
+	//! The mouse moved far enough during the right-click to count as a drag
+	bool m_rightDragMoved = false;
+	//! A context menu request arrived while the right button was held
+	bool m_contextMenuSuppressed = false;
+	//! Swallow a context menu that the platform sends after a drag-erase
+	bool m_swallowContextMenu = false;
+	QPoint m_rightPressGlobalPos;
+	QPoint m_suppressedMenuPos;
+	QPoint m_suppressedMenuGlobalPos;
+	//! Tracks that already got an undo checkpoint during the current drag
+	QSet<Track*> m_erasedTracks;
 
 	//! @brief Return the position of the trackContentWidget in bars.
 	//! @param mouseX The mouse's current X position in pixels.

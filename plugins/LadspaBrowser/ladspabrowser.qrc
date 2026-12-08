@@ -1,5 +1,0 @@
-<RCC>
-	<qresource prefix="artwork/ladspabrowser">
-		<file alias="logo.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/LadspaBrowser/logo.png</file>
-	</qresource>
-</RCC>

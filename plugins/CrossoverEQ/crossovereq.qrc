@@ -1,5 +1,0 @@
-<RCC>
-	<qresource prefix="artwork/crossovereq">
-		<file alias="artwork.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/CrossoverEQ/artwork.svg</file>
-	</qresource>
-</RCC>

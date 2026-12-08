@@ -1,6 +1,0 @@
-<RCC>
-	<qresource prefix="artwork/multitapecho">
-		<file alias="artwork.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/MultitapEcho/artwork.png</file>
-		<file alias="graph_bg.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/MultitapEcho/graph_bg.png</file>
-	</qresource>
-</RCC>

@@ -352,7 +352,9 @@ void AutomatableModelViewSlots::createAutomation()
 		auto* layout = new QVBoxLayout( &dialog );
 
 		auto* label = new QLabel( tr( "Connect \"%1\" to:" )
-			.arg( model->fullDisplayName().toHtmlEscaped() ), &dialog );
+			.arg( model->fullDisplayName() ), &dialog );
+		// Control names are plain text; don't let them be read as HTML
+		label->setTextFormat( Qt::PlainText );
 		label->setWordWrap( true );
 		layout->addWidget( label );
 
@@ -414,7 +416,10 @@ void AutomatableModelViewSlots::createAutomation()
 		return;
 	}
 
-	auto clip = dynamic_cast<AutomationClip*>( track->createClip( song->getPlayPos() ) );
+	// Start on the bar of the song playhead (not the piano roll's) so the clip
+	// lines up with the grid
+	const TimePos startPos = song->getPlayPos( Song::PlayMode::Song ).quantize( 1.0f, true );
+	auto clip = dynamic_cast<AutomationClip*>( track->createClip( startPos ) );
 	if( clip == nullptr )
 	{
 		return;

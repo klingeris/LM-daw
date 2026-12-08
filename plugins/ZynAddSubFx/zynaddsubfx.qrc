@@ -1,6 +1,0 @@
-<RCC>
-	<qresource prefix="artwork/zynaddsubfx">
-		<file alias="artwork.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/ZynAddSubFx/artwork.png</file>
-		<file alias="logo.png">/media/klingeris12/SSD/Projects/LM-daw/plugins/ZynAddSubFx/logo.png</file>
-	</qresource>
-</RCC>

@@ -1,5 +1,0 @@
-<RCC>
-	<qresource prefix="artwork/bassbooster">
-		<file alias="artwork.svg">/media/klingeris12/SSD/Projects/LM-daw/plugins/BassBooster/artwork.svg</file>
-	</qresource>
-</RCC>
