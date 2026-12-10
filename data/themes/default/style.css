@@ -1592,12 +1592,13 @@ QWidget#mainToolbar, QToolBar {
 
 QMainWindow, QDialog, QDockWidget, QWidget#settingsDialog,
 lmms--gui--SetupDialog, lmms--gui--AboutDialog,
-lmms--gui--ExportProjectDialog, lmms--gui--EffectSelectDialog {
-	background-color: #1b100a;
-	background-image: url("resources:diamond_plate_dark.png");
+lmms--gui--ExportProjectDialog, lmms--gui--EffectSelectDialog,
+lmms--gui--SubWindow > QWidget {
+	background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #2a170f, stop:1 #140b07);
 }
 
-QMdiArea, lmms--gui--SubWindow > QWidget, QScrollArea > QWidget > QWidget {
+/* The empty MDI canvas is the one large surface that can carry the pattern. */
+QMdiArea {
 	background-color: #150c08;
 	background-image: url("resources:diamond_plate_dark.png");
 }
@@ -1605,7 +1606,7 @@ QMdiArea, lmms--gui--SubWindow > QWidget, QScrollArea > QWidget > QWidget {
 /* ----- Buttons: a diamond face with a thin red edge --------------------- */
 
 QPushButton, QToolButton, QToolButton::menu-button {
-	background-color: transparent;
+	background: none;
 	border-image: url("resources:diamond_button.png") 0 0 0 0 stretch stretch;
 	border: none;
 	color: #efdfcd;
@@ -1614,17 +1615,20 @@ QPushButton, QToolButton, QToolButton::menu-button {
 }
 
 QPushButton:hover, QToolButton:hover, QToolButton::menu-button:hover {
+	background: none;
 	border-image: url("resources:diamond_button_hover.png") 0 0 0 0 stretch stretch;
 	color: #fff4e8;
 }
 
 QPushButton:pressed, QToolButton:pressed,
 QPushButton:checked, QToolButton:checked {
+	background: none;
 	border-image: url("resources:diamond_button_checked.png") 0 0 0 0 stretch stretch;
 	color: #fff4e8;
 }
 
 QToolButton:pressed {
+	background: none;
 	border-image: url("resources:diamond_button_pressed.png") 0 0 0 0 stretch stretch;
 }
 
@@ -1644,8 +1648,7 @@ QToolButton#recordButton, QToolButton#recordAccompanyButton {
 /* ----- Panels, group boxes, trees and fields --------------------------- */
 
 QGroupBox, lmms--gui--EffectControlDialog QGroupBox {
-	background-color: #24140d;
-	background-image: url("resources:diamond_plate_dark.png");
+	background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #2a170f, stop:1 #1b100a);
 	border: 1px solid #3a2016;
 	border-top: 2px solid #8a2318;
 	margin-top: 1ex;
@@ -1850,13 +1853,11 @@ lmms--gui--SideBar QToolButton, lmms--gui--SideBarWidget QToolButton {
 }
 
 lmms--gui--TrackView > QWidget {
-	background-color: #2a170f;
-	background-image: url("resources:diamond_plate_dark.png");
+	background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #3a2016, stop:1 #1b100a);
 }
 
 lmms--gui--TrackContainerView QFrame {
-	background-color: #160d09;
-	background-image: url("resources:diamond_plate_dark.png");
+	background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #24140d, stop:1 #140b07);
 }
 
 lmms--gui--TrackLabelButton {

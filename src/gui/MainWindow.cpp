@@ -1293,56 +1293,41 @@ void MainWindow::sessionCleanup()
 
 bool MainWindow::eventFilter(QObject* watched, QEvent* event)
 {
-	// Custom top bar background: dark grey + black bottom gradient + white diamond checkerboard (70% transparent)
-	// with the same bottom gradient applied to the pattern.
+	// Top bar: brown-to-black top/bottom gradient with a diamond lattice.
+	// Everything is angular - no rounded bevels, only a thin red top edge.
 	if (watched == m_toolBar && event->type() == QEvent::Paint)
 	{
 		QPainter p(m_toolBar);
 		p.setRenderHint(QPainter::Antialiasing, false);
 		const QRect r = m_toolBar->rect();
+		const QRectF rf(r);
 
-		// Base: dark grey with a long, soft black gradient coming from the bottom.
 		QLinearGradient base(r.topLeft(), r.bottomLeft());
-		base.setColorAt(0.0, QColor(58, 60, 66));
-		base.setColorAt(0.25, QColor(48, 50, 56));
-		base.setColorAt(0.55, QColor(30, 32, 36));
-		base.setColorAt(0.80, QColor(12, 13, 15));
-		base.setColorAt(1.0, QColor(0, 0, 0));
+		base.setColorAt(0.0, QColor(0x63, 0x30, 0x1e));
+		base.setColorAt(0.28, QColor(0x3c, 0x1c, 0x12));
+		base.setColorAt(0.70, QColor(0x1a, 0x0d, 0x08));
+		base.setColorAt(1.0, QColor(0x08, 0x05, 0x03));
 		p.fillRect(r, base);
 
-		// Checkerboard overlay: white squares only, 70% transparent (30% visible),
-		// with the same long/soft black gradient applied from the bottom.
+		// Alternating diamonds, softly faded towards the bottom.
 		QImage overlay(r.size(), QImage::Format_ARGB32_Premultiplied);
 		overlay.fill(Qt::transparent);
 		{
 			QPainter op(&overlay);
-			const int cell = qMax(1, r.height() / 2); // 2 squares high
-			const QColor white(255, 255, 255, 77); // 70% transparent
-			op.setPen(Qt::NoPen);
-			op.setBrush(white);
-			for (int y = -cell; y < r.height() + cell; y += cell)
-			{
-				for (int x = -cell; x < r.width() + cell; x += cell)
-				{
-					const bool alt = ((x / cell) + (y / cell)) & 1;
-					if (!alt) { continue; } // only white squares, no other
-					op.drawRect(x, y, cell, cell);
-				}
-			}
-			// Apply same black bottom gradient to the checkerboard (long, soft fade).
+			paintDiamondCheckerboard(op, QRectF(overlay.rect()),
+				QColor(0xd9, 0x86, 0x4a, 30), QColor(0x10, 0x06, 0x04, 54), 18);
 			op.setCompositionMode(QPainter::CompositionMode_DestinationIn);
 			QLinearGradient fade(QPointF(0, 0), QPointF(0, r.height()));
 			fade.setColorAt(0.0, QColor(255, 255, 255, 255));
-			fade.setColorAt(0.25, QColor(255, 255, 255, 235));
-			fade.setColorAt(0.55, QColor(255, 255, 255, 150));
-			fade.setColorAt(0.80, QColor(255, 255, 255, 55));
-			fade.setColorAt(1.0, QColor(255, 255, 255, 0));
+			fade.setColorAt(0.5, QColor(255, 255, 255, 180));
+			fade.setColorAt(1.0, QColor(255, 255, 255, 40));
 			op.fillRect(overlay.rect(), fade);
 		}
 		p.drawImage(r.topLeft(), overlay);
 
-		// subtle bottom line
-		p.setPen(QColor(0, 0, 0, 180));
+		p.fillRect(0, 0, r.width(), 2, UiTheme::accent());
+		p.fillRect(0, 2, r.width(), 1, QColor(0xff, 0x8a, 0x55, 90));
+		p.setPen(QColor(0x08, 0x05, 0x03, 220));
 		p.drawLine(r.bottomLeft(), r.bottomRight());
 		// fall through to default paint so children/toolbuttons draw
 	}

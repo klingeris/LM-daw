@@ -25,6 +25,11 @@
 
 #include "ToolButton.h"
 
+#include <QPainter>
+#include <QPolygonF>
+
+#include "DiamondPaint.h"
+
 namespace lmms::gui
 {
 
@@ -34,6 +39,7 @@ ToolButton::ToolButton( const QPixmap & _pixmap, const QString & _tooltip,
 			QWidget * _parent ) :
 	QToolButton( _parent )
 {
+	initAnimation();
 	setAutoFillBackground( false );
 
 	if( _receiver != nullptr && _slot != nullptr )
@@ -42,6 +48,51 @@ ToolButton::ToolButton( const QPixmap & _pixmap, const QString & _tooltip,
 	}
 	setToolTip(_tooltip);
 	setIcon( _pixmap );
+}
+
+
+void ToolButton::initAnimation()
+{
+	m_hover.setCallback([this] { update(); });
+	connect(this, &QToolButton::clicked, this, [this] { m_hover.flash(180); });
+}
+
+
+void ToolButton::paintEvent(QPaintEvent* event)
+{
+	QToolButton::paintEvent(event);
+
+	const qreal t = m_hover.value();
+	if (t <= 0.001) { return; }
+
+	// Quad-eased diamond glow on top of the stylesheet's diamond face.
+	QPainter p(this);
+	p.setRenderHint(QPainter::Antialiasing, true);
+	const QRectF r = rect().adjusted(1.5, 1.5, -1.5, -1.5);
+	p.setPen(Qt::NoPen);
+	p.setBrush(QColor(0xd6, 0x3a, 0x24, static_cast<int>(74 * t)));
+	p.drawPolygon(diamondPolygon(r));
+	p.setPen(QColor(0xff, 0xd0, 0xaa, static_cast<int>(150 * t)));
+	p.setBrush(Qt::NoBrush);
+	p.drawPolygon(diamondPolygon(r.adjusted(2, 2, -2, -2)));
+}
+
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+void ToolButton::enterEvent(QEnterEvent* event)
+#else
+void ToolButton::enterEvent(QEvent* event)
+#endif
+{
+	m_hover.setTarget(true);
+	QToolButton::enterEvent(event);
+}
+
+
+void ToolButton::leaveEvent(QEvent* event)
+{
+	m_hover.setTarget(false);
+	QToolButton::leaveEvent(event);
 }
 
 

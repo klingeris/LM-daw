@@ -25,7 +25,10 @@
 #ifndef LMMS_GUI_TOOL_BUTTON_H
 #define LMMS_GUI_TOOL_BUTTON_H
 
+#include <QPaintEvent>
 #include <QToolButton>
+
+#include "UiAnim.h"
 
 namespace lmms::gui
 {
@@ -40,10 +43,22 @@ public:
 
 	inline ToolButton(QWidget * _parent) :
 		QToolButton(_parent)
-	{ }
+	{ initAnimation(); }
 
 	~ToolButton() override = default;
 
+protected:
+	void paintEvent(QPaintEvent* event) override;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+	void enterEvent(QEnterEvent* event) override;
+#else
+	void enterEvent(QEvent* event) override;
+#endif
+	void leaveEvent(QEvent* event) override;
+
+private:
+	void initAnimation();
+	UiHoverAnimation m_hover{this};
 } ;
 
 } // namespace lmms::gui

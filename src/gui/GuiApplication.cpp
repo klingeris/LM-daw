@@ -27,6 +27,7 @@
 #include "lmmsversion.h"
 
 #include "LmmsStyle.h"
+#include "UiAnim.h"
 #include "LmmsPalette.h"
 
 #include "AutomationEditor.h"
@@ -141,6 +142,10 @@ GuiApplication::GuiApplication()
 
 	auto lmmsstyle = new LmmsStyle();
 	QApplication::setStyle(lmmsstyle);
+
+	// Small quad-eased fades for menus and dialogs. Installed on the app so
+	// every popup inherits the same motion language without touching callers.
+	UiAnimationController::install();
 
 	auto lmmspal = new LmmsPalette(nullptr, lmmsstyle);
 	auto lpal = new QPalette(lmmspal->palette());

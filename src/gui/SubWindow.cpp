@@ -45,6 +45,8 @@
 #include <QWindow>
 
 #include "ConfigManager.h"
+#include "DiamondPaint.h"
+#include "UiTheme.h"
 #include "embed.h"
 
 namespace lmms::gui
@@ -124,6 +126,16 @@ void SubWindow::paintEvent( QPaintEvent * )
 	path.addRect(QRect(0, 0, width(), m_titleBarHeight));
 
 	p.fillPath(path, isActive ? activeColor() : p.pen().brush());
+
+	// Diamond lattice on the title bar, plus a red marker by the title.
+	paintDiamondCheckerboard(p, QRectF(0, 0, width(), m_titleBarHeight),
+		QColor(0xd9, 0x86, 0x4a, 20), QColor(0x0b, 0x06, 0x04, 30), 12);
+	p.fillRect(0, 0, width(), 1, UiTheme::accent());
+	{
+		const qreal d = m_titleBarHeight - 8;
+		paintDiamond(p, QRectF(4, 4, d, d), UiTheme::accentBright(),
+			UiTheme::accent(), UiTheme::line(), 1.0);
+	}
 
 	//Border
 	p.fillRect(0, m_titleBarHeight, width(), height() - m_titleBarHeight, borderColor());
