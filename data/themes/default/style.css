@@ -2061,3 +2061,71 @@ lmms--gui--LmmsPalette {
 	qproperty-highlight: #8a2318;
 	qproperty-highlightedText: #fff2e4;
 }
+
+/* ----- Settings dialog: labelled diamond rail --------------------------- */
+
+QWidget#settingsRail {
+	background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #3a2016, stop:1 #1b100a);
+	border-right: 2px solid #a32218;
+}
+
+QLabel#settingsBrand {
+	color: #ffdfc4;
+	font-size: 13px;
+	font-weight: bold;
+	letter-spacing: 1px;
+	padding: 6px 0px 10px;
+	border-bottom: 1px solid #8a2318;
+	margin-bottom: 6px;
+}
+
+QToolButton#settingsNavButton {
+	background: none;
+	border-image: url("resources:diamond_button.png") 0 0 0 0 stretch stretch;
+	border: none;
+	color: #d9986e;
+	font-size: 10px;
+	width: 94px;
+	min-height: 56px;
+	padding: 2px;
+}
+
+QToolButton#settingsNavButton:hover {
+	background: none;
+	border-image: url("resources:diamond_button_hover.png") 0 0 0 0 stretch stretch;
+	color: #fff2e4;
+}
+
+QToolButton#settingsNavButton:checked {
+	background: none;
+	border-image: url("resources:diamond_button_checked.png") 0 0 0 0 stretch stretch;
+	color: #fff2e4;
+	font-weight: bold;
+}
+
+lmms--gui--SetupDialog QCheckBox {
+	spacing: 6px;
+	padding: 2px 0px;
+}
+
+lmms--gui--SetupDialog QGroupBox {
+	margin-top: 1.5ex;
+	padding: 10px 6px 6px;
+}
+
+lmms--gui--SetupDialog QLabel {
+	color: #efdfcd;
+}
+
+QPushButton#colorSwatch {
+	border: 1px solid #080503;
+	border-top: 1px solid #d9986e;
+	color: #fff2e4;
+	font-size: 9px;
+}
+
+/* The CPU meter ships a grey artwork background; keep our palette instead. */
+lmms--gui--CPULoadWidget {
+	background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #3a2016, stop:1 #160d09);
+	border: 1px solid #080503;
+}

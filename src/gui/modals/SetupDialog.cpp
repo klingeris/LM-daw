@@ -23,14 +23,18 @@
  */
 
 
+#include <QButtonGroup>
 #include <QCheckBox>
+#include <QColorDialog>
 #include <QComboBox>
 #include <QGroupBox>
 #include <QImageReader>
 #include <QLabel>
 #include <QLayout>
 #include <QLineEdit>
+#include <QPushButton>
 #include <QScrollArea>
+#include <QToolButton>
 
 #include <algorithm>
 
@@ -46,6 +50,8 @@
 #include "TabBar.h"
 #include "TabButton.h"
 #include "TimeLineWidget.h"
+#include "UiAnim.h"
+#include "UiTheme.h"
 
 
 // Platform-specific audio-interface classes.
@@ -125,6 +131,9 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	m_ctrlBDupMethod(ConfigManager::inst()->value("ui", "ctrlbmethod", "next")),
 	m_layoutPreset{ConfigManager::inst()->value("ui", "layoutpreset", "classic")},
 	m_uiFontFamily{ConfigManager::inst()->value("ui", "fontfamily", "DM Sans")},
+	m_uiAccent{UiTheme::accent()},
+	m_uiPanel{UiTheme::panelTop()},
+	m_uiBackground{UiTheme::bgTop()},
 	m_lang(ConfigManager::inst()->value(
 			"app", "language")),
 	m_saveInterval(	ConfigManager::inst()->value(
@@ -326,7 +335,43 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	guiGroupLayout->addWidget(new QLabel{tr("UI font family (restart may be required)"), guiGroupBox});
 	guiGroupLayout->addWidget(m_uiFontFamilyLineEdit);
 
+	// Appearance: the brown-to-red palette used by custom-painted chrome.
+	auto* appearanceBox = new QGroupBox(tr("Appearance - diamond theme"), generalControls);
+	auto* appearanceLayout = new QVBoxLayout(appearanceBox);
+	appearanceLayout->setSpacing(6);
+	appearanceLayout->addWidget(new QLabel(
+		tr("Accent colors drive title bars, LEDs and dialog artwork. Reopen windows to refresh them."),
+		appearanceBox));
+
+	auto addColorRow = [&](const QString& label, const QColor& color,
+			QPushButton*& button, const char* slotName)
+	{
+		auto* row = new QWidget(appearanceBox);
+		auto* rowLayout = new QHBoxLayout(row);
+		rowLayout->setContentsMargins(0, 0, 0, 0);
+		rowLayout->setSpacing(8);
+		rowLayout->addWidget(new QLabel(label, row), 1);
+		button = new QPushButton(color.name().toUpper(), row);
+		button->setObjectName("colorSwatch");
+		button->setFixedSize(84, 26);
+		button->setToolTip(tr("Click to pick a color"));
+		button->setStyleSheet(QString(
+			"QPushButton#colorSwatch {"
+			" background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 %1, stop:1 %2);"
+			" color: #fff2e4; border: 1px solid #080503;"
+			" border-top: 1px solid #d9986e; }")
+			.arg(color.lighter(130).name(), color.darker(130).name()));
+		connect(button, SIGNAL(clicked()), this, slotName);
+		rowLayout->addWidget(button);
+		appearanceLayout->addWidget(row);
+	};
+
+	addColorRow(tr("Accent (red)"), m_uiAccent, m_accentColorButton, SLOT(pickAccentColor()));
+	addColorRow(tr("Panel (brown)"), m_uiPanel, m_panelColorButton, SLOT(pickPanelColor()));
+	addColorRow(tr("Background"), m_uiBackground, m_backgroundColorButton, SLOT(pickBackgroundColor()));
+
 	generalControlsLayout->addWidget(guiGroupBox);
+	generalControlsLayout->addWidget(appearanceBox);
 
 	generalControlsLayout->addSpacing(10);
 
@@ -980,9 +1025,45 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 
 	m_tabBar->setActiveTab(static_cast<int>(tab_to_open));
 
+	// A labeled, diamond-faced navigation rail replaces the icon-only tab
+	// strip. The hidden TabBar still owns page visibility and state.
+	m_tabBar->hide();
+	auto* rail = new QWidget(main_w);
+	rail->setObjectName("settingsRail");
+	auto* railLayout = new QVBoxLayout(rail);
+	railLayout->setContentsMargins(6, 6, 6, 6);
+	railLayout->setSpacing(6);
+	auto* brand = new QLabel(tr("LM-daw\nSETUP"), rail);
+	brand->setObjectName("settingsBrand");
+	brand->setAlignment(Qt::AlignHCenter | Qt::AlignTop);
+	railLayout->addWidget(brand);
+
+	auto addNavButton = [&](const QString& text, const char* icon, int id)
+	{
+		auto* button = new QToolButton(rail);
+		button->setObjectName("settingsNavButton");
+		button->setText(text);
+		button->setIcon(embed::getIconPixmap(icon));
+		button->setIconSize(QSize(22, 22));
+		button->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
+		button->setCheckable(true);
+		button->setAutoExclusive(true);
+		button->setFixedWidth(94);
+		button->setMinimumHeight(56);
+		button->setChecked(id == static_cast<int>(tab_to_open));
+		connect(button, &QToolButton::clicked, this, [this, id] { m_tabBar->setActiveTab(id); });
+		railLayout->addWidget(button, 0, Qt::AlignHCenter);
+	};
+
+	addNavButton(tr("General"), "setup_general", 0);
+	addNavButton(tr("Performance"), "setup_performance", 1);
+	addNavButton(tr("Audio"), "setup_audio", 2);
+	addNavButton(tr("MIDI"), "setup_midi", 3);
+	addNavButton(tr("Paths"), "setup_directories", 4);
+	railLayout->addStretch();
+
 	// Horizontal layout ordering.
-	hlayout->addSpacing(2);
-	hlayout->addWidget(m_tabBar);
+	hlayout->addWidget(rail);
 	hlayout->addSpacing(10);
 	hlayout->addWidget(settings_w);
 	hlayout->addSpacing(10);
@@ -1040,6 +1121,43 @@ SetupDialog::~SetupDialog()
 
 
 
+namespace
+{
+	void updateColorSwatch(QPushButton* button, const QColor& color)
+	{
+		if (!button) { return; }
+		button->setText(color.name().toUpper());
+		button->setStyleSheet(QString(
+			"QPushButton#colorSwatch {"
+			" background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 %1, stop:1 %2);"
+			" color: #fff2e4; border: 1px solid #080503;"
+			" border-top: 1px solid #d9986e; }")
+			.arg(color.lighter(130).name(), color.darker(130).name()));
+	}
+}
+
+
+void SetupDialog::pickAccentColor()
+{
+	const QColor c = QColorDialog::getColor(m_uiAccent, this, tr("Accent color"));
+	if (c.isValid()) { m_uiAccent = c; updateColorSwatch(m_accentColorButton, c); }
+}
+
+
+void SetupDialog::pickPanelColor()
+{
+	const QColor c = QColorDialog::getColor(m_uiPanel, this, tr("Panel color"));
+	if (c.isValid()) { m_uiPanel = c; updateColorSwatch(m_panelColorButton, c); }
+}
+
+
+void SetupDialog::pickBackgroundColor()
+{
+	const QColor c = QColorDialog::getColor(m_uiBackground, this, tr("Background color"));
+	if (c.isValid()) { m_uiBackground = c; updateColorSwatch(m_backgroundColorButton, c); }
+}
+
+
 void SetupDialog::accept()
 {
 	/* Hide dialog before setting values. This prevents an obscure bug
@@ -1082,6 +1200,9 @@ void SetupDialog::accept()
 	ConfigManager::inst()->setValue("ui", "ctrlbmethod", m_ctrlBDupMethod);
 	ConfigManager::inst()->setValue("ui", "layoutpreset", m_layoutPreset);
 	ConfigManager::inst()->setValue("ui", "fontfamily", m_uiFontFamily.trimmed().isEmpty() ? "DM Sans" : m_uiFontFamily.trimmed());
+	ConfigManager::inst()->setValue("ui", "color_accent", m_uiAccent.name());
+	ConfigManager::inst()->setValue("ui", "color_panel_top", m_uiPanel.name());
+	ConfigManager::inst()->setValue("ui", "color_bg_top", m_uiBackground.name());
 
 	ConfigManager::inst()->setValue("discordrpc", "enabled",
 					QString::number(m_discordEnabledCheckBox->isChecked()));

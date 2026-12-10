@@ -207,9 +207,8 @@ MainWindow::MainWindow() :
 	vbox->addWidget( w );
 	setCentralWidget( main_widget );
 
-	// Apply layout preset (config-driven; no custom user layouts yet).
-	const QString layoutPreset = ConfigManager::inst()->value("ui", "layoutpreset", "classic");
-	const bool compact = (layoutPreset == "compact");
+	// Layout presets are applied in finalize(); the toolbar shell itself is
+	// shared by all presets.
 	m_toolBar->setFixedHeight(64);
 	// Top bar spec: 4px edge gap, 8px between buttons/groups.
 	m_toolBarLayout->setContentsMargins(4, 4, 4, 4);

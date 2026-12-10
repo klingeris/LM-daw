@@ -25,6 +25,7 @@
 #ifndef LMMS_GUI_SETUP_DIALOG_H
 #define LMMS_GUI_SETUP_DIALOG_H
 
+#include <QColor>
 #include <QDialog>
 #include <QMap>
 
@@ -38,6 +39,7 @@ class QCheckBox;
 class QComboBox;
 class QLabel;
 class QLineEdit;
+class QPushButton;
 class QSlider;
 
 
@@ -130,9 +132,20 @@ private slots:
 	void setBackgroundPicFile(const QString & backgroundPicFile);
 
 	void showRestartWarning();
+	void pickAccentColor();
+	void pickPanelColor();
+	void pickBackgroundColor();
 
 private:
 	TabBar * m_tabBar;
+
+	// Appearance colors (shared with the custom-painted theme surfaces).
+	QColor m_uiAccent;
+	QColor m_uiPanel;
+	QColor m_uiBackground;
+	QPushButton* m_accentColorButton = nullptr;
+	QPushButton* m_panelColorButton = nullptr;
+	QPushButton* m_backgroundColorButton = nullptr;
 
 	// General settings widgets.
 	bool m_tooltips;
