@@ -595,6 +595,13 @@ void SongEditor::keyPressEvent( QKeyEvent * ke )
 		duplicateSelectedClips();
 		ke->accept();
 	}
+	else if( ke->key() == Qt::Key_Space )
+	{
+		// Space (and Shift+Space) belongs to the enclosing Editor, which
+		// handles play/stop and pause. Ignoring it lets the event propagate
+		// there instead of being consumed by the song editor.
+		ke->ignore();
+	}
 }
 
 

@@ -44,6 +44,12 @@
 namespace lmms::gui
 {
 
+namespace
+{
+	constexpr const char* LMMS_CATEGORY = "LMMS";
+	constexpr const char* LM_DAW_CATEGORY = "LM-daw";
+}
+
 
 PluginBrowser::PluginBrowser( QWidget * _parent ) :
 	SideBarWidget( tr( "Instrument Plugins" ),
@@ -100,7 +106,8 @@ PluginBrowser::PluginBrowser( QWidget * _parent ) :
 void PluginBrowser::updateRootVisibility( int rootIndex )
 {
 	QTreeWidgetItem * root = m_descTree->topLevelItem( rootIndex );
-	root->setHidden( !root->childCount() );
+	// Keep the reserved LM-daw category visible while it has no plugins yet
+	root->setHidden( !root->childCount() && root->text( 0 ) != LM_DAW_CATEGORY );
 }
 
 
@@ -170,9 +177,12 @@ void PluginBrowser::addPlugins()
 		}
 	);
 
-	// Add a root node to the tree for native LM-daw plugins
-	const auto lmmsRoot = addRoot("LM-daw");
+	// Add a root node to the tree for native LMMS plugins
+	const auto lmmsRoot = addRoot(LMMS_CATEGORY);
 	lmmsRoot->setExpanded(true);
+
+	// Reserved category for LM-daw native plugins (currently empty)
+	addRoot(LM_DAW_CATEGORY);
 
 	// Add all of the descriptors to the tree
 	for (const auto desc : descs)
