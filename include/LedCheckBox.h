@@ -26,6 +26,7 @@
 #define LMMS_GUI_LED_CHECKBOX_H
 
 #include "AutomatableButton.h"
+#include "UiAnim.h"
 
 
 
@@ -65,9 +66,17 @@ public:
 
 protected:
 	void paintEvent( QPaintEvent * _pe ) override;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+	void enterEvent(QEnterEvent* event) override;
+#else
+	void enterEvent(QEvent* event) override;
+#endif
+	void leaveEvent(QEvent* event) override;
 
 
 private:
+	UiHoverAnimation m_hover{this};
+
 	QPixmap m_ledOnPixmap;
 	QPixmap m_ledOffPixmap;
 

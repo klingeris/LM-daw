@@ -32,6 +32,7 @@
 #include "DiamondPaint.h"
 #include "embed.h"
 #include "FontHelper.h"
+#include "UiAnim.h"
 
 namespace lmms::gui
 {
@@ -51,6 +52,8 @@ LedCheckBox::LedCheckBox( const QString & _text, QWidget * _parent,
 	m_text( _text ),
 	m_legacyMode(legacyMode)
 {
+	m_hover.setCallback([this] { update(); });
+	connect(this, &QAbstractButton::clicked, this, [this] { m_hover.flash(160); });
 	setLedColor(_color);
 }
 
@@ -128,13 +131,24 @@ static void paintLedDiamond(QPainter& p, const QRectF& rect, bool on, int colorI
 	paintDiamond(p, rect, c[0], c[1], QColor(12, 12, 14, 220));
 }
 
+static void paintHoverGlow(QPainter& p, const QRectF& rect, qreal t)
+{
+	if (t <= 0.001) { return; }
+	p.save();
+	p.setPen(QColor(0xff, 0xa0, 0x6a, static_cast<int>(170 * t)));
+	p.setBrush(Qt::NoBrush);
+	p.drawPolygon(diamondPolygon(rect.adjusted(-1, -1, 1, 1)));
+	p.restore();
+}
+
 void LedCheckBox::paintLegacy(QPaintEvent * pe)
 {
 	QPainter p( this );
 	p.setFont(adjustedToPixelSize(font(), DEFAULT_FONT_SIZE));
 
-	paintLedDiamond(p, QRectF(1, 0, m_ledOffPixmap.height(), m_ledOffPixmap.height()),
-		model()->value(), m_colorIndex);
+	const QRectF ledRect(1, 0, m_ledOffPixmap.height(), m_ledOffPixmap.height());
+	paintLedDiamond(p, ledRect, model()->value(), m_colorIndex);
+	paintHoverGlow(p, ledRect, m_hover.value());
 
 	p.setPen( QColor( 64, 64, 64 ) );
 	p.drawText(m_ledOffPixmap.width() + 4, 11, text());
@@ -147,12 +161,31 @@ void LedCheckBox::paintNonLegacy(QPaintEvent * pe)
 	QPainter p(this);
 
 	const int ledSize = m_ledOffPixmap.height();
-	paintLedDiamond(p, QRectF(1, rect().height() / 2.0 - ledSize / 2.0, ledSize, ledSize),
-		model()->value(), m_colorIndex);
+	const QRectF ledRect(1, rect().height() / 2.0 - ledSize / 2.0, ledSize, ledSize);
+	paintLedDiamond(p, ledRect, model()->value(), m_colorIndex);
+	paintHoverGlow(p, ledRect, m_hover.value());
 
 	QRect r = rect();
 	r -= QMargins(m_ledOffPixmap.width() + 5, 0, 0, 0);
 	p.drawText(r, text());
+}
+
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+void LedCheckBox::enterEvent(QEnterEvent* event)
+#else
+void LedCheckBox::enterEvent(QEvent* event)
+#endif
+{
+	m_hover.setTarget(true);
+	AutomatableButton::enterEvent(event);
+}
+
+
+void LedCheckBox::leaveEvent(QEvent* event)
+{
+	m_hover.setTarget(false);
+	AutomatableButton::leaveEvent(event);
 }
 
 
