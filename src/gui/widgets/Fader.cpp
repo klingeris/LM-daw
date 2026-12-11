@@ -600,9 +600,8 @@ void Fader::paintLevels(QPaintEvent* ev, QPainter& painter, bool linear)
 	QRect rightMeterRect = rightMeterOutlineRect.marginsRemoved(removedMargins);
 
 	QPainterPath path;
-	qreal radius = 2;
-	path.addRoundedRect(leftMeterOutlineRect, radius, radius);
-	path.addRoundedRect(rightMeterOutlineRect, radius, radius);
+	path.addRect(leftMeterOutlineRect);
+	path.addRect(rightMeterOutlineRect);
 	painter.fillPath(path, Qt::black);
 
 	// Now clip everything to the paths of the meters
@@ -685,7 +684,7 @@ void Fader::paintLevels(QPaintEvent* ev, QPainter& painter, bool linear)
 	if (mappedPeakL > mappedMinPeak)
 	{
 		QPainterPath leftMeterPath;
-		leftMeterPath.addRoundedRect(computeLevelRect(leftMeterRect, mappedPeakL), radius, radius);
+		leftMeterPath.addRect(computeLevelRect(leftMeterRect, mappedPeakL));
 		painter.fillPath(leftMeterPath, linearGrad);
 	}
 
@@ -700,7 +699,7 @@ void Fader::paintLevels(QPaintEvent* ev, QPainter& painter, bool linear)
 	if (mappedPeakR > mappedMinPeak)
 	{
 		QPainterPath rightMeterPath;
-		rightMeterPath.addRoundedRect(computeLevelRect(rightMeterRect, mappedPeakR), radius, radius);
+		rightMeterPath.addRect(computeLevelRect(rightMeterRect, mappedPeakR));
 		painter.fillPath(rightMeterPath, linearGrad);
 	}
 

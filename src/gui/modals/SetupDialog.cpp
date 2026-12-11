@@ -370,6 +370,12 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	addColorRow(tr("Panel (brown)"), m_uiPanel, m_panelColorButton, SLOT(pickPanelColor()));
 	addColorRow(tr("Background"), m_uiBackground, m_backgroundColorButton, SLOT(pickBackgroundColor()));
 
+	auto* resetColors = new QPushButton(tr("Reset to ember palette"), appearanceBox);
+	resetColors->setObjectName("resetPaletteButton");
+	resetColors->setFixedHeight(26);
+	connect(resetColors, SIGNAL(clicked()), this, SLOT(resetAppearanceColors()));
+	appearanceLayout->addWidget(resetColors);
+
 	generalControlsLayout->addWidget(guiGroupBox);
 	generalControlsLayout->addWidget(appearanceBox);
 
@@ -1134,6 +1140,17 @@ namespace
 			" border-top: 1px solid #d9986e; }")
 			.arg(color.lighter(130).name(), color.darker(130).name()));
 	}
+}
+
+
+void SetupDialog::resetAppearanceColors()
+{
+	m_uiAccent = QColor(0xb6, 0x27, 0x17);
+	m_uiPanel = QColor(0x3a, 0x20, 0x16);
+	m_uiBackground = QColor(0x1b, 0x10, 0x0a);
+	updateColorSwatch(m_accentColorButton, m_uiAccent);
+	updateColorSwatch(m_panelColorButton, m_uiPanel);
+	updateColorSwatch(m_backgroundColorButton, m_uiBackground);
 }
 
 

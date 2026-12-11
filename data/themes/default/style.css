@@ -2129,3 +2129,16 @@ lmms--gui--CPULoadWidget {
 	background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #3a2016, stop:1 #160d09);
 	border: 1px solid #080503;
 }
+
+QPushButton#resetPaletteButton {
+	background: none;
+	border-image: url("resources:diamond_button.png") 0 0 0 0 stretch stretch;
+	border: none;
+	color: #d9986e;
+	max-width: 170px;
+}
+QPushButton#resetPaletteButton:hover {
+	background: none;
+	border-image: url("resources:diamond_button_hover.png") 0 0 0 0 stretch stretch;
+	color: #fff2e4;
+}

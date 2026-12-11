@@ -23,6 +23,8 @@
  */
 #include "AutomationClipView.h"
 
+#include "DiamondPaint.h"
+
 #include <algorithm>
 #include <cmath>
 
@@ -767,9 +769,8 @@ void AutomationClipView::paintAutomationOverlay( QPainter& painter )
 		if( OUTVAL( it ) != INVAL( it ) )
 		{
 			const int yOut = static_cast<int>( std::lround( yFromValue( OUTVAL( it ) ) ) );
-			painter.setPen( QPen( QColor( 20, 20, 20, 220 ) ) );
-			painter.setBrush( QColor( 255, 210, 110 ) );
-			painter.drawEllipse( QPoint( x, yOut ), radius, radius );
+			paintDiamond(painter, QRectF(x - radius, yOut - radius, radius * 2, radius * 2),
+				QColor(255, 220, 140), QColor(190, 120, 40), QColor(20, 20, 20, 220), 1.0);
 		}
 
 		const bool hot = ( POS( it ) == m_hoverTick ) ||
@@ -777,9 +778,9 @@ void AutomationClipView::paintAutomationOverlay( QPainter& painter )
 		const int r = hot ? radius + 1 : radius;
 
 		const int yIn = static_cast<int>( std::lround( yFromValue( INVAL( it ) ) ) );
-		painter.setPen( QPen( QColor( 10, 10, 10, 240 ), hot ? 1.5 : 1.0 ) );
-		painter.setBrush( hot ? QColor( 255, 255, 255 ) : QColor( 255, 180, 60 ) );
-		painter.drawEllipse( QPoint( x, yIn ), r, r );
+		const QColor nodeColor = hot ? QColor(255, 242, 228) : QColor(214, 90, 36);
+		paintDiamond(painter, QRectF(x - r, yIn - r, r * 2, r * 2),
+			nodeColor.lighter(140), nodeColor.darker(130), QColor(10, 10, 10, 240), hot ? 1.5 : 1.0);
 	}
 
 	painter.restore();

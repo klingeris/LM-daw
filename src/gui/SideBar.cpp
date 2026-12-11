@@ -24,7 +24,11 @@
 
 #include <QStyleOptionToolButton>
 #include <QStylePainter>
+#include <QPainter>
 #include <QToolButton>
+
+#include "DiamondPaint.h"
+#include "UiAnim.h"
 
 #include "SideBar.h"
 #include "SideBarWidget.h"
@@ -42,6 +46,7 @@ public:
 		QToolButton( _parent ),
 		m_orientation( _orientation )
 	{
+		m_hover.setCallback([this] { update(); });
 	}
 
 	~SideBarButton() override = default;
@@ -77,11 +82,37 @@ protected:
 			opt.rect = QRect( 0, 0, s.height(), s.width() );
 		}
 		p.drawComplexControl( QStyle::CC_ToolButton, opt );
+
+		const qreal t = m_hover.value();
+		if (t > 0.001)
+		{
+			p.setRenderHint(QPainter::Antialiasing, true);
+			p.setPen(Qt::NoPen);
+			p.setBrush(QColor(0xd6, 0x3a, 0x24, static_cast<int>(70 * t)));
+			p.drawPolygon(diamondPolygon(QRectF(rect())));
+		}
+	}
+
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+	void enterEvent(QEnterEvent* event) override
+#else
+	void enterEvent(QEvent* event) override
+#endif
+	{
+		m_hover.setTarget(true);
+		QToolButton::enterEvent(event);
+	}
+
+	void leaveEvent(QEvent* event) override
+	{
+		m_hover.setTarget(false);
+		QToolButton::leaveEvent(event);
 	}
 
 
 private:
 	Qt::Orientation m_orientation;
+	UiHoverAnimation m_hover{this};
 
 } ;
 

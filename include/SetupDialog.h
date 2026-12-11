@@ -135,6 +135,7 @@ private slots:
 	void pickAccentColor();
 	void pickPanelColor();
 	void pickBackgroundColor();
+	void resetAppearanceColors();
 
 private:
 	TabBar * m_tabBar;

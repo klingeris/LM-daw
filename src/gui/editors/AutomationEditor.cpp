@@ -27,6 +27,8 @@
 
 #include "AutomationEditor.h"
 
+#include "DiamondPaint.h"
+
 #include <QFontMetrics>
 #include <QInputDialog>
 #include <QLabel>
@@ -1005,17 +1007,14 @@ inline void AutomationEditor::drawAutomationPoint(QPainter & p, timeMap::iterato
 	// get (m_ppb * quantization() / 192*3) or (m_ppb * quantization() / 576)
 	const int outerRadius = qBound(3, (m_ppb * AutomationClip::quantization()) / 576, 5);
 
-	// Draw a circle for the outValue
+	// Diamond points for the outValue / inValue
 	int y = yCoordOfLevel(OUTVAL(it));
-	p.setPen(QPen(m_nodeOutValueColor.lighter(200)));
-	p.setBrush(QBrush(m_nodeOutValueColor));
-	p.drawEllipse(x - outerRadius, y - outerRadius, outerRadius * 2, outerRadius * 2);
+	paintDiamond(p, QRectF(x - outerRadius, y - outerRadius, outerRadius * 2, outerRadius * 2),
+		m_nodeOutValueColor.lighter(140), m_nodeOutValueColor.darker(120), QColor(8, 5, 3), 1.0);
 
-	// Draw a circle for the inValue
 	y = yCoordOfLevel(INVAL(it));
-	p.setPen(QPen(m_nodeInValueColor.lighter(200)));
-	p.setBrush(QBrush(m_nodeInValueColor));
-	p.drawEllipse(x - outerRadius, y - outerRadius, outerRadius * 2, outerRadius * 2);
+	paintDiamond(p, QRectF(x - outerRadius, y - outerRadius, outerRadius * 2, outerRadius * 2),
+		m_nodeInValueColor.lighter(140), m_nodeInValueColor.darker(120), QColor(8, 5, 3), 1.0);
 }
 
 
@@ -1041,17 +1040,15 @@ inline void AutomationEditor::drawAutomationTangents(QPainter& p, timeMap::itera
 	int tx = x - 20;
 	int ty = y + 20 * INTAN(it) * proportion;
 	p.drawLine(x, y, tx, ty);
-	p.setBrush(QBrush(m_nodeTangentLineColor.darker(200)));
-	p.drawEllipse(tx - 3, ty - 3, 6, 6);
-
-	p.setBrush(QBrush(m_nodeTangentLineColor));
+	paintDiamond(p, QRectF(tx - 3, ty - 3, 6, 6),
+		m_nodeTangentLineColor.lighter(140), m_nodeTangentLineColor.darker(200), QColor(8, 5, 3), 1.0);
 
 	y = yCoordOfLevel(OUTVAL(it));
 	tx = x + 20;
 	ty = y - 20 * OUTTAN(it) * proportion;
 	p.drawLine(x, y, tx, ty);
-	p.setBrush(QBrush(m_nodeTangentLineColor.darker(200)));
-	p.drawEllipse(tx - 3, ty - 3, 6, 6);
+	paintDiamond(p, QRectF(tx - 3, ty - 3, 6, 6),
+		m_nodeTangentLineColor.lighter(140), m_nodeTangentLineColor.darker(200), QColor(8, 5, 3), 1.0);
 }
 
 void AutomationEditor::setGhostMidiClip(MidiClip* newMidiClip)
