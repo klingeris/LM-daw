@@ -48,6 +48,7 @@
 #include <QDebug>
 #include <QGuiApplication>
 #include <QDir>
+#include <QIcon>
 #include <QFileInfo>
 #include <QFont>
 #include <QFontDatabase>
@@ -153,12 +154,15 @@ GuiApplication::GuiApplication()
 	QApplication::setPalette( *lpal );
 	LmmsStyle::s_palette = lpal;
 
+	// Diamond-branded identity instead of the stock LMMS mark.
+	QApplication::setWindowIcon(QIcon(QStringLiteral("resources:diamond_icon.png")));
+
 #ifdef LMMS_BUILD_APPLE
 	QApplication::setAttribute(Qt::AA_DontShowIconsInMenus, true);
 #endif
 
 	// Show splash screen
-	QSplashScreen splashScreen( embed::getIconPixmap( "splash" ) );
+	QSplashScreen splashScreen( QPixmap(QStringLiteral("resources:splash_diamond.png")) );
 	splashScreen.setFixedSize(splashScreen.pixmap().size());
 	splashScreen.show();
 

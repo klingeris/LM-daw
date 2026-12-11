@@ -6,7 +6,7 @@ Qt's stylesheet engine can stretch it with `border-image` or tile it with
 `background-image`.  Re-run after changing the palette in PALETTE below.
 """
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 import os
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -52,18 +52,18 @@ def plate(name, size, top, bot, cell=28, accent=True):
             cx = i * cell + cell // 2
             cy = j * cell + cell // 2
             alt = (i + j) & 1
-            fill = (int(PANEL_TOP[0] * 0.85), 42, 27, 34) if alt else (0, 0, 0, 0)
+            fill = (int(PANEL_TOP[0] * 0.85), 42, 27, 20) if alt else (0, 0, 0, 0)
             diamond(d, cx, cy, cell // 2 - 1, cell // 2 - 1,
-                    fill=fill, outline=(EDGE_LIGHT[0], EDGE_LIGHT[1], EDGE_LIGHT[2], 34))
+                    fill=fill, outline=(EDGE_LIGHT[0], EDGE_LIGHT[1], EDGE_LIGHT[2], 20))
             if accent and not alt:
-                diamond(d, cx, cy, 3, 3, fill=(RED_LIGHT[0], RED_LIGHT[1], RED_LIGHT[2], 40))
+                diamond(d, cx, cy, 3, 3, fill=(RED_LIGHT[0], RED_LIGHT[1], RED_LIGHT[2], 24))
     base.alpha_composite(layer)
     # thin top light, dark bottom - simple top-to-bottom gradient
     glass = Image.new("RGBA", size, (0, 0, 0, 0))
     gd = ImageDraw.Draw(glass)
     for y in range(h):
         t = y / max(1, h - 1)
-        a = int(34 * (1 - t))
+        a = int(20 * (1 - t))
         gd.line([(0, y), (w, y)], fill=(255, 215, 180, a))
     base.alpha_composite(glass)
     base.save(os.path.join(OUT, name))
@@ -113,8 +113,47 @@ def handle(name, top, bot):
     img.save(os.path.join(OUT, name))
 
 
+def icon():
+    s = 128
+    img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    diamond(d, s / 2, s / 2, 60, 60, fill=(24, 12, 8, 255), outline=EDGE + (255,), width=4)
+    diamond(d, s / 2, s / 2, 48, 48, fill=None, outline=RED_LIGHT + (255,), width=3)
+    diamond(d, s / 2, s / 2, 30, 30, fill=RED + (255,), outline=(255, 196, 150, 255), width=2)
+    diamond(d, s / 2, s / 2, 12, 12, fill=CREAM + (255,))
+    img.save(os.path.join(OUT, "diamond_icon.png"))
+
+
+def splash():
+    w, h = 681, 573
+    img = vgradient((w, h), (58, 30, 20), (12, 7, 4)).convert("RGBA")
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    cell = 34
+    for j in range(-1, h // cell + 2):
+        for i in range(-1, w // cell + 2):
+            cx, cy = i * cell + cell // 2, j * cell + cell // 2
+            diamond(d, cx, cy, cell // 2 - 2, cell // 2 - 2,
+                    fill=None, outline=(EDGE_LIGHT[0], EDGE_LIGHT[1], EDGE_LIGHT[2], 26))
+    img.alpha_composite(layer)
+    d = ImageDraw.Draw(img)
+    diamond(d, w / 2, 200, 74, 74, fill=(24, 12, 8, 255), outline=RED_LIGHT + (255,), width=4)
+    diamond(d, w / 2, 200, 56, 56, fill=RED + (255,), outline=CREAM + (220,), width=2)
+    diamond(d, w / 2, 200, 24, 24, fill=CREAM + (255,))
+    try:
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 48)
+        small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 18)
+    except Exception:
+        font = small = ImageFont.load_default()
+    d.text((w / 2, 320), "LM-daw", font=font, fill=CREAM + (255,), anchor="mm")
+    d.text((w / 2, 360), "diamond edition", font=small, fill=(RED_LIGHT[0], RED_LIGHT[1], RED_LIGHT[2], 255), anchor="mm")
+    img.convert("RGB").save(os.path.join(OUT, "splash_diamond.png"))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
+    icon()
+    splash()
     plate("diamond_plate.png", (112, 112), (46, 24, 15), (16, 8, 5))
     plate("diamond_plate_dark.png", (112, 112), (30, 15, 10), (9, 5, 3), accent=False)
     button("diamond_button.png", PANEL_TOP, (39, 20, 13))
