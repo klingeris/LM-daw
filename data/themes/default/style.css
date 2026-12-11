@@ -1975,14 +1975,26 @@ lmms--gui--AutomatableSlider::handle:horizontal {
 
 /* ----- Editors and clips ------------------------------------------------ */
 
-lmms--gui--PianoRoll, lmms--gui--AutomationEditor {
+lmms--gui--AutomationEditor {
 	background-color: #160d09;
 	qproperty-backgroundShade: rgba(240, 205, 175, 10);
+	qproperty-nodeInValueColor: rgba(255, 196, 87, 230);
+	qproperty-nodeOutValueColor: rgba(214, 90, 36, 220);
+	qproperty-nodeTangentLineColor: rgba(239, 223, 205, 255);
+	qproperty-crossColor: rgba(239, 223, 205, 170);
 	qproperty-lineColor: #2a170f;
 	qproperty-beatLineColor: #5c2a1c;
 	qproperty-barLineColor: #8a3a24;
 	qproperty-graphColor: rgba(138, 58, 36, 170);
 	qproperty-scaleColor: #24140d;
+	qproperty-ghostNoteColor: rgba(248, 232, 214, 125);
+	qproperty-detuningNoteColor: rgba(214, 58, 36, 125);
+	qproperty-ghostSampleColor: rgba(125, 100, 85, 125);
+}
+
+lmms--gui--PianoRoll {
+	background-color: #160d09;
+	qproperty-backgroundShade: rgba(240, 205, 175, 10);
 	qproperty-noteModeColor: #d63a24;
 	qproperty-noteColor: #d63a24;
 	qproperty-stepNoteColor: #8a2318;
@@ -1993,6 +2005,13 @@ lmms--gui--PianoRoll, lmms--gui--AutomationEditor {
 	qproperty-whiteKeyInactiveBackground: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #e8d8c8, stop:1 #c9a68d);
 	qproperty-blackKeyActiveBackground: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #d6553a, stop:1 #b62717);
 	qproperty-blackKeyInactiveBackground: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #3a2016, stop:1 #160d09);
+	qproperty-lineColor: #2a170f;
+	qproperty-beatLineColor: #5c2a1c;
+	qproperty-barLineColor: #8a3a24;
+	qproperty-barColor: #d6553a;
+	qproperty-textColor: #000;
+	qproperty-textColorLight: #d63a24;
+	qproperty-textShadow: #fff;
 }
 
 lmms--gui--ClipView {
