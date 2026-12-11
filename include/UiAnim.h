@@ -53,7 +53,8 @@ class UiHoverAnimation : public QObject
 public:
 	explicit UiHoverAnimation(QObject* owner, int duration = 130) :
 		QObject(owner),
-		m_anim(new QVariantAnimation(this))
+		m_anim(new QVariantAnimation(this)),
+		m_duration(duration)
 	{
 		m_anim->setDuration(duration);
 		m_anim->setEasingCurve(uiEase());
@@ -72,6 +73,7 @@ public:
 		if (m_target == active) { return; }
 		m_target = active;
 		m_anim->stop();
+		m_anim->setDuration(m_duration);
 		m_anim->setStartValue(m_value);
 		m_anim->setEndValue(active ? 1.0 : 0.0);
 		m_anim->start();
@@ -91,6 +93,7 @@ public:
 
 private:
 	QVariantAnimation* m_anim = nullptr;
+	int m_duration = 130;
 	std::function<void()> m_onChange;
 	qreal m_value = 0.0;
 	bool m_target = false;
@@ -128,7 +131,7 @@ protected:
 			// Toplevel popups (menus, combobox lists) and dialogs get the fade.
 			const bool isPopup = w->windowFlags() & Qt::Popup;
 			const bool isDialog = qobject_cast<QDialog*>(w) != nullptr;
-			if ((isPopup || isDialog) && !w->isVisible())
+			if (isPopup || isDialog)
 			{
 				w->setWindowOpacity(0.0);
 				auto* anim = new QPropertyAnimation(w, "windowOpacity", w);
