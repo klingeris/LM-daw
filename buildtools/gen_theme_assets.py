@@ -69,6 +69,25 @@ def plate(name, size, top, bot, cell=28, accent=True):
     base.save(os.path.join(OUT, name))
 
 
+def subtle_plate(name, size=(192, 192), cell=48):
+    """Large, very low-contrast lattice for expansive surfaces.
+
+    The old small-cell plate tiled into an obvious repeating pattern; this one
+    is meant to read as a faint texture rather than a wallpaper.
+    """
+    w, h = size
+    img = Image.new("RGBA", size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for j in range(-1, h // cell + 2):
+        for i in range(-1, w // cell + 2):
+            cx, cy = i * cell + cell // 2, j * cell + cell // 2
+            diamond(d, cx, cy, cell // 2 - 2, cell // 2 - 2,
+                    outline=(EDGE_LIGHT[0], EDGE_LIGHT[1], EDGE_LIGHT[2], 11))
+            diamond(d, cx, cy, 3, 3,
+                    fill=(RED_LIGHT[0], RED_LIGHT[1], RED_LIGHT[2], 12))
+    img.save(os.path.join(OUT, name))
+
+
 def button(name, top, bot, edge=EDGE, inner=EDGE_LIGHT, size=64, with_check=False):
     s = size
     img = vgradient((s, s), top, bot).convert("RGBA")
@@ -156,6 +175,7 @@ def main():
     splash()
     plate("diamond_plate.png", (112, 112), (46, 24, 15), (16, 8, 5))
     plate("diamond_plate_dark.png", (112, 112), (30, 15, 10), (9, 5, 3), accent=False)
+    subtle_plate("diamond_plate_subtle.png")
     button("diamond_button.png", PANEL_TOP, (39, 20, 13))
     button("diamond_button_hover.png", (122, 62, 40), (63, 30, 19))
     button("diamond_button_pressed.png", (36, 17, 11), (86, 42, 27))

@@ -53,7 +53,7 @@ LcdWidget::LcdWidget(int numDigits, QWidget* parent, const QString& name, bool l
 	// LM-daw style: no old LCD skin, render as flat themed number field.
 	setStyleSheet(
 		"background: transparent;"
-		"border: 1px solid #14171c;"
+		"border: 1px solid #1b100a;"
 		"color: #f0f0f0;"
 	);
 }
@@ -154,8 +154,8 @@ void LcdWidget::paintEvent( QPaintEvent* )
 	const QRect displayRect(0, 0, m_cellWidth * m_numDigits + marginX1 + marginX2, displayH);
 
 	// Flat LM-daw style number field (same color family as buttons).
-	QColor top(0x4a, 0x4e, 0x56);
-	QColor bottom(0x24, 0x27, 0x2c);
+	QColor top(0x5c, 0x30, 0x1e);
+	QColor bottom(0x24, 0x12, 0x0b);
 	if (!isEnabled())
 	{
 		top = top.darker(130);
@@ -165,7 +165,7 @@ void LcdWidget::paintEvent( QPaintEvent* )
 	g.setColorAt(0.0, top);
 	g.setColorAt(1.0, bottom);
 	p.fillRect(displayRect, g);
-	p.setPen(QColor(0x0a, 0x0b, 0x0e));
+	p.setPen(QColor(0x08, 0x05, 0x03));
 	p.drawRect(displayRect.adjusted(0, 0, -1, -1));
 
 	// Value

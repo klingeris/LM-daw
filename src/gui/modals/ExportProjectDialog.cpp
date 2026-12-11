@@ -89,7 +89,7 @@ ExportProjectDialog::ExportProjectDialog(const QString& path, Mode mode, QWidget
 	setAttribute(Qt::WA_StyledBackground, true);
 	setStyleSheet(
 		"QDialog { background: transparent; }"
-		"QGroupBox { background-color: rgba(20, 22, 28, 170); border: 1px solid rgba(10,12,16,220); }"
+		"QGroupBox { background-color: rgba(27, 16, 10, 190); border: 1px solid rgba(8,5,3,230); }"
 		"QLabel { background: transparent; }"
 	);
 

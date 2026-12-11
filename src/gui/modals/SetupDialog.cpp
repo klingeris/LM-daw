@@ -28,10 +28,12 @@
 #include <QColorDialog>
 #include <QComboBox>
 #include <QGroupBox>
+#include <QIcon>
 #include <QImageReader>
 #include <QLabel>
 #include <QLayout>
 #include <QLineEdit>
+#include <QPixmap>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QToolButton>
@@ -173,7 +175,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	m_themeDir(QDir::toNativeSeparators(ConfigManager::inst()->themeDir())),
 	m_backgroundPicFile(QDir::toNativeSeparators(ConfigManager::inst()->backgroundPicFile()))
 {
-	setWindowIcon(embed::getIconPixmap("setup_general"));
+	setWindowIcon(QIcon(QStringLiteral("resources:diamond_icon.png")));
 	setWindowTitle(tr("Settings"));
 	setWindowFlag(Qt::WindowContextHelpButtonHint, false);
 	setModal(true);
@@ -357,6 +359,7 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 		button->setToolTip(tr("Click to pick a color"));
 		button->setStyleSheet(QString(
 			"QPushButton#colorSwatch {"
+			" border-image: none;"
 			" background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 %1, stop:1 %2);"
 			" color: #fff2e4; border: 1px solid #080503;"
 			" border-top: 1px solid #d9986e; }")
@@ -1104,7 +1107,31 @@ SetupDialog::SetupDialog(ConfigTab tab_to_open) :
 	extras_layout->addWidget(cancel_btn);
 	extras_layout->addSpacing(10);
 
+	// Header band: a diamond-emblem title bar inside the dialog, so the
+	// settings shell reads as its own application rather than a stock dialog.
+	auto* header = new QWidget(this);
+	header->setObjectName("settingsHeader");
+	auto* headerLayout = new QHBoxLayout(header);
+	headerLayout->setContentsMargins(14, 8, 14, 8);
+	headerLayout->setSpacing(10);
+	auto* emblem = new QLabel(header);
+	QPixmap emblemPix(QStringLiteral("resources:diamond_icon.png"));
+	emblem->setPixmap(emblemPix.scaled(40, 40, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+	emblem->setFixedSize(40, 40);
+	headerLayout->addWidget(emblem);
+	auto* titles = new QVBoxLayout();
+	titles->setSpacing(0);
+	auto* titleLabel = new QLabel(tr("LM-daw  /  SETTINGS"), header);
+	titleLabel->setObjectName("settingsTitle");
+	auto* subLabel = new QLabel(tr("Diamond edition - engine, appearance and workspace"), header);
+	subLabel->setObjectName("settingsSubtitle");
+	titles->addWidget(titleLabel);
+	titles->addWidget(subLabel);
+	headerLayout->addLayout(titles);
+	headerLayout->addStretch();
+
 	// Vertical layout ordering.
+	vlayout->addWidget(header);
 	vlayout->addWidget(main_w, 1);
 	vlayout->addSpacing(10);
 	vlayout->addWidget(extras_w);
@@ -1135,6 +1162,7 @@ namespace
 		button->setText(color.name().toUpper());
 		button->setStyleSheet(QString(
 			"QPushButton#colorSwatch {"
+			" border-image: none;"
 			" background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 %1, stop:1 %2);"
 			" color: #fff2e4; border: 1px solid #080503;"
 			" border-top: 1px solid #d9986e; }")

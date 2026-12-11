@@ -79,7 +79,7 @@ MeterDialog::MeterDialog( QWidget * _parent, bool _simple ) :
 		// Label outside the number field (not inside).
 		m_simpleTimeSigLabel = new QLabel(tr("TIME SIGN"), this);
 		m_simpleTimeSigLabel->setAlignment(Qt::AlignHCenter | Qt::AlignTop);
-		m_simpleTimeSigLabel->setStyleSheet("color: #d0d0d0; font-size: 9px; background: transparent;");
+		m_simpleTimeSigLabel->setStyleSheet("color: #efdfcd; font-size: 9px; background: transparent;");
 	}
 
 	if( !_simple )

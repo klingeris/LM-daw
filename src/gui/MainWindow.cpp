@@ -1314,7 +1314,7 @@ bool MainWindow::eventFilter(QObject* watched, QEvent* event)
 		{
 			QPainter op(&overlay);
 			paintDiamondCheckerboard(op, QRectF(overlay.rect()),
-				QColor(0xd9, 0x86, 0x4a, 30), QColor(0x10, 0x06, 0x04, 54), 18);
+				QColor(0xd9, 0x86, 0x4a, 14), QColor(0x10, 0x06, 0x04, 22), 26);
 			op.setCompositionMode(QPainter::CompositionMode_DestinationIn);
 			QLinearGradient fade(QPointF(0, 0), QPointF(0, r.height()));
 			fade.setColorAt(0.0, QColor(255, 255, 255, 255));
